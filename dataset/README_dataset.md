@@ -8,7 +8,7 @@ El _dataset_ se distribuye por separado del código, por su tamaño:
 
 | Archivo | Tamaño | Enlace |
 | --- | --- | --- |
-| `dataset.zip` | 2.915.301.753 bytes (≈2,72 GiB) | \[https://doi.org/10.34740/kaggle/dsv/20651160\] |
+| `dataset.zip` | 2.915.301.753 bytes (≈2,72 GiB) | https://doi.org/10.34740/kaggle/dsv/20651160 |
 
 Descomprimido ocupa 2.922.045.742 bytes (≈2,72 GiB).
 
