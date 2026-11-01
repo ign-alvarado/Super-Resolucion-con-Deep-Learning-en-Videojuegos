@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://da48640l1gs6i"]
+
+[ext_resource type="Script" uid="uid://chowd7nsug15i" path="res://camera_3d.gd" id="1_mbbld"]
+[ext_resource type="Script" uid="uid://bdbe8rxi6vhpt" path="res://DomeGizmo.gd" id="3_kjw31"]
+[ext_resource type="Script" uid="uid://byy2cm1her6vu" path="res://capture_manager.gd" id="4_xbasn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xbasn"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.3, 0.7, 1, 0.15)
+
+[sub_resource type="SphereMesh" id="SphereMesh_l1rtn"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gd3pm"]
+shading_mode = 0
+albedo_color = Color(1, 0.4, 0.1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ig8vs"]
+radius = 0.15
+height = 0.3
+
+[sub_resource type="MultiMesh" id="MultiMesh_ug18c"]
+transform_format = 1
+instance_count = 4
+mesh = SubResource("SphereMesh_ig8vs")
+buffer = PackedFloat32Array(1, 0, 0, 9.921568, 0, 1, 0, 1.25, 0, 0, 1, 0, 1, 0, 0, -6.8355923, 0, 1, 0, 3.75, 0, 0, 1, 6.261963, 1, 0, 0, 0.68246686, 0, 1, 0, 6.25, 0, 0, 1, -7.7763577, 1, 0, 0, 2.9455922, 0, 1, 0, 8.75, 0, 0, 1, 3.842003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_huiwq"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.3, 0.7, 1, 0.15)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dqxbv"]
+radius = 13.0
+height = 26.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fv2mi"]
+shading_mode = 0
+albedo_color = Color(1, 0.4, 0.1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_m7vmi"]
+radius = 0.15
+height = 0.3
+
+[sub_resource type="MultiMesh" id="MultiMesh_77qsi"]
+transform_format = 1
+instance_count = 6
+mesh = SubResource("SphereMesh_m7vmi")
+buffer = PackedFloat32Array(1, 0, 0, 12.9547825, 0, 1, 0, 1.0833334, 0, 0, 1, 0, 1, 0, 0, -9.281406, 0, 1, 0, 3.25, 0, 0, 1, 8.502529, 1, 0, 0, 1.0331773, 0, 1, 0, 5.4166665, 0, 0, 1, -11.772522, 1, 0, 0, 6.4245224, 0, 1, 0, 7.583333, 0, 0, 1, 8.379652, 1, 0, 0, -8.467248, 0, 1, 0, 9.75, 0, 0, 1, -1.4977369, 1, 0, 0, 4.383717, 0, 1, 0, 11.916667, 0, 0, 1, -2.788562)
+
+[node name="Node3D" type="Node3D" unique_id=763040648]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=352335829]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=305658615]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Monitor" type="TextureRect" parent="CanvasLayer/UI" unique_id=957217274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="PanelEscena" type="PanelContainer" parent="CanvasLayer/UI" unique_id=1028124855]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/PanelEscena" unique_id=848699004]
+layout_mode = 2
+
+[node name="Número de escena_" type="Label" parent="CanvasLayer/UI/PanelEscena/VBoxContainer" unique_id=1937881482]
+layout_mode = 2
+text = "Número de escena:"
+
+[node name="InputEscena" type="LineEdit" parent="CanvasLayer/UI/PanelEscena/VBoxContainer" unique_id=1826604996]
+layout_mode = 2
+
+[node name="BotonConfirmar" type="Button" parent="CanvasLayer/UI/PanelEscena/VBoxContainer" unique_id=41720381]
+layout_mode = 2
+text = "Comenzar captura"
+
+[node name="ViewportContainerLR" type="SubViewportContainer" parent="." unique_id=1175436287]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ViewportLR" type="SubViewport" parent="ViewportContainerLR" unique_id=1654890367]
+size = Vector2i(960, 540)
+
+[node name="CamJitter" type="Camera3D" parent="ViewportContainerLR/ViewportLR" unique_id=1631803276 node_paths=PackedStringArray("capture_manager", "cam_taa", "cam_gt", "monitor", "panel_escena", "input_escena", "boton_confirmar")]
+transform = Transform3D(1, 0, 0, 0, 0.99920285, 0.03992138, 0, -0.03992138, 0.99920285, 0, 0.2, 3.8113887)
+projection = 2
+current = true
+near = 2.621
+script = ExtResource("1_mbbld")
+capture_manager = NodePath("../CaptureManager")
+cam_taa = NodePath("../../../ViewportContainerTAA/ViewportTAA/CamTAA")
+cam_gt = NodePath("../../../ViewportContainerGT/ViewportGT/CamGT")
+monitor = NodePath("../../../CanvasLayer/UI/Monitor")
+panel_escena = NodePath("../../../CanvasLayer/UI/PanelEscena")
+input_escena = NodePath("../../../CanvasLayer/UI/PanelEscena/VBoxContainer/InputEscena")
+boton_confirmar = NodePath("../../../CanvasLayer/UI/PanelEscena/VBoxContainer/BotonConfirmar")
+
+[node name="Cupula1" type="Node3D" parent="ViewportContainerLR/ViewportLR" unique_id=156855767]
+script = ExtResource("3_kjw31")
+radius = 10.0
+num_positions = 4
+
+[node name="SpherePreview" type="MeshInstance3D" parent="ViewportContainerLR/ViewportLR/Cupula1" unique_id=1098052285]
+material_override = SubResource("StandardMaterial3D_xbasn")
+mesh = SubResource("SphereMesh_l1rtn")
+
+[node name="PointsPreview" type="MultiMeshInstance3D" parent="ViewportContainerLR/ViewportLR/Cupula1" unique_id=1751663574]
+material_override = SubResource("StandardMaterial3D_gd3pm")
+multimesh = SubResource("MultiMesh_ug18c")
+
+[node name="Cupula2" type="Node3D" parent="ViewportContainerLR/ViewportLR" unique_id=897583196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.97032, -2.8522398, -33.889572)
+script = ExtResource("3_kjw31")
+radius = 13.0
+num_positions = 6
+
+[node name="SpherePreview" type="MeshInstance3D" parent="ViewportContainerLR/ViewportLR/Cupula2" unique_id=2060638703]
+material_override = SubResource("StandardMaterial3D_huiwq")
+mesh = SubResource("SphereMesh_dqxbv")
+
+[node name="PointsPreview" type="MultiMeshInstance3D" parent="ViewportContainerLR/ViewportLR/Cupula2" unique_id=387388258]
+material_override = SubResource("StandardMaterial3D_fv2mi")
+multimesh = SubResource("MultiMesh_77qsi")
+
+[node name="CaptureManager" type="Node" parent="ViewportContainerLR/ViewportLR" unique_id=2092025532]
+script = ExtResource("4_xbasn")
+
+[node name="ViewportContainerTAA" type="SubViewportContainer" parent="." unique_id=1980345300]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ViewportTAA" type="SubViewport" parent="ViewportContainerTAA" unique_id=861195724]
+use_taa = true
+size = Vector2i(960, 540)
+
+[node name="CamTAA" type="Camera3D" parent="ViewportContainerTAA/ViewportTAA" unique_id=1728213821]
+projection = 2
+near = 2.621
+
+[node name="ViewportContainerGT" type="SubViewportContainer" parent="." unique_id=1177670400]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ViewportGT" type="SubViewport" parent="ViewportContainerGT" unique_id=1580543112]
+size = Vector2i(3840, 2160)
+
+[node name="CamGT" type="Camera3D" parent="ViewportContainerGT/ViewportGT" unique_id=846048131]
+projection = 2
+near = 2.621

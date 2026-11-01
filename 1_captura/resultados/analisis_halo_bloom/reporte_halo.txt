@@ -1,0 +1,21 @@
+=== Reporte de analisis de halo/glow ===
+Resolucion de comparacion: 960x540 (GT reescalado con Lanczos)
+Pixeles del objeto emisivo detectados: 38847
+Pixeles en banda de halo (dilate=25px): 21962
+
+Diferencia media de luminancia (halo) TAA - GT   : +10.20
+Diferencia media de luminancia (halo) Frame1 - GT: +9.20
+Diferencia media de luminancia (global) TAA - GT   : +0.71
+Diferencia media de luminancia (global) Frame1 - GT: +0.67
+
+Razon (diff en halo / diff global) TAA   : 14.28x
+Razon (diff en halo / diff global) Frame1: 13.68x
+
+>> CONCLUSION: La diferencia se concentra en la banda del halo,
+>> confirmando que el glow/bloom es mas fuerte en baja resolucion
+>> que en el ground truth 4K. Esto es un sesgo sistematico, no ruido.
+
+SSIM global TAA vs GT   : 0.9831
+SSIM global Frame1 vs GT: 0.9769
+PSNR global TAA vs GT   : 36.35 dB
+PSNR global Frame1 vs GT: 35.79 dB
