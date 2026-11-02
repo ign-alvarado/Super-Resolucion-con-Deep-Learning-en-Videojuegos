@@ -113,7 +113,7 @@ Descargue `dataset.zip` según `dataset/README_dataset.md`, o vuelva a generarlo
 
 ## Limitaciones principales
 
-- n/a
+- WiP
 
 ## Cómo citar
 

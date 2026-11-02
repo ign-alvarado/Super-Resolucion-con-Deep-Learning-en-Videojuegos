@@ -224,7 +224,14 @@ GPU: Tesla T4
     v4 ultimo: +1.07 | +0.75
 
 === Análisis A: brecha validación − entrenamiento (dB) en la mejor época ===
-  OMITIDO: no se encontró /content/drive/MyDrive/TT2/metricas_entrenamiento.xlsx
+  v1 1f: mejor época 15 | PSNR de validación 36.09 | brecha +2.11
+  v1 4f: mejor época 29 | PSNR de validación 36.41 | brecha +1.18
+  v2 1f: mejor época 31 | PSNR de validación 35.90 | brecha +1.92
+  v2 4f: mejor época 18 | PSNR de validación 36.63 | brecha +1.40
+  v3 1f: mejor época 23 | PSNR de validación 35.70 | brecha +1.21
+  v3 4f: mejor época 47 | PSNR de validación 36.76 | brecha +1.78
+  v4 1f: mejor época 45 | PSNR de validación 36.14 | brecha +1.72
+  v4 4f: mejor época 32 | PSNR de validación 36.79 | brecha +1.59
 
 === Verificación de las Tablas 35, 36, C8 y C9 (regiones en 8 bits) ===
   OK         región 08 bicubico PSNR: obtenido 33.54 | informe 33.54
@@ -404,110 +411,3 @@ GPU: Tesla T4
   v4: control [13.18 12.26  8.22  7.19] | cuatro cuadros [9.37 7.88 7.6  6.43] | ganancia % [28.9 35.7  7.6 10.5]
 
 === Resumen: 200 de 200 valores coinciden con el informe ===
-Salidas guardadas en /content/drive/MyDrive/TT2/verificacion
-
-=== Análisis A: brecha validación − entrenamiento (dB) en la mejor época ===
-  OMITIDO: no se encontró /content/drive/MyDrive/TT2/metricas_entrenamiento.xlsx
-
-=== Análisis A: brecha validación − entrenamiento (dB) en la mejor época ===
-  v1 1f: mejor época 15 | PSNR de validación 36.09 | brecha +2.11
-  v1 4f: mejor época 29 | PSNR de validación 36.41 | brecha +1.18
-  v2 1f: mejor época 31 | PSNR de validación 35.90 | brecha +1.92
-  v2 4f: mejor época 18 | PSNR de validación 36.63 | brecha +1.40
-  v3 1f: mejor época 23 | PSNR de validación 35.70 | brecha +1.21
-  v3 4f: mejor época 47 | PSNR de validación 36.76 | brecha +1.78
-  v4 1f: mejor época 45 | PSNR de validación 36.14 | brecha +1.72
-  v4 4f: mejor época 32 | PSNR de validación 36.79 | brecha +1.59
-
-=== Verificación de las Tablas 35, 36, C8 y C9 (regiones en 8 bits) ===
-  OK         región 08 bicubico PSNR: obtenido 33.54 | informe 33.54
-  OK         región 08 bicubico SSIM: obtenido 0.9696 | informe 0.9696
-  OK         región 08 bicubico MAE: obtenido 0.0045 | informe 0.0045
-  OK         región 08 taa PSNR: obtenido 34.59 | informe 34.59
-  OK         región 08 taa SSIM: obtenido 0.9697 | informe 0.9697
-  OK         región 08 taa MAE: obtenido 0.0045 | informe 0.0045
-  OK         región 08 1f_v1 PSNR: obtenido 32.73 | informe 32.73
-  OK         región 08 1f_v1 SSIM: obtenido 0.9500 | informe 0.9500
-  OK         región 08 1f_v1 MAE: obtenido 0.0078 | informe 0.0078
-  OK         región 08 4f_v1 PSNR: obtenido 33.02 | informe 33.02
-  OK         región 08 4f_v1 SSIM: obtenido 0.9446 | informe 0.9446
-  OK         región 08 4f_v1 MAE: obtenido 0.0117 | informe 0.0117
-  OK         región 08 1f_v2 PSNR: obtenido 33.23 | informe 33.23
-  OK         región 08 1f_v2 SSIM: obtenido 0.9588 | informe 0.9588
-  OK         región 08 1f_v2 MAE: obtenido 0.0075 | informe 0.0075
-  OK         región 08 4f_v2 PSNR: obtenido 33.59 | informe 33.59
-  OK         región 08 4f_v2 SSIM: obtenido 0.9600 | informe 0.9600
-  OK         región 08 4f_v2 MAE: obtenido 0.0105 | informe 0.0105
-  OK         región 08 1f_v3 PSNR: obtenido 32.93 | informe 32.93
-  OK (±1)    región 08 1f_v3 SSIM: obtenido 0.9539 | informe 0.9538
-  OK         región 08 1f_v3 MAE: obtenido 0.0083 | informe 0.0083
-  OK         región 08 4f_v3 PSNR: obtenido 33.34 | informe 33.34
-  OK         región 08 4f_v3 SSIM: obtenido 0.9566 | informe 0.9566
-  OK         región 08 4f_v3 MAE: obtenido 0.0129 | informe 0.0129
-  OK         región 08 1f_v4 PSNR: obtenido 33.35 | informe 33.35
-  OK         región 08 1f_v4 SSIM: obtenido 0.9641 | informe 0.9641
-  OK         región 08 1f_v4 MAE: obtenido 0.0082 | informe 0.0082
-  OK         región 08 4f_v4 PSNR: obtenido 34.00 | informe 34.00
-  OK         región 08 4f_v4 SSIM: obtenido 0.9614 | informe 0.9614
-  OK         región 08 4f_v4 MAE: obtenido 0.0109 | informe 0.0109
-  OK         región 09 bicubico PSNR: obtenido 36.46 | informe 36.46
-  OK         región 09 bicubico SSIM: obtenido 0.9674 | informe 0.9674
-  OK         región 09 bicubico MAE: obtenido 0.0042 | informe 0.0042
-  OK         región 09 taa PSNR: obtenido 37.59 | informe 37.59
-  OK         región 09 taa SSIM: obtenido 0.9720 | informe 0.9720
-  OK         región 09 taa MAE: obtenido 0.0040 | informe 0.0040
-  OK         región 09 1f_v1 PSNR: obtenido 35.60 | informe 35.60
-  OK         región 09 1f_v1 SSIM: obtenido 0.9576 | informe 0.9576
-  OK         región 09 1f_v1 MAE: obtenido 0.0066 | informe 0.0066
-  OK         región 09 4f_v1 PSNR: obtenido 34.90 | informe 34.90
-  OK         región 09 4f_v1 SSIM: obtenido 0.9512 | informe 0.9512
-  OK         región 09 4f_v1 MAE: obtenido 0.0106 | informe 0.0106
-  OK         región 09 1f_v2 PSNR: obtenido 36.09 | informe 36.09
-  OK         región 09 1f_v2 SSIM: obtenido 0.9624 | informe 0.9624
-  OK         región 09 1f_v2 MAE: obtenido 0.0069 | informe 0.0069
-  OK         región 09 4f_v2 PSNR: obtenido 35.51 | informe 35.51
-  OK         región 09 4f_v2 SSIM: obtenido 0.9645 | informe 0.9645
-  OK         región 09 4f_v2 MAE: obtenido 0.0102 | informe 0.0102
-  OK         región 09 1f_v3 PSNR: obtenido 35.90 | informe 35.90
-  OK         región 09 1f_v3 SSIM: obtenido 0.9611 | informe 0.9611
-  OK         región 09 1f_v3 MAE: obtenido 0.0069 | informe 0.0069
-  OK         región 09 4f_v3 PSNR: obtenido 34.85 | informe 34.85
-  OK         región 09 4f_v3 SSIM: obtenido 0.9611 | informe 0.9611
-  OK         región 09 4f_v3 MAE: obtenido 0.0121 | informe 0.0121
-  OK         región 09 1f_v4 PSNR: obtenido 36.18 | informe 36.18
-  OK         región 09 1f_v4 SSIM: obtenido 0.9672 | informe 0.9672
-  OK         región 09 1f_v4 MAE: obtenido 0.0074 | informe 0.0074
-  OK         región 09 4f_v4 PSNR: obtenido 36.09 | informe 36.09
-  OK         región 09 4f_v4 SSIM: obtenido 0.9651 | informe 0.9651
-  OK         región 09 4f_v4 MAE: obtenido 0.0093 | informe 0.0093
-
-=== B1 a B4, región 08: banda de borde 18.9 % de los píxeles, interior 75.6 % ===
-  modelo   | MAE total | MAE banda | MAE interior | sesgo interior R,G,B (niveles) | sobreoscilación >3 niveles en banda (%) | MSE banda Y / CbCr (x1e4)
-  bicubico | 0.0045 | 0.0223 | 0.0002 | [-0.02 -0.07 -0.06] |  12.7 | 8.77 / 24.35
-  taa      | 0.0045 | 0.0221 | 0.0003 | [-0.03 -0.09 -0.07] |   8.6 | 7.57 / 16.98
-  1f_v1    | 0.0078 | 0.0286 | 0.0026 | [ 0.25 -0.58  0.05] |  40.1 | 10.29 / 28.53
-  4f_v1    | 0.0117 | 0.0271 | 0.0079 | [ 2.88 -1.1   0.47] |  36.7 | 8.13 / 21.01
-  1f_v2    | 0.0075 | 0.0256 | 0.0030 | [ 0.92 -0.63 -0.36] |  33.4 | 9.25 / 24.79
-  4f_v2    | 0.0105 | 0.0234 | 0.0074 | [ 1.3  -2.86 -0.47] |  33.4 | 7.24 / 17.11
-  1f_v3    | 0.0083 | 0.0261 | 0.0038 | [ 1.17 -0.21 -0.25] |  32.3 | 10.22 / 26.72
-  4f_v3    | 0.0129 | 0.0250 | 0.0099 | [ 1.28 -2.44  1.72] |  35.1 | 6.46 / 17.39
-  1f_v4    | 0.0082 | 0.0242 | 0.0042 | [1.65 0.03 0.98] |  25.5 | 8.88 / 23.56
-  4f_v4    | 0.0109 | 0.0239 | 0.0077 | [ 1.06 -2.41  1.07] |  34.0 | 6.22 / 15.86
-
-=== B1 a B4, región 09: banda de borde 13.6 % de los píxeles, interior 79.3 % ===
-  modelo   | MAE total | MAE banda | MAE interior | sesgo interior R,G,B (niveles) | sobreoscilación >3 niveles en banda (%) | MSE banda Y / CbCr (x1e4)
-  bicubico | 0.0042 | 0.0173 | 0.0020 | [-0.16 -0.24 -0.22] |  12.7 | 4.92 / 16.17
-  taa      | 0.0040 | 0.0163 | 0.0019 | [-0.19 -0.32 -0.32] |   5.7 | 3.54 / 11.32
-  1f_v1    | 0.0066 | 0.0232 | 0.0036 | [-0.49 -0.36 -1.08] |  32.0 | 5.87 / 18.86
-  4f_v1    | 0.0106 | 0.0236 | 0.0085 | [1.86 0.24 0.19] |  33.8 | 5.94 / 15.94
-  1f_v2    | 0.0069 | 0.0205 | 0.0045 | [ 0.58 -0.26 -0.78] |  25.2 | 5.21 / 16.30
-  4f_v2    | 0.0102 | 0.0194 | 0.0088 | [ 1.25 -0.72 -1.08] |  26.4 | 4.39 / 11.95
-  1f_v3    | 0.0069 | 0.0209 | 0.0044 | [ 0.36  0.13 -0.73] |  25.4 | 5.72 / 17.23
-  4f_v3    | 0.0121 | 0.0216 | 0.0106 | [ 1.73 -0.17 -0.1 ] |  28.7 | 4.26 / 13.21
-  1f_v4    | 0.0074 | 0.0190 | 0.0055 | [1.07 0.23 0.14] |  18.4 | 4.74 / 15.20
-  4f_v4    | 0.0093 | 0.0197 | 0.0076 | [ 0.76 -0.43  0.02] |  27.3 | 3.80 / 11.52
-
-=== Resumen: 260 de 260 valores coinciden con el informe ===
-Salidas guardadas en /content/drive/MyDrive/TT2/verificacion
-
-=== Resumen: 260 de 260 valores coinciden con el informe ===
