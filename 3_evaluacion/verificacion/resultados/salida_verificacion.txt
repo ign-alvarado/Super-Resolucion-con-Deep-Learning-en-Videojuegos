@@ -1,0 +1,513 @@
+torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | torchmetrics 1.9.0 | dispositivo cuda
+GPU: Tesla T4
+
+=== Modelos ===
+  mejor  1f v1: checkpoint_espcn_1frame.pt | 3 canales | época 15
+  mejor  4f v1: checkpoint_espcn_4frame.pt | 12 canales | época 29
+  mejor  1f v2: checkpoint_espcn_1frame_v2.pt | 3 canales | época 31
+  mejor  4f v2: checkpoint_espcn_4frame_v2.pt | 12 canales | época 18
+  mejor  1f v3: checkpoint_espcn_1frame_v3.pt | 3 canales | época 23
+  mejor  4f v3: checkpoint_espcn_4frame_v3.pt | 12 canales | época 47
+  mejor  1f v4: checkpoint_espcn_1frame_v4.pt | 3 canales | época 45
+  mejor  4f v4: checkpoint_espcn_4frame_v4.pt | 12 canales | época 32
+  ultimo 1f v3: ultimo_estado_espcn_1frame_v3.pt | 3 canales | época 33
+  ultimo 4f v3: ultimo_estado_espcn_4frame_v3.pt | 12 canales | época 57
+  ultimo 1f v4: ultimo_estado_espcn_1frame_v4.pt | 3 canales | época 57
+  ultimo 4f v4: ultimo_estado_espcn_4frame_v4.pt | 12 canales | época 44
+
+=== Verificación de las Tablas 20 a 22 ===
+  OK         bicubico escena 1 PSNR: obtenido 27.79 | informe 27.79
+  OK         bicubico escena 1 SSIM: obtenido 0.8860 | informe 0.8860
+  OK         bicubico escena 1 MAE: obtenido 0.0162 | informe 0.0162
+  OK         bicubico escena 2 PSNR: obtenido 36.93 | informe 36.93
+  OK         bicubico escena 2 SSIM: obtenido 0.9586 | informe 0.9586
+  OK         bicubico escena 2 MAE: obtenido 0.0051 | informe 0.0051
+  OK         bicubico escena 3 PSNR: obtenido 35.06 | informe 35.06
+  OK         bicubico escena 3 SSIM: obtenido 0.9304 | informe 0.9304
+  OK         bicubico escena 3 MAE: obtenido 0.0082 | informe 0.0082
+  OK         taa escena 1 PSNR: obtenido 27.52 | informe 27.52
+  OK         taa escena 1 SSIM: obtenido 0.8732 | informe 0.8732
+  OK         taa escena 1 MAE: obtenido 0.0171 | informe 0.0171
+  OK         taa escena 2 PSNR: obtenido 37.59 | informe 37.59
+  OK         taa escena 2 SSIM: obtenido 0.9574 | informe 0.9574
+  OK         taa escena 2 MAE: obtenido 0.0050 | informe 0.0050
+  OK         taa escena 3 PSNR: obtenido 35.07 | informe 35.07
+  OK         taa escena 3 SSIM: obtenido 0.9326 | informe 0.9326
+  OK         taa escena 3 MAE: obtenido 0.0079 | informe 0.0079
+  OK         ('mejor', '1f', 'v1') escena 1 PSNR: obtenido 27.76 | informe 27.76
+  OK         ('mejor', '1f', 'v1') escena 1 SSIM: obtenido 0.8804 | informe 0.8804
+  OK         ('mejor', '1f', 'v1') escena 1 MAE: obtenido 0.0181 | informe 0.0181
+  OK         ('mejor', '1f', 'v1') escena 2 PSNR: obtenido 36.93 | informe 36.93
+  OK         ('mejor', '1f', 'v1') escena 2 SSIM: obtenido 0.9569 | informe 0.9569
+  OK         ('mejor', '1f', 'v1') escena 2 MAE: obtenido 0.0059 | informe 0.0059
+  OK         ('mejor', '1f', 'v1') escena 3 PSNR: obtenido 35.00 | informe 35.00
+  OK         ('mejor', '1f', 'v1') escena 3 SSIM: obtenido 0.9384 | informe 0.9384
+  OK         ('mejor', '1f', 'v1') escena 3 MAE: obtenido 0.0090 | informe 0.0090
+  OK         ('mejor', '4f', 'v1') escena 1 PSNR: obtenido 27.95 | informe 27.95
+  OK         ('mejor', '4f', 'v1') escena 1 SSIM: obtenido 0.8875 | informe 0.8875
+  OK         ('mejor', '4f', 'v1') escena 1 MAE: obtenido 0.0173 | informe 0.0173
+  OK         ('mejor', '4f', 'v1') escena 2 PSNR: obtenido 37.38 | informe 37.38
+  OK         ('mejor', '4f', 'v1') escena 2 SSIM: obtenido 0.9585 | informe 0.9585
+  OK         ('mejor', '4f', 'v1') escena 2 MAE: obtenido 0.0067 | informe 0.0067
+  OK         ('mejor', '4f', 'v1') escena 3 PSNR: obtenido 35.63 | informe 35.63
+  OK         ('mejor', '4f', 'v1') escena 3 SSIM: obtenido 0.9424 | informe 0.9424
+  OK         ('mejor', '4f', 'v1') escena 3 MAE: obtenido 0.0091 | informe 0.0091
+  OK         ('mejor', '1f', 'v2') escena 1 PSNR: obtenido 27.71 | informe 27.71
+  OK         ('mejor', '1f', 'v2') escena 1 SSIM: obtenido 0.8805 | informe 0.8805
+  OK         ('mejor', '1f', 'v2') escena 1 MAE: obtenido 0.0171 | informe 0.0171
+  OK         ('mejor', '1f', 'v2') escena 2 PSNR: obtenido 36.98 | informe 36.98
+  OK         ('mejor', '1f', 'v2') escena 2 SSIM: obtenido 0.9570 | informe 0.9570
+  OK         ('mejor', '1f', 'v2') escena 2 MAE: obtenido 0.0056 | informe 0.0056
+  OK         ('mejor', '1f', 'v2') escena 3 PSNR: obtenido 35.12 | informe 35.12
+  OK         ('mejor', '1f', 'v2') escena 3 SSIM: obtenido 0.9388 | informe 0.9388
+  OK         ('mejor', '1f', 'v2') escena 3 MAE: obtenido 0.0086 | informe 0.0086
+  OK         ('mejor', '4f', 'v2') escena 1 PSNR: obtenido 28.03 | informe 28.03
+  OK         ('mejor', '4f', 'v2') escena 1 SSIM: obtenido 0.8913 | informe 0.8913
+  OK         ('mejor', '4f', 'v2') escena 1 MAE: obtenido 0.0172 | informe 0.0172
+  OK         ('mejor', '4f', 'v2') escena 2 PSNR: obtenido 37.72 | informe 37.72
+  OK         ('mejor', '4f', 'v2') escena 2 SSIM: obtenido 0.9616 | informe 0.9616
+  OK         ('mejor', '4f', 'v2') escena 2 MAE: obtenido 0.0057 | informe 0.0057
+  OK         ('mejor', '4f', 'v2') escena 3 PSNR: obtenido 35.93 | informe 35.93
+  OK         ('mejor', '4f', 'v2') escena 3 SSIM: obtenido 0.9454 | informe 0.9454
+  OK         ('mejor', '4f', 'v2') escena 3 MAE: obtenido 0.0087 | informe 0.0087
+  OK         ('mejor', '1f', 'v3') escena 1 PSNR: obtenido 27.76 | informe 27.76
+  OK         ('mejor', '1f', 'v3') escena 1 SSIM: obtenido 0.8811 | informe 0.8811
+  OK         ('mejor', '1f', 'v3') escena 1 MAE: obtenido 0.0177 | informe 0.0177
+  OK         ('mejor', '1f', 'v3') escena 2 PSNR: obtenido 36.97 | informe 36.97
+  OK         ('mejor', '1f', 'v3') escena 2 SSIM: obtenido 0.9569 | informe 0.9569
+  OK         ('mejor', '1f', 'v3') escena 2 MAE: obtenido 0.0057 | informe 0.0057
+  OK         ('mejor', '1f', 'v3') escena 3 PSNR: obtenido 35.07 | informe 35.07
+  OK         ('mejor', '1f', 'v3') escena 3 SSIM: obtenido 0.9389 | informe 0.9389
+  OK         ('mejor', '1f', 'v3') escena 3 MAE: obtenido 0.0088 | informe 0.0088
+  OK         ('mejor', '4f', 'v3') escena 1 PSNR: obtenido 27.95 | informe 27.95
+  OK         ('mejor', '4f', 'v3') escena 1 SSIM: obtenido 0.8894 | informe 0.8894
+  OK         ('mejor', '4f', 'v3') escena 1 MAE: obtenido 0.0167 | informe 0.0167
+  OK         ('mejor', '4f', 'v3') escena 2 PSNR: obtenido 37.69 | informe 37.69
+  OK         ('mejor', '4f', 'v3') escena 2 SSIM: obtenido 0.9606 | informe 0.9606
+  OK         ('mejor', '4f', 'v3') escena 2 MAE: obtenido 0.0058 | informe 0.0058
+  OK         ('mejor', '4f', 'v3') escena 3 PSNR: obtenido 35.81 | informe 35.81
+  OK         ('mejor', '4f', 'v3') escena 3 SSIM: obtenido 0.9449 | informe 0.9449
+  OK         ('mejor', '4f', 'v3') escena 3 MAE: obtenido 0.0088 | informe 0.0088
+  OK         ('mejor', '1f', 'v4') escena 1 PSNR: obtenido 27.63 | informe 27.63
+  OK         ('mejor', '1f', 'v4') escena 1 SSIM: obtenido 0.8809 | informe 0.8809
+  OK         ('mejor', '1f', 'v4') escena 1 MAE: obtenido 0.0174 | informe 0.0174
+  OK         ('mejor', '1f', 'v4') escena 2 PSNR: obtenido 36.96 | informe 36.96
+  OK         ('mejor', '1f', 'v4') escena 2 SSIM: obtenido 0.9574 | informe 0.9574
+  OK         ('mejor', '1f', 'v4') escena 2 MAE: obtenido 0.0057 | informe 0.0057
+  OK         ('mejor', '1f', 'v4') escena 3 PSNR: obtenido 35.11 | informe 35.11
+  OK         ('mejor', '1f', 'v4') escena 3 SSIM: obtenido 0.9400 | informe 0.9400
+  OK         ('mejor', '1f', 'v4') escena 3 MAE: obtenido 0.0090 | informe 0.0090
+  OK         ('mejor', '4f', 'v4') escena 1 PSNR: obtenido 28.04 | informe 28.04
+  OK         ('mejor', '4f', 'v4') escena 1 SSIM: obtenido 0.8909 | informe 0.8909
+  OK         ('mejor', '4f', 'v4') escena 1 MAE: obtenido 0.0164 | informe 0.0164
+  OK         ('mejor', '4f', 'v4') escena 2 PSNR: obtenido 37.75 | informe 37.75
+  OK         ('mejor', '4f', 'v4') escena 2 SSIM: obtenido 0.9614 | informe 0.9614
+  OK         ('mejor', '4f', 'v4') escena 2 MAE: obtenido 0.0056 | informe 0.0056
+  OK         ('mejor', '4f', 'v4') escena 3 PSNR: obtenido 36.08 | informe 36.08
+  OK         ('mejor', '4f', 'v4') escena 3 SSIM: obtenido 0.9458 | informe 0.9458
+  OK         ('mejor', '4f', 'v4') escena 3 MAE: obtenido 0.0082 | informe 0.0082
+
+=== Media de PSNR en las tres escenas ===
+  bicubico                 33.26 dB
+  taa                      33.39 dB
+  ('mejor', '1f', 'v1')    33.23 dB
+  ('mejor', '4f', 'v1')    33.65 dB
+  ('mejor', '1f', 'v2')    33.27 dB
+  ('mejor', '4f', 'v2')    33.89 dB
+  ('mejor', '1f', 'v3')    33.27 dB
+  ('mejor', '4f', 'v3')    33.82 dB
+  ('mejor', '1f', 'v4')    33.23 dB
+  ('mejor', '4f', 'v4')    33.96 dB
+  ('ultimo', '1f', 'v3')   33.25 dB
+  ('ultimo', '4f', 'v3')   33.86 dB
+  ('ultimo', '1f', 'v4')   33.24 dB
+  ('ultimo', '4f', 'v4')   33.99 dB
+  OK         Tabla 11: PSNR medio del bicúbico en evaluación: obtenido 33.26 | informe 33.26
+
+=== Verificación de las Tablas 25 y 26 (mejores checkpoints) ===
+  OK         v1 PSNR diferencia media: obtenido 0.4213 | informe 0.4213
+  OK         v1 PSNR t(2): obtenido 3.296 | informe 3.296
+  OK         v1 PSNR p bilateral: obtenido 0.0810 | informe 0.0810
+  OK         v1 PSNR dz: obtenido 1.90 | informe 1.90
+  OK         v1 PSNR IC 95 % inferior: obtenido -0.13 | informe -0.13
+  OK         v1 PSNR IC 95 % superior: obtenido 0.97 | informe 0.97
+  OK         v1 SSIM diferencia media: obtenido 0.0042 | informe 0.0042
+  OK         v1 SSIM t(2): obtenido 2.690 | informe 2.690
+  OK         v1 SSIM p bilateral: obtenido 0.1149 | informe 0.1149
+  OK         v1 SSIM dz: obtenido 1.55 | informe 1.55
+  OK         v1 SSIM IC 95 % inferior: obtenido -0.0025 | informe -0.0025
+  OK         v1 SSIM IC 95 % superior: obtenido 0.0109 | informe 0.0109
+  OK         v2 PSNR diferencia media: obtenido 0.6251 | informe 0.6251
+  OK         v2 PSNR t(2): obtenido 4.032 | informe 4.032
+  OK         v2 PSNR p bilateral: obtenido 0.0564 | informe 0.0564
+  OK         v2 PSNR dz: obtenido 2.33 | informe 2.33
+  OK         v2 PSNR IC 95 % inferior: obtenido -0.04 | informe -0.04
+  OK         v2 PSNR IC 95 % superior: obtenido 1.29 | informe 1.29
+  OK         v2 SSIM diferencia media: obtenido 0.0073 | informe 0.0073
+  OK (±1)    v2 SSIM t(2): obtenido 3.994 | informe 3.995
+  OK (±1)    v2 SSIM p bilateral: obtenido 0.0574 | informe 0.0573
+  OK         v2 SSIM dz: obtenido 2.31 | informe 2.31
+  OK         v2 SSIM IC 95 % inferior: obtenido -0.0006 | informe -0.0006
+  OK         v2 SSIM IC 95 % superior: obtenido 0.0153 | informe 0.0153
+  OK         v3 PSNR diferencia media: obtenido 0.5484 | informe 0.5484
+  OK         v3 PSNR t(2): obtenido 3.023 | informe 3.023
+  OK         v3 PSNR p bilateral: obtenido 0.0942 | informe 0.0942
+  OK         v3 PSNR dz: obtenido 1.75 | informe 1.75
+  OK         v3 PSNR IC 95 % inferior: obtenido -0.23 | informe -0.23
+  OK         v3 PSNR IC 95 % superior: obtenido 1.33 | informe 1.33
+  OK         v3 SSIM diferencia media: obtenido 0.0060 | informe 0.0060
+  OK (±1)    v3 SSIM t(2): obtenido 4.568 | informe 4.567
+  OK         v3 SSIM p bilateral: obtenido 0.0447 | informe 0.0447
+  OK         v3 SSIM dz: obtenido 2.64 | informe 2.64
+  OK         v3 SSIM IC 95 % inferior: obtenido 0.0003 | informe 0.0003
+  OK         v3 SSIM IC 95 % superior: obtenido 0.0116 | informe 0.0116
+  OK         v4 PSNR diferencia media: obtenido 0.7250 | informe 0.7250
+  OK         v4 PSNR t(2): obtenido 4.315 | informe 4.315
+  OK         v4 PSNR p bilateral: obtenido 0.0497 | informe 0.0497
+  OK         v4 PSNR dz: obtenido 2.49 | informe 2.49
+  OK         v4 PSNR IC 95 % inferior: obtenido 0.002 | informe 0.002
+  OK         v4 PSNR IC 95 % superior: obtenido 1.45 | informe 1.45
+  OK         v4 SSIM diferencia media: obtenido 0.0066 | informe 0.0066
+  OK (±1)    v4 SSIM t(2): obtenido 3.713 | informe 3.712
+  OK         v4 SSIM p bilateral: obtenido 0.0655 | informe 0.0655
+  OK         v4 SSIM dz: obtenido 2.14 | informe 2.14
+  OK         v4 SSIM IC 95 % inferior: obtenido -0.0010 | informe -0.0010
+  OK         v4 SSIM IC 95 % superior: obtenido 0.0142 | informe 0.0142
+
+=== Análisis C: último estado frente al mejor checkpoint (v3 y v4) ===
+  v3 mejor: épocas control 23, cuatro cuadros 47 | PSNR medio control 33.27, cuatro cuadros 33.82
+  v3 ultimo: épocas control 33, cuatro cuadros 57 | PSNR medio control 33.25, cuatro cuadros 33.86
+    PSNR: media +0.6067 | IC 95 % [-0.1931; +1.4065] | t 3.264 | p 0.0824 | dz 1.88
+    SSIM: media +0.0069 | IC 95 % [+0.0003; +0.0136] | t 4.485 | p 0.0463 | dz 2.59
+    MAE: media -0.0003 | IC 95 % [-0.0015; +0.0009] | t -1.151 | p 0.3689 | dz -0.66
+  v4 mejor: épocas control 45, cuatro cuadros 32 | PSNR medio control 33.23, cuatro cuadros 33.96
+  v4 ultimo: épocas control 57, cuatro cuadros 44 | PSNR medio control 33.24, cuatro cuadros 33.99
+    PSNR: media +0.7493 | IC 95 % [-0.0350; +1.5336] | t 4.111 | p 0.0544 | dz 2.37
+    SSIM: media +0.0067 | IC 95 % [-0.0007; +0.0142] | t 3.899 | p 0.0599 | dz 2.25
+    MAE: media -0.0007 | IC 95 % [-0.0018; +0.0005] | t -2.540 | p 0.1263 | dz -1.47
+
+=== Análisis D: 500 posiciones de entrenamiento ===
+  OK         Tabla 11: PSNR medio del bicúbico en entrenamiento: obtenido 38.70 | informe 38.70
+  bicubico                 PSNR 38.70 dB | frente a bicúbico +0.00 dB | supera al bicúbico en 0.0 % | MAE 0.0060
+      por escena: 01:+0.00 02:+0.00 03:+0.00 04:+0.00 05:+0.00 06:+0.00 07:+0.00 08:+0.00 09:+0.00 10:+0.00
+  ('mejor', '1f', 'v1')    PSNR 38.41 dB | frente a bicúbico -0.29 dB | supera al bicúbico en 44.2 % | MAE 0.0069
+      por escena: 01:-0.01 02:+0.16 03:-0.01 04:-0.86 05:-0.35 06:+0.08 07:+0.00 08:-0.03 09:-1.74 10:-0.10
+  ('mejor', '4f', 'v1')    PSNR 39.02 dB | frente a bicúbico +0.32 dB | supera al bicúbico en 83.0 % | MAE 0.0069
+      por escena: 01:+0.96 02:+0.61 03:+0.34 04:+0.25 05:+0.61 06:+0.14 07:+0.81 08:+0.36 09:-1.52 10:+0.64
+  ('mejor', '1f', 'v2')    PSNR 38.62 dB | frente a bicúbico -0.08 dB | supera al bicúbico en 52.6 % | MAE 0.0066
+      por escena: 01:+0.22 02:+0.19 03:+0.03 04:-0.38 05:-0.21 06:+0.10 07:+0.13 08:-0.03 09:-0.80 10:-0.04
+  ('mejor', '4f', 'v2')    PSNR 39.41 dB | frente a bicúbico +0.72 dB | supera al bicúbico en 91.6 % | MAE 0.0063
+      por escena: 01:+1.20 02:+0.76 03:+0.51 04:+0.86 05:+1.25 06:+0.60 07:+1.17 08:+0.54 09:-0.72 10:+0.99
+  ('mejor', '1f', 'v3')    PSNR 38.59 dB | frente a bicúbico -0.11 dB | supera al bicúbico en 55.6 % | MAE 0.0067
+      por escena: 01:+0.09 02:+0.21 03:+0.02 04:-0.30 05:-0.06 06:+0.00 07:+0.10 08:-0.09 09:-1.04 10:-0.02
+  ('mejor', '4f', 'v3')    PSNR 39.28 dB | frente a bicúbico +0.59 dB | supera al bicúbico en 89.6 % | MAE 0.0064
+      por escena: 01:+1.21 02:+0.69 03:+0.49 04:+0.82 05:+1.03 06:+0.53 07:+1.16 08:+0.45 09:-1.54 10:+1.02
+  ('mejor', '1f', 'v4')    PSNR 38.57 dB | frente a bicúbico -0.13 dB | supera al bicúbico en 59.6 % | MAE 0.0067
+      por escena: 01:+0.24 02:+0.26 03:+0.06 04:-0.41 05:-0.16 06:+0.23 07:+0.13 08:-0.09 09:-1.57 10:+0.05
+  ('mejor', '4f', 'v4')    PSNR 39.55 dB | frente a bicúbico +0.86 dB | supera al bicúbico en 95.2 % | MAE 0.0062
+      por escena: 01:+1.27 02:+0.76 03:+0.52 04:+1.21 05:+1.23 06:+0.89 07:+1.26 08:+0.57 09:-0.22 10:+1.06
+  ('ultimo', '1f', 'v3')   PSNR 38.59 dB | frente a bicúbico -0.10 dB | supera al bicúbico en 51.8 % | MAE 0.0066
+      por escena: 01:+0.15 02:+0.17 03:+0.02 04:-0.30 05:-0.12 06:+0.06 07:+0.11 08:-0.07 09:-1.01 10:-0.05
+  ('ultimo', '4f', 'v3')   PSNR 39.46 dB | frente a bicúbico +0.76 dB | supera al bicúbico en 92.4 % | MAE 0.0063
+      por escena: 01:+1.25 02:+0.73 03:+0.51 04:+0.99 05:+1.14 06:+0.66 07:+1.22 08:+0.50 09:-0.44 10:+1.06
+  ('ultimo', '1f', 'v4')   PSNR 38.58 dB | frente a bicúbico -0.12 dB | supera al bicúbico en 59.4 % | MAE 0.0067
+      por escena: 01:+0.24 02:+0.26 03:+0.05 04:-0.39 05:-0.14 06:+0.17 07:+0.14 08:-0.10 09:-1.49 10:+0.06
+  ('ultimo', '4f', 'v4')   PSNR 39.65 dB | frente a bicúbico +0.95 dB | supera al bicúbico en 96.2 % | MAE 0.0060
+      por escena: 01:+1.31 02:+0.78 03:+0.54 04:+1.36 05:+1.31 06:+0.96 07:+1.29 08:+0.60 09:+0.28 10:+1.09
+
+  Diferencia cuatro cuadros menos control (PSNR medio, dB): entrenamiento | evaluación
+    v1 mejor : +0.61 | +0.42
+    v2 mejor : +0.79 | +0.63
+    v3 mejor : +0.70 | +0.55
+    v3 ultimo: +0.87 | +0.61
+    v4 mejor : +0.98 | +0.73
+    v4 ultimo: +1.07 | +0.75
+
+=== Análisis A: brecha validación − entrenamiento (dB) en la mejor época ===
+  OMITIDO: no se encontró /content/drive/MyDrive/TT2/metricas_entrenamiento.xlsx
+
+=== Verificación de las Tablas 35, 36, C8 y C9 (regiones en 8 bits) ===
+  OK         región 08 bicubico PSNR: obtenido 33.54 | informe 33.54
+  OK         región 08 bicubico SSIM: obtenido 0.9696 | informe 0.9696
+  OK         región 08 bicubico MAE: obtenido 0.0045 | informe 0.0045
+  OK         región 08 taa PSNR: obtenido 34.59 | informe 34.59
+  OK         región 08 taa SSIM: obtenido 0.9697 | informe 0.9697
+  OK         región 08 taa MAE: obtenido 0.0045 | informe 0.0045
+  OK         región 08 1f_v1 PSNR: obtenido 32.73 | informe 32.73
+  OK         región 08 1f_v1 SSIM: obtenido 0.9500 | informe 0.9500
+  OK         región 08 1f_v1 MAE: obtenido 0.0078 | informe 0.0078
+  OK         región 08 4f_v1 PSNR: obtenido 33.02 | informe 33.02
+  OK         región 08 4f_v1 SSIM: obtenido 0.9446 | informe 0.9446
+  OK         región 08 4f_v1 MAE: obtenido 0.0117 | informe 0.0117
+  OK         región 08 1f_v2 PSNR: obtenido 33.23 | informe 33.23
+  OK         región 08 1f_v2 SSIM: obtenido 0.9588 | informe 0.9588
+  OK         región 08 1f_v2 MAE: obtenido 0.0075 | informe 0.0075
+  OK         región 08 4f_v2 PSNR: obtenido 33.59 | informe 33.59
+  OK         región 08 4f_v2 SSIM: obtenido 0.9600 | informe 0.9600
+  OK         región 08 4f_v2 MAE: obtenido 0.0105 | informe 0.0105
+  OK         región 08 1f_v3 PSNR: obtenido 32.93 | informe 32.93
+  OK (±1)    región 08 1f_v3 SSIM: obtenido 0.9539 | informe 0.9538
+  OK         región 08 1f_v3 MAE: obtenido 0.0083 | informe 0.0083
+  OK         región 08 4f_v3 PSNR: obtenido 33.34 | informe 33.34
+  OK         región 08 4f_v3 SSIM: obtenido 0.9566 | informe 0.9566
+  OK         región 08 4f_v3 MAE: obtenido 0.0129 | informe 0.0129
+  OK         región 08 1f_v4 PSNR: obtenido 33.35 | informe 33.35
+  OK         región 08 1f_v4 SSIM: obtenido 0.9641 | informe 0.9641
+  OK         región 08 1f_v4 MAE: obtenido 0.0082 | informe 0.0082
+  OK         región 08 4f_v4 PSNR: obtenido 34.00 | informe 34.00
+  OK         región 08 4f_v4 SSIM: obtenido 0.9614 | informe 0.9614
+  OK         región 08 4f_v4 MAE: obtenido 0.0109 | informe 0.0109
+  OK         región 09 bicubico PSNR: obtenido 36.46 | informe 36.46
+  OK         región 09 bicubico SSIM: obtenido 0.9674 | informe 0.9674
+  OK         región 09 bicubico MAE: obtenido 0.0042 | informe 0.0042
+  OK         región 09 taa PSNR: obtenido 37.59 | informe 37.59
+  OK         región 09 taa SSIM: obtenido 0.9720 | informe 0.9720
+  OK         región 09 taa MAE: obtenido 0.0040 | informe 0.0040
+  OK         región 09 1f_v1 PSNR: obtenido 35.60 | informe 35.60
+  OK         región 09 1f_v1 SSIM: obtenido 0.9576 | informe 0.9576
+  OK         región 09 1f_v1 MAE: obtenido 0.0066 | informe 0.0066
+  OK         región 09 4f_v1 PSNR: obtenido 34.90 | informe 34.90
+  OK         región 09 4f_v1 SSIM: obtenido 0.9512 | informe 0.9512
+  OK         región 09 4f_v1 MAE: obtenido 0.0106 | informe 0.0106
+  OK         región 09 1f_v2 PSNR: obtenido 36.09 | informe 36.09
+  OK         región 09 1f_v2 SSIM: obtenido 0.9624 | informe 0.9624
+  OK         región 09 1f_v2 MAE: obtenido 0.0069 | informe 0.0069
+  OK         región 09 4f_v2 PSNR: obtenido 35.51 | informe 35.51
+  OK         región 09 4f_v2 SSIM: obtenido 0.9645 | informe 0.9645
+  OK         región 09 4f_v2 MAE: obtenido 0.0102 | informe 0.0102
+  OK         región 09 1f_v3 PSNR: obtenido 35.90 | informe 35.90
+  OK         región 09 1f_v3 SSIM: obtenido 0.9611 | informe 0.9611
+  OK         región 09 1f_v3 MAE: obtenido 0.0069 | informe 0.0069
+  OK         región 09 4f_v3 PSNR: obtenido 34.85 | informe 34.85
+  OK         región 09 4f_v3 SSIM: obtenido 0.9611 | informe 0.9611
+  OK         región 09 4f_v3 MAE: obtenido 0.0121 | informe 0.0121
+  OK         región 09 1f_v4 PSNR: obtenido 36.18 | informe 36.18
+  OK         región 09 1f_v4 SSIM: obtenido 0.9672 | informe 0.9672
+  OK         región 09 1f_v4 MAE: obtenido 0.0074 | informe 0.0074
+  OK         región 09 4f_v4 PSNR: obtenido 36.09 | informe 36.09
+  OK         región 09 4f_v4 SSIM: obtenido 0.9651 | informe 0.9651
+  OK         región 09 4f_v4 MAE: obtenido 0.0093 | informe 0.0093
+
+=== B1 a B4, región 08: banda de borde 18.9 % de los píxeles, interior 75.6 % ===
+  modelo   | MAE total | MAE banda | MAE interior | sesgo interior R,G,B (niveles) | sobreoscilación >3 niveles en banda (%) | MSE banda Y / CbCr (x1e4)
+  bicubico | 0.0045 | 0.0223 | 0.0002 | [-0.02 -0.07 -0.06] |  12.7 | 8.77 / 24.35
+  taa      | 0.0045 | 0.0221 | 0.0003 | [-0.03 -0.09 -0.07] |   8.6 | 7.57 / 16.98
+  1f_v1    | 0.0078 | 0.0286 | 0.0026 | [ 0.25 -0.58  0.05] |  40.1 | 10.29 / 28.53
+  4f_v1    | 0.0117 | 0.0271 | 0.0079 | [ 2.88 -1.1   0.47] |  36.7 | 8.13 / 21.01
+  1f_v2    | 0.0075 | 0.0256 | 0.0030 | [ 0.92 -0.63 -0.36] |  33.4 | 9.25 / 24.79
+  4f_v2    | 0.0105 | 0.0234 | 0.0074 | [ 1.3  -2.86 -0.47] |  33.4 | 7.24 / 17.11
+  1f_v3    | 0.0083 | 0.0261 | 0.0038 | [ 1.17 -0.21 -0.25] |  32.3 | 10.22 / 26.72
+  4f_v3    | 0.0129 | 0.0250 | 0.0099 | [ 1.28 -2.44  1.72] |  35.1 | 6.46 / 17.39
+  1f_v4    | 0.0082 | 0.0242 | 0.0042 | [1.65 0.03 0.98] |  25.5 | 8.88 / 23.56
+  4f_v4    | 0.0109 | 0.0239 | 0.0077 | [ 1.06 -2.41  1.07] |  34.0 | 6.22 / 15.86
+
+=== B1 a B4, región 09: banda de borde 13.6 % de los píxeles, interior 79.3 % ===
+  modelo   | MAE total | MAE banda | MAE interior | sesgo interior R,G,B (niveles) | sobreoscilación >3 niveles en banda (%) | MSE banda Y / CbCr (x1e4)
+  bicubico | 0.0042 | 0.0173 | 0.0020 | [-0.16 -0.24 -0.22] |  12.7 | 4.92 / 16.17
+  taa      | 0.0040 | 0.0163 | 0.0019 | [-0.19 -0.32 -0.32] |   5.7 | 3.54 / 11.32
+  1f_v1    | 0.0066 | 0.0232 | 0.0036 | [-0.49 -0.36 -1.08] |  32.0 | 5.87 / 18.86
+  4f_v1    | 0.0106 | 0.0236 | 0.0085 | [1.86 0.24 0.19] |  33.8 | 5.94 / 15.94
+  1f_v2    | 0.0069 | 0.0205 | 0.0045 | [ 0.58 -0.26 -0.78] |  25.2 | 5.21 / 16.30
+  4f_v2    | 0.0102 | 0.0194 | 0.0088 | [ 1.25 -0.72 -1.08] |  26.4 | 4.39 / 11.95
+  1f_v3    | 0.0069 | 0.0209 | 0.0044 | [ 0.36  0.13 -0.73] |  25.4 | 5.72 / 17.23
+  4f_v3    | 0.0121 | 0.0216 | 0.0106 | [ 1.73 -0.17 -0.1 ] |  28.7 | 4.26 / 13.21
+  1f_v4    | 0.0074 | 0.0190 | 0.0055 | [1.07 0.23 0.14] |  18.4 | 4.74 / 15.20
+  4f_v4    | 0.0093 | 0.0197 | 0.0076 | [ 0.76 -0.43  0.02] |  27.3 | 3.80 / 11.52
+
+=== B2: error con signo en el interior de cada cara, media R,G,B (niveles) y desviación estándar dentro de la cara ===
+  cara crema: GT medio [249. 235. 202.] | 66000 px
+    bicubico media [ 0.  0. -0.] | desv. [0.   0.   0.02]
+    taa      media [ 0.  0. -0.] | desv. [0.   0.   0.04]
+    1f_v1    media [-2.75 -2.5  -1.25] | desv. [0.43 0.5  0.43]
+    4f_v1    media [-3.  -2.5 -1. ] | desv. [0.71 0.5  0.03]
+    1f_v2    media [-2. -2. -1.] | desv. [0.03 0.02 0.02]
+    4f_v2    media [-2.  -2.   0.5] | desv. [0.  0.  0.5]
+    1f_v3    media [-2. -2. -2.] | desv. [0.02 0.   0.02]
+    4f_v3    media [-1.25 -1.75 -0.  ] | desv. [0.43 0.43 0.04]
+    1f_v4    media [-2. -2. -1.] | desv. [0.   0.   0.02]
+    4f_v4    media [-0.75 -0.75  0.  ] | desv. [0.43 0.43 0.03]
+  cara gris claro: GT medio [137.  139.  150.6] | 34000 px
+    bicubico media [-0.  0. -0.] | desv. [0.05 0.   0.05]
+    taa      media [-0.02  0.   -0.01] | desv. [0.13 0.   0.12]
+    1f_v1    media [-0.    0.99  1.  ] | desv. [0.05 0.08 0.05]
+    4f_v1    media [-0.  0. -0.] | desv. [0.05 0.   0.05]
+    1f_v2    media [0.   0.   0.74] | desv. [0.06 0.   0.44]
+    4f_v2    media [-0.  0. -0.] | desv. [0.07 0.   0.05]
+    1f_v3    media [-0.  0.  0.] | desv. [0.05 0.   0.07]
+    4f_v3    media [ 0.34  0.   -0.  ] | desv. [0.47 0.   0.05]
+    1f_v4    media [0.   0.   0.65] | desv. [0.06 0.   0.48]
+    4f_v4    media [ 0.  0. -0.] | desv. [0.04 0.   0.04]
+  cara gris oscuro: GT medio [66. 68. 77.] | 27000 px
+    bicubico media [0. 0. 0.] | desv. [0. 0. 0.]
+    taa      media [0. 0. 0.] | desv. [0. 0. 0.]
+    1f_v1    media [-0.  0. -0.] | desv. [0.01 0.01 0.01]
+    4f_v1    media [-0.  -0.5 -0. ] | desv. [0.02 0.5  0.01]
+    1f_v2    media [0. 0. 0.] | desv. [0. 0. 0.]
+    4f_v2    media [-0.    0.    0.75] | desv. [0.01 0.01 0.43]
+    1f_v3    media [-0. -0.  0.] | desv. [0.01 0.01 0.01]
+    4f_v3    media [ 0. -0.  0.] | desv. [0.01 0.01 0.01]
+    1f_v4    media [-0. -0. -0.] | desv. [0.02 0.01 0.01]
+    4f_v4    media [-0. -0.  0.] | desv. [0.01 0.01 0.01]
+  cara roja: GT medio [135.1  35.   42. ] | 25200 px
+    bicubico media [-0.  0.  0.] | desv. [0.06 0.   0.  ]
+    taa      media [-0.04  0.    0.  ] | desv. [0.2 0.  0. ]
+    1f_v1    media [1. 0. 1.] | desv. [0.07 0.   0.  ]
+    4f_v1    media [ 1.25  0.25 -0.25] | desv. [0.44 0.43 0.43]
+    1f_v2    media [0.75 0.   0.  ] | desv. [0.44 0.   0.  ]
+    4f_v2    media [-0.01 -0.24  0.  ] | desv. [0.09 0.43 0.01]
+    1f_v3    media [1.25 0.51 0.5 ] | desv. [0.44 0.5  0.5 ]
+    4f_v3    media [-0.5  -0.75  0.5 ] | desv. [0.5  0.43 0.5 ]
+    1f_v4    media [1. 0. 0.] | desv. [0.06 0.   0.  ]
+    4f_v4    media [ 0.23 -1.   -0.  ] | desv. [0.43 0.   0.01]
+  cara verde: GT medio [ 33. 137.  42.] | 19200 px
+    bicubico media [ 0. -0.  0.] | desv. [0.   0.06 0.  ]
+    taa      media [ 0.   -0.02  0.  ] | desv. [0.   0.15 0.  ]
+    1f_v1    media [ 0. -1.  0.] | desv. [0.   0.06 0.06]
+    4f_v1    media [ 4.25 -2.51  1.26] | desv. [0.44 1.12 0.44]
+    1f_v2    media [ 1.   -1.01 -0.25] | desv. [0.   0.08 0.44]
+    4f_v2    media [ 2.   -5.75 -0.25] | desv. [0.   0.44 0.43]
+    1f_v3    media [ 1.25 -1.   -0.49] | desv. [0.43 0.06 0.5 ]
+    4f_v3    media [ 2.25 -4.51  3.74] | desv. [0.43 0.5  0.44]
+    1f_v4    media [ 2.   -0.01  2.  ] | desv. [0.   0.08 0.  ]
+    4f_v4    media [ 1.75 -4.25  2.5 ] | desv. [0.43 0.43 0.5 ]
+  cara azul: GT medio [ 33.   35.1 147.6] | 18399 px
+    bicubico media [-0. -0. -0.] | desv. [0.03 0.05 0.08]
+    taa      media [-0.   -0.01 -0.02] | desv. [0.04 0.1  0.12]
+    1f_v1    media [-0.5   0.26 -2.  ] | desv. [0.5  0.44 0.09]
+    4f_v1    media [ 2.23  4.15 -0.4 ] | desv. [0.82 0.39 0.51]
+    1f_v2    media [ 1.38  1.23 -1.4 ] | desv. [0.71 0.43 0.5 ]
+    4f_v2    media [ 1.99  3.13 -2.88] | desv. [0.1  0.34 0.32]
+    1f_v3    media [ 0.75  1.96 -1.  ] | desv. [0.44 0.19 0.09]
+    4f_v3    media [ 3.25  4.37 -2.71] | desv. [0.44 0.49 0.46]
+    1f_v4    media [ 2.    2.   -0.01] | desv. [0.03 0.05 0.1 ]
+    4f_v4    media [ 0.99  3.43 -1.39] | desv. [0.15 0.55 0.51]
+
+=== B5: perfil del borde rojo-verde, columna 1355, niveles de 0 a 255 ===
+  gt       R  135  135  135  135  135  135   84   33   33   33   33   33   33   33
+           G   35   35   35   35   35   35   86  137  137  137  137  137  137  137
+  bicubico R  135  135  135  135  137  142  114   54   26   31   33   33   33   33
+           G   35   35   35   35   33   28   56  116  144  139  137  137  137  137
+  1f_v1    R  134  134  135  139  141  134  112   48   32   27   28   34   36   35
+           G   36   37   37   29   25   24   47  122  143  148  147  134  135  133
+  4f_v1    R  137  130  130  131  126  106   90   52   32   36   35   38   39   38
+           G   34   26   29   25   31   53   70  131  144  140  139  136  135  134
+  1f_v4    R  136  136  136  137  137  137  112   58   33   35   37   36   37   36
+           G   36   36   36   35   32   34   60  108  136  139  137  134  134  136
+  4f_v4    R  134  134  135  129  133  130  101   45   27   29   36   35   36   35
+           G   33   33   32   29   31   49   75  119  138  132  130  134  135  134
+
+=== B6: MSE por fase (y mod 2, x mod 2) en la banda de borde de la escena 03 (x1e4) y ganancia de cuatro cuadros ===
+  fases: 00 01 10 11
+  v1: control [13.56 12.62  8.42  7.35] | cuatro cuadros [10.33  8.39  8.11  6.75] | ganancia % [23.9 33.5  3.7  8.1]
+  v2: control [13.26 12.36  8.4   7.37] | cuatro cuadros [9.44 7.88 7.56 6.46] | ganancia % [28.9 36.2 10.  12.4]
+  v3: control [13.53 12.38  8.32  7.28] | cuatro cuadros [9.58 8.07 7.77 6.67] | ganancia % [29.2 34.8  6.7  8.4]
+  v4: control [13.18 12.26  8.22  7.19] | cuatro cuadros [9.37 7.88 7.6  6.43] | ganancia % [28.9 35.7  7.6 10.5]
+
+=== Resumen: 200 de 200 valores coinciden con el informe ===
+Salidas guardadas en /content/drive/MyDrive/TT2/verificacion
+
+=== Análisis A: brecha validación − entrenamiento (dB) en la mejor época ===
+  OMITIDO: no se encontró /content/drive/MyDrive/TT2/metricas_entrenamiento.xlsx
+
+=== Análisis A: brecha validación − entrenamiento (dB) en la mejor época ===
+  v1 1f: mejor época 15 | PSNR de validación 36.09 | brecha +2.11
+  v1 4f: mejor época 29 | PSNR de validación 36.41 | brecha +1.18
+  v2 1f: mejor época 31 | PSNR de validación 35.90 | brecha +1.92
+  v2 4f: mejor época 18 | PSNR de validación 36.63 | brecha +1.40
+  v3 1f: mejor época 23 | PSNR de validación 35.70 | brecha +1.21
+  v3 4f: mejor época 47 | PSNR de validación 36.76 | brecha +1.78
+  v4 1f: mejor época 45 | PSNR de validación 36.14 | brecha +1.72
+  v4 4f: mejor época 32 | PSNR de validación 36.79 | brecha +1.59
+
+=== Verificación de las Tablas 35, 36, C8 y C9 (regiones en 8 bits) ===
+  OK         región 08 bicubico PSNR: obtenido 33.54 | informe 33.54
+  OK         región 08 bicubico SSIM: obtenido 0.9696 | informe 0.9696
+  OK         región 08 bicubico MAE: obtenido 0.0045 | informe 0.0045
+  OK         región 08 taa PSNR: obtenido 34.59 | informe 34.59
+  OK         región 08 taa SSIM: obtenido 0.9697 | informe 0.9697
+  OK         región 08 taa MAE: obtenido 0.0045 | informe 0.0045
+  OK         región 08 1f_v1 PSNR: obtenido 32.73 | informe 32.73
+  OK         región 08 1f_v1 SSIM: obtenido 0.9500 | informe 0.9500
+  OK         región 08 1f_v1 MAE: obtenido 0.0078 | informe 0.0078
+  OK         región 08 4f_v1 PSNR: obtenido 33.02 | informe 33.02
+  OK         región 08 4f_v1 SSIM: obtenido 0.9446 | informe 0.9446
+  OK         región 08 4f_v1 MAE: obtenido 0.0117 | informe 0.0117
+  OK         región 08 1f_v2 PSNR: obtenido 33.23 | informe 33.23
+  OK         región 08 1f_v2 SSIM: obtenido 0.9588 | informe 0.9588
+  OK         región 08 1f_v2 MAE: obtenido 0.0075 | informe 0.0075
+  OK         región 08 4f_v2 PSNR: obtenido 33.59 | informe 33.59
+  OK         región 08 4f_v2 SSIM: obtenido 0.9600 | informe 0.9600
+  OK         región 08 4f_v2 MAE: obtenido 0.0105 | informe 0.0105
+  OK         región 08 1f_v3 PSNR: obtenido 32.93 | informe 32.93
+  OK (±1)    región 08 1f_v3 SSIM: obtenido 0.9539 | informe 0.9538
+  OK         región 08 1f_v3 MAE: obtenido 0.0083 | informe 0.0083
+  OK         región 08 4f_v3 PSNR: obtenido 33.34 | informe 33.34
+  OK         región 08 4f_v3 SSIM: obtenido 0.9566 | informe 0.9566
+  OK         región 08 4f_v3 MAE: obtenido 0.0129 | informe 0.0129
+  OK         región 08 1f_v4 PSNR: obtenido 33.35 | informe 33.35
+  OK         región 08 1f_v4 SSIM: obtenido 0.9641 | informe 0.9641
+  OK         región 08 1f_v4 MAE: obtenido 0.0082 | informe 0.0082
+  OK         región 08 4f_v4 PSNR: obtenido 34.00 | informe 34.00
+  OK         región 08 4f_v4 SSIM: obtenido 0.9614 | informe 0.9614
+  OK         región 08 4f_v4 MAE: obtenido 0.0109 | informe 0.0109
+  OK         región 09 bicubico PSNR: obtenido 36.46 | informe 36.46
+  OK         región 09 bicubico SSIM: obtenido 0.9674 | informe 0.9674
+  OK         región 09 bicubico MAE: obtenido 0.0042 | informe 0.0042
+  OK         región 09 taa PSNR: obtenido 37.59 | informe 37.59
+  OK         región 09 taa SSIM: obtenido 0.9720 | informe 0.9720
+  OK         región 09 taa MAE: obtenido 0.0040 | informe 0.0040
+  OK         región 09 1f_v1 PSNR: obtenido 35.60 | informe 35.60
+  OK         región 09 1f_v1 SSIM: obtenido 0.9576 | informe 0.9576
+  OK         región 09 1f_v1 MAE: obtenido 0.0066 | informe 0.0066
+  OK         región 09 4f_v1 PSNR: obtenido 34.90 | informe 34.90
+  OK         región 09 4f_v1 SSIM: obtenido 0.9512 | informe 0.9512
+  OK         región 09 4f_v1 MAE: obtenido 0.0106 | informe 0.0106
+  OK         región 09 1f_v2 PSNR: obtenido 36.09 | informe 36.09
+  OK         región 09 1f_v2 SSIM: obtenido 0.9624 | informe 0.9624
+  OK         región 09 1f_v2 MAE: obtenido 0.0069 | informe 0.0069
+  OK         región 09 4f_v2 PSNR: obtenido 35.51 | informe 35.51
+  OK         región 09 4f_v2 SSIM: obtenido 0.9645 | informe 0.9645
+  OK         región 09 4f_v2 MAE: obtenido 0.0102 | informe 0.0102
+  OK         región 09 1f_v3 PSNR: obtenido 35.90 | informe 35.90
+  OK         región 09 1f_v3 SSIM: obtenido 0.9611 | informe 0.9611
+  OK         región 09 1f_v3 MAE: obtenido 0.0069 | informe 0.0069
+  OK         región 09 4f_v3 PSNR: obtenido 34.85 | informe 34.85
+  OK         región 09 4f_v3 SSIM: obtenido 0.9611 | informe 0.9611
+  OK         región 09 4f_v3 MAE: obtenido 0.0121 | informe 0.0121
+  OK         región 09 1f_v4 PSNR: obtenido 36.18 | informe 36.18
+  OK         región 09 1f_v4 SSIM: obtenido 0.9672 | informe 0.9672
+  OK         región 09 1f_v4 MAE: obtenido 0.0074 | informe 0.0074
+  OK         región 09 4f_v4 PSNR: obtenido 36.09 | informe 36.09
+  OK         región 09 4f_v4 SSIM: obtenido 0.9651 | informe 0.9651
+  OK         región 09 4f_v4 MAE: obtenido 0.0093 | informe 0.0093
+
+=== B1 a B4, región 08: banda de borde 18.9 % de los píxeles, interior 75.6 % ===
+  modelo   | MAE total | MAE banda | MAE interior | sesgo interior R,G,B (niveles) | sobreoscilación >3 niveles en banda (%) | MSE banda Y / CbCr (x1e4)
+  bicubico | 0.0045 | 0.0223 | 0.0002 | [-0.02 -0.07 -0.06] |  12.7 | 8.77 / 24.35
+  taa      | 0.0045 | 0.0221 | 0.0003 | [-0.03 -0.09 -0.07] |   8.6 | 7.57 / 16.98
+  1f_v1    | 0.0078 | 0.0286 | 0.0026 | [ 0.25 -0.58  0.05] |  40.1 | 10.29 / 28.53
+  4f_v1    | 0.0117 | 0.0271 | 0.0079 | [ 2.88 -1.1   0.47] |  36.7 | 8.13 / 21.01
+  1f_v2    | 0.0075 | 0.0256 | 0.0030 | [ 0.92 -0.63 -0.36] |  33.4 | 9.25 / 24.79
+  4f_v2    | 0.0105 | 0.0234 | 0.0074 | [ 1.3  -2.86 -0.47] |  33.4 | 7.24 / 17.11
+  1f_v3    | 0.0083 | 0.0261 | 0.0038 | [ 1.17 -0.21 -0.25] |  32.3 | 10.22 / 26.72
+  4f_v3    | 0.0129 | 0.0250 | 0.0099 | [ 1.28 -2.44  1.72] |  35.1 | 6.46 / 17.39
+  1f_v4    | 0.0082 | 0.0242 | 0.0042 | [1.65 0.03 0.98] |  25.5 | 8.88 / 23.56
+  4f_v4    | 0.0109 | 0.0239 | 0.0077 | [ 1.06 -2.41  1.07] |  34.0 | 6.22 / 15.86
+
+=== B1 a B4, región 09: banda de borde 13.6 % de los píxeles, interior 79.3 % ===
+  modelo   | MAE total | MAE banda | MAE interior | sesgo interior R,G,B (niveles) | sobreoscilación >3 niveles en banda (%) | MSE banda Y / CbCr (x1e4)
+  bicubico | 0.0042 | 0.0173 | 0.0020 | [-0.16 -0.24 -0.22] |  12.7 | 4.92 / 16.17
+  taa      | 0.0040 | 0.0163 | 0.0019 | [-0.19 -0.32 -0.32] |   5.7 | 3.54 / 11.32
+  1f_v1    | 0.0066 | 0.0232 | 0.0036 | [-0.49 -0.36 -1.08] |  32.0 | 5.87 / 18.86
+  4f_v1    | 0.0106 | 0.0236 | 0.0085 | [1.86 0.24 0.19] |  33.8 | 5.94 / 15.94
+  1f_v2    | 0.0069 | 0.0205 | 0.0045 | [ 0.58 -0.26 -0.78] |  25.2 | 5.21 / 16.30
+  4f_v2    | 0.0102 | 0.0194 | 0.0088 | [ 1.25 -0.72 -1.08] |  26.4 | 4.39 / 11.95
+  1f_v3    | 0.0069 | 0.0209 | 0.0044 | [ 0.36  0.13 -0.73] |  25.4 | 5.72 / 17.23
+  4f_v3    | 0.0121 | 0.0216 | 0.0106 | [ 1.73 -0.17 -0.1 ] |  28.7 | 4.26 / 13.21
+  1f_v4    | 0.0074 | 0.0190 | 0.0055 | [1.07 0.23 0.14] |  18.4 | 4.74 / 15.20
+  4f_v4    | 0.0093 | 0.0197 | 0.0076 | [ 0.76 -0.43  0.02] |  27.3 | 3.80 / 11.52
+
+=== Resumen: 260 de 260 valores coinciden con el informe ===
+Salidas guardadas en /content/drive/MyDrive/TT2/verificacion
+
+=== Resumen: 260 de 260 valores coinciden con el informe ===

@@ -31,7 +31,7 @@ La estructura sigue el orden del trabajo: captura de datos, entrenamiento y eval
 
 ```
 repositorio/
-├── 1_captura/          construcción y verificación del dataset
+├── 1_captura/                  construcción y verificación del dataset
 │   ├── proyecto_godot_captura/ sistema de captura en Godot 4.7.1 (carpeta capture_rig/)
 │   ├── posiciones_camara.xlsx  posiciones de cámara por escena
 │   ├── capturas_exploratorias/ capturas de la selección de escenas, por categoría
@@ -39,13 +39,14 @@ repositorio/
 │   │                           y comparación de los cuatro cuadros con el ground truth
 │   └── resultados/             reportes de la verificación y del análisis del glow
 │
-├── 2_entrenamiento/    implementación y entrenamiento de los modelos
+├── 2_entrenamiento/            implementación y entrenamiento de los modelos
 │   ├── notebooks/              pruebas iniciales y notebooks de las ejecuciones v1 a v4
 │   ├── checkpoints/            modelos entrenados de las ocho ejecuciones y estados de reanudación
 │   ├── historial/              PSNR de validación y error de entrenamiento por época
-│   └── scripts/                verificación de la rotación CPU/GPU, inspección de checkpoints
+│   └── scripts/                verificación de la rotación CPU/GPU, inspección de checkpoints.
 │
-├── 3_evaluacion/       evaluación experimental
+├── 3_evaluacion/               evaluación experimental
+│   ├── verificacion/           verificación de métricas y análisis complementarios
 │  		WiP
 │  		...
 │
