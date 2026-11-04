@@ -100,7 +100,7 @@ Toda comparación con el _ground truth_ debe hacerse en la grilla del _ground tr
 
 Las imágenes con sufijo `_1080p` son derivadas, no capturas. Se generan con `1_captura/scripts/procesar_resoluciones/procesar_resoluciones.py`:
 
-- **`_gt_1080p`:** reducción del _ground truth_ por promedio exacto de bloques de 2×2 píxeles, equivalente a un supermuestreo de 4x;
+- **`_gt_1080p`:** reducción del _ground truth_ por promedio exacto de bloques de 2×2 píxeles, aproximadamente equivalente a un supermuestreo de 4x;
 - **`_taa540p_1080p`:** ampliación de la captura con TAA por interpolación bicúbica.
 
 La copia a 1080p del cuadro 1 (`_frame1_1080p`), usada como referencia bicúbica en la evaluación, no forma parte del _dataset_: la genera la celda de evaluación de cada _notebook_.
@@ -114,7 +114,8 @@ Los 503 grupos se verificaron con `1_captura/scripts/validar_dataset/validar_dat
 - **_Ground truth_ aproximado en bordes de alto contraste.** El _ground truth_ a 1080p promedia valores de color ya codificados y después del mapeo tonal, por lo que su equivalencia con un supermuestreo hecho en el motor es aproximada en esos bordes.
 - **Aspecto distinto al de producción.** El efecto _glow_ está desactivado, así que las imágenes no reproducen el aspecto final de las demos con ese efecto.
 - **Escenas estáticas.** Las escenas son estáticas durante cada ráfaga, de modo que el _dataset_ no sirve para estudiar contenido en movimiento.
-- **Evaluación limitada.** El conjunto de evaluación tiene una sola posición por escena.
+- **Evaluación limitada.** El conjunto de evaluación tiene tres escenas, una por categoría, con una sola posición de cámara cada una.
+- **Sin sesgo de nivel de detalle.** Los cuadros de baja resolución se capturaron sin el sesgo negativo de nivel de detalle de las texturas (_Mip Bias_), así que contienen menos detalle de textura que los de protocolos como QRISP.
 - **Cobertura incompleta del bloque de 2×2.** Los cuatro desplazamientos dejan uno de los cuatro subcuadrantes de cada píxel sin muestrear.
 
 El detalle de todas estas condiciones se encuentra en el documento del trabajo de título.

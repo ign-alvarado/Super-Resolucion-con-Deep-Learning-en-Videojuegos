@@ -1,6 +1,6 @@
 # TT2_CST_INF.ipynb
 
-Mide el costo de inferencia de las dos arquitecturas del TT2, la ESPCN de 1 cuadro y la de 4 cuadros. Corresponde a la Etapa 5, sección 8 (Tabla 18).
+Mide el costo de inferencia de las dos arquitecturas del TT2, la ESPCN de 1 cuadro y la de 4 cuadros. Corresponde a la Sección 7.6 y la Tabla 38 del informe.
 
 ## Para qué sirve
 
@@ -37,6 +37,8 @@ El tiempo depende solo de la arquitectura, no de los pesos, así que el resultad
 ## Salida
 
 `costo_inferencia_AAAAMMDD_HHMM.csv`, con la mediana y los percentiles 5 y 95 de cada ronda y variante. La medición reportada en el TT2 corresponde a `costo_inferencia_20260930_0033.csv`.
+
+Resultado del TT2 (mediana de tres rondas): 11,12 ms con un cuadro y 14,04 ms con cuatro para la red sola (+26 %), y 12,12 y 17,66 ms con la copia de la entrada. Las operaciones por cuadro son 13,84 y 21,30 GMAC (+54 %).
 
 ## Limitaciones
 

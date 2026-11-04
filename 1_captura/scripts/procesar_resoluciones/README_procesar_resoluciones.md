@@ -8,7 +8,7 @@ El protocolo de captura guarda el _ground truth_ a 2160p y la captura con TAA a 
 
 | Entrada | Conversión | Salida |
 | --- | --- | --- |
-| `*_gt.png` (3840×2160) | Reducción con filtro de caja: cada píxel de salida es el promedio exacto de un bloque de 2×2. Equivale a un supermuestreo de 4x | `*_gt_1080p.png` |
+| `*_gt.png` (3840×2160) | Reducción con filtro de caja: cada píxel de salida es el promedio exacto de un bloque de 2×2. Equivale aproximadamente a un supermuestreo de 4x (ver Consideraciones) | `*_gt_1080p.png` |
 | `*_taa540p.png` (960×540) | Ampliación por interpolación bicúbica (núcleo de Keys) | `*_taa540p_1080p.png` |
 
 Los archivos originales no se modifican ni se eliminan.
@@ -44,4 +44,4 @@ Se recomienda ejecutar primero con `--dry-run` para revisar la lista de archivos
 ## Consideraciones
 
 - El filtro de caja promedia valores de color ya codificados en sRGB y después del mapeo tonal, no la luz en su escala física. La equivalencia con un supermuestreo hecho dentro del motor es, por eso, aproximada en bordes de alto contraste.
-- La copia a 1080p del cuadro de control (`*_frame1_1080p.png`), usada como referencia bicúbica, no la genera este script, sino la celda de evaluación de los _notebooks_ de entrenamiento
+- La copia a 1080p del cuadro de control (`*_frame1_1080p.png`), usada como referencia bicúbica, no la genera este script, sino la celda de evaluación de los _notebooks_ de entrenamiento.

@@ -4,7 +4,7 @@ Realiza el contraste estadístico de la hipótesis H1 del TT2: si la ESPCN de cu
 
 ## Para qué sirve
 
-Aplica el criterio de tres vías que fija el TT1 (sección 5.4.4) a cada ejecución de entrenamiento (v1 a v4) y a cada métrica (PSNR y SSIM), con la escena como unidad de análisis (n = 3). La ejecución v1 es la principal; v2, v3 y v4 son análisis de sensibilidad y se analizan por separado.
+Aplica el criterio de tres vías que fija el TT1 (sección 5.4.4; Secciones 5.1.4 y 7.1.4 del informe) a cada ejecución de entrenamiento (v1 a v4) y a cada métrica (PSNR y SSIM), con la escena como unidad de análisis (n = 3). La ejecución v1 es la principal; v2, v3 y v4 son análisis de sensibilidad y se analizan por separado.
 
 ## Requisitos
 
@@ -57,6 +57,10 @@ La diferencia se calcula como cuatro cuadros menos un cuadro, de modo que un val
 | En contra de H1 | Intervalo analítico de $d_z$ contenido en (−0,5; 0,5), es decir, un efecto pequeño con intervalo estrecho en torno a cero |
 | En contra de H1 (efecto en la dirección opuesta) | Diferencia media negativa y, además, _p_ menor que 0,05 o intervalo de $d_z$ por debajo de cero: un efecto significativo a favor de la variante de un cuadro |
 | Inconcluyente | Cualquier otro caso, en particular un resultado no significativo con intervalo amplio |
+
+El script clasifica cada métrica por separado. Para la ejecución en su conjunto, el informe aplica una regla conjunta (Sección 7.1.4 y fila 8 de la Tabla 40): una ejecución está a favor de H1 solo si lo está en PSNR y en SSIM. Con esa regla, las cuatro ejecuciones son inconcluyentes. El umbral de ±0,5 para la evidencia en contra se fijó después de conocer los resultados y, con tres escenas, ningún intervalo puede quedar contenido en él.
+
+Como análisis de sensibilidad, el informe cita el valor _p_ unilateral, que es la mitad del bilateral cuando la diferencia media es positiva. El script no lo calcula ni lo usa para clasificar.
 
 ## Salidas
 

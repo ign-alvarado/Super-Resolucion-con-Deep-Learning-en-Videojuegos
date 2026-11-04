@@ -40,6 +40,8 @@ pip install openpyxl        # opcional: habilita exportar métricas también a .
 
 `torch` se ejecuta en GPU automáticamente si hay una disponible (CUDA); si no, usa CPU sin configuración adicional.
 
+En el TT2 la herramienta se ejecutó en un equipo local con Windows, con PyTorch 2.5.1 (CUDA 12.1), torchmetrics 1.9.0, NumPy 2.4.6, Pillow 12.3.0, OpenCV 5.0.0.93 y openpyxl 3.1.5, versiones instaladas al cierre del proyecto (Tabla D2 del informe).
+
 ## 4. Cómo ejecutar
 
 ```bash
@@ -184,5 +186,5 @@ Las variantes que no existen en la carpeta de la escena se omiten con un aviso, 
 
 ## 11. Relación con las métricas del TT2
 
-Las métricas se calculan con torchmetrics sobre valores normalizados a [0, 1] (rango de datos 1,0), con los parámetros por defecto del SSIM (ventana gaussiana de 11×11 y desviación estándar de 1,5), sobre los tres canales de color. Es la misma configuración de la celda de evaluación de los _notebooks_, por lo que las métricas regionales son comparables con las de las escenas completas.
+Las métricas se calculan con torchmetrics sobre valores normalizados a [0, 1] (rango de datos 1,0), con los parámetros por defecto del SSIM (ventana gaussiana de 11×11 y desviación estándar de 1,5), sobre los tres canales de color. Es la misma configuración de la celda de evaluación de los _notebooks_. Las métricas regionales se calculan sobre las reconstrucciones guardadas en PNG de 8 bits, mientras que las de escena completa se calculan en punto flotante sin cuantizar; la diferencia solo es relevante en zonas de error casi nulo, como la región 03 (cielo). Las métricas de las regiones 08 y 09 se reprodujeron exactamente en Colab con el notebook de verificación (Anexo E.5 del informe). Las métricas regionales son descriptivas: las regiones no son unidades estadísticas independientes y no intervienen en el contraste de H1.
 

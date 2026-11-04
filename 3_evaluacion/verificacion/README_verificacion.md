@@ -12,13 +12,13 @@
 | Tabla 11 | PSNR medio del bicúbico en entrenamiento (38,70 dB) y en evaluación (33,26 dB) |
 | Tablas 35, 36, C8 y C9 | PSNR, SSIM y MAE de las regiones 08 y 09 de la escena 03, medidos sobre las reconstrucciones en 8 bits |
 
-Cada valor se marca `OK` si coincide con el informe al mismo número de decimales, `OK (±1)` si difiere en una unidad del último decimal y `DIFERENCIA` en otro caso. Las diferencias de una unidad son esperables entre ejecuciones en GPU o con otra versión de PyTorch. La última celda informa cuántos valores coinciden.
+En el TT2, los 200 valores recalculados coinciden con los publicados, cinco de ellos con una diferencia de una unidad en el último decimal (Sección 7.10 del informe). Cada valor se marca `OK` si coincide con el informe al mismo número de decimales, `OK (±1)` si difiere en una unidad del último decimal y `DIFERENCIA` en otro caso. Las diferencias de una unidad son esperables entre ejecuciones en GPU o con otra versión de PyTorch. La última celda informa cuántos valores coinciden.
 
 La verificación de las Tablas 20 a 22 confirma además que la entrada de 12 canales concatena los cuadros 1 a 4 en ese orden.
 
 ## Análisis complementarios
 
-Son descriptivos y se hicieron después de conocer los resultados, de modo que no forman parte del contraste de H1.
+Son descriptivos y se hicieron después de conocer los resultados, de modo que no forman parte del contraste de H1. En el informe, el análisis A corresponde a la Sección 6.1.5; el B, a los Anexos E.5, E.6 y E.8; el C, a la Sección 7.3.2, y el D, al Anexo E.1.
 
 - **A. Brecha entre validación y entrenamiento.** El PSNR de entrenamiento se calcula con la pérdida MSE media de cada época, como 10·log10(1 / pérdida). La brecha es el PSNR de validación menos el de entrenamiento en la mejor época de cada variante. Sirve para ver si la partición por muestra favorece más a una variante que a la otra. Las pérdidas de v1 y v2 están redondeadas a 4 decimales en la planilla, así que esas brechas son solo indicativas.
 - **B. Regiones 08 y 09 de la escena 03.** Separa el error de cada modelo entre la banda de borde (a 3 px o menos de un borde del ground truth) y el interior (a 6 px o más). Calcula el sesgo de color con signo en el interior de cada cara, el porcentaje de píxeles de borde con sobreoscilación de más de 3 niveles y el error en luminancia frente a crominancia (YCbCr). También entrega el perfil del borde rojo-verde y el error por fase de PixelShuffle (fila y columna par o impar).

@@ -8,8 +8,8 @@ Para cada una de las nueve regiones de interés, reúne en una sola imagen los r
 
 | Grilla | Contenido | Disposición | Uso en el TT2 |
 | --- | --- | --- | --- |
-| A | 1. _Ground truth_; 2. ESPCN de 1 cuadro, v1; 3. ESPCN de 4 cuadros, v1; 4. cuadro de 540p sin antialiasing, bicúbico a 1080p; 5. cuadro de 540p con TAA, bicúbico a 1080p | 2 filas × 3 columnas; la sexta celda queda en blanco | Grilla de cada región |
-| B | Fila superior: ESPCN de 1 cuadro, v1 a v4. Fila inferior: ESPCN de 4 cuadros, v1 a v4 | 2 filas × 4 columnas | Ilustraciones C1 a C9 del Anexo C |
+| A | 1. _Ground truth_; 2. ESPCN de 1 cuadro, v1; 3. ESPCN de 4 cuadros, v1; 4. cuadro de 540p sin antialiasing, bicúbico a 1080p; 5. cuadro de 540p con TAA, bicúbico a 1080p | 2 filas × 3 columnas; la sexta celda queda en blanco | Grilla A de cada región (Sección 7.4) |
+| B | Fila superior: ESPCN de 1 cuadro, v1 a v4. Fila inferior: ESPCN de 4 cuadros, v1 a v4 | 2 filas × 4 columnas | Ilustraciones C2 a C10 del Anexo C |
 
 Cada celda se rotula con un número en su esquina superior izquierda, y la leyenda de cada grilla se imprime en la consola para el pie de figura.
 

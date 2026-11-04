@@ -4,7 +4,7 @@ Verifica que rotar un parche en 90° produce exactamente el mismo resultado en C
 
 ## Para qué sirve
 
-En la ejecución de cuatro cuadros v4, las imágenes se precargaron en la memoria de la GPU y el aumento de datos (espejado y rotación en múltiplos de 90°) pasó a ejecutarse allí, en lugar de ejecutarse sobre imágenes PIL en la CPU como en las demás ejecuciones. Esta prueba comprueba que el cambio de dispositivo no altera los parches, de modo que las ocho ejecuciones siguen siendo comparables en cuanto al aumento de datos.
+En la ejecución de cuatro cuadros v4, las imágenes se precargaron en la memoria de la GPU y el aumento de datos (espejado y rotación en múltiplos de 90°) pasó a ejecutarse allí, en lugar de ejecutarse sobre imágenes PIL en la CPU como en las demás ejecuciones. Esta prueba comprueba que el cambio de dispositivo no altera los parches, de modo que los ocho entrenamientos de las cuatro ejecuciones siguen siendo comparables en cuanto al aumento de datos (Sección 6.2.3 e Ilustración B3 del informe).
 
 ## Requisitos
 
