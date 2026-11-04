@@ -1,0 +1,21 @@
+Checkpoint v2 cargado: epoch 31, best_psnr=35.90 dB
+
+Escena 01:
+  Modelo v2 -> PSNR 27.71 dB | SSIM 0.8805 | MAE 0.0171
+  TAA       -> PSNR 27.52 dB | SSIM 0.8732 | MAE 0.0171
+  Bicúbico  -> PSNR 27.79 dB | SSIM 0.8860 | MAE 0.0162
+
+Escena 02:
+  Modelo v2 -> PSNR 36.98 dB | SSIM 0.9570 | MAE 0.0056
+  TAA       -> PSNR 37.59 dB | SSIM 0.9574 | MAE 0.0050
+  Bicúbico  -> PSNR 36.93 dB | SSIM 0.9586 | MAE 0.0051
+
+Escena 03:
+  Modelo v2 -> PSNR 35.12 dB | SSIM 0.9388 | MAE 0.0086
+  TAA       -> PSNR 35.07 dB | SSIM 0.9326 | MAE 0.0079
+  Bicúbico  -> PSNR 35.06 dB | SSIM 0.9304 | MAE 0.0082
+
+--- Resumen final v2 (todas las escenas) ---
+{'escena': 1, 'modelo': {'psnr': 27.711156845092773, 'ssim': 0.8805015683174133, 'mae': 0.017127126455307007}, 'taa': {'psnr': 27.51668930053711, 'ssim': 0.8732296228408813, 'mae': 0.017060913145542145}, 'bicubico': {'psnr': 27.793058395385742, 'ssim': 0.8860124349594116, 'mae': 0.01620372198522091}}
+{'escena': 2, 'modelo': {'psnr': 36.97804641723633, 'ssim': 0.957008421421051, 'mae': 0.005608227103948593}, 'taa': {'psnr': 37.594547271728516, 'ssim': 0.9573774933815002, 'mae': 0.004979202523827553}, 'bicubico': {'psnr': 36.931983947753906, 'ssim': 0.9586260318756104, 'mae': 0.005099189002066851}}
+{'escena': 3, 'modelo': {'psnr': 35.11762237548828, 'ssim': 0.9388236403465271, 'mae': 0.008588751778006554}, 'taa': {'psnr': 35.0655403137207, 'ssim': 0.9326125383377075, 'mae': 0.007882624864578247}, 'bicubico': {'psnr': 35.05616760253906, 'ssim': 0.9303780794143677, 'mae': 0.008187493309378624}}

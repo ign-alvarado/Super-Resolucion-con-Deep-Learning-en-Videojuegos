@@ -1,0 +1,11 @@
+track,gt,x0,y0,x1,y1,tam,psnr_db,ssim,mae
+eval_escena1_posicion_1_frame1_1080p.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.5625,0.8231,0.0329
+eval_escena1_posicion_1_taa540p_1080p.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.2252,0.7984,0.0349
+sr_espcn_1frame_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.5266,0.8119,0.0353
+sr_espcn_1frame_v2_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.448,0.8116,0.0343
+sr_espcn_1frame_v3_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.5185,0.8126,0.035
+sr_espcn_1frame_v4_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.3247,0.8102,0.035
+sr_espcn_4frame_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.6505,0.825,0.0338
+sr_espcn_4frame_v2_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.7407,0.8309,0.0334
+sr_espcn_4frame_v3_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.6216,0.8277,0.0331
+sr_espcn_4frame_v4_escena01.png,eval_escena1_posicion_1_gt_1080p.png,205,127,605,527,400,23.7222,0.8302,0.0325

@@ -1,0 +1,12 @@
+Región capturada: x[1239:1539] y[600:900] tamaño 300x300
+
+eval_escena3_posicion_1_frame1_1080p.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 33.54 dB | SSIM 0.9696 | MAE 0.0045
+eval_escena3_posicion_1_taa540p_1080p.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 34.59 dB | SSIM 0.9697 | MAE 0.0045
+sr_espcn_1frame_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 32.73 dB | SSIM 0.9500 | MAE 0.0078
+sr_espcn_1frame_v2_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 33.23 dB | SSIM 0.9588 | MAE 0.0075
+sr_espcn_1frame_v3_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 32.93 dB | SSIM 0.9538 | MAE 0.0083
+sr_espcn_1frame_v4_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 33.35 dB | SSIM 0.9641 | MAE 0.0082
+sr_espcn_4frame_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 33.02 dB | SSIM 0.9446 | MAE 0.0117
+sr_espcn_4frame_v2_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 33.59 dB | SSIM 0.9600 | MAE 0.0105
+sr_espcn_4frame_v3_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 33.34 dB | SSIM 0.9566 | MAE 0.0129
+sr_espcn_4frame_v4_escena03.png vs eval_escena3_posicion_1_gt_1080p.png -> PSNR 34.00 dB | SSIM 0.9614 | MAE 0.0109

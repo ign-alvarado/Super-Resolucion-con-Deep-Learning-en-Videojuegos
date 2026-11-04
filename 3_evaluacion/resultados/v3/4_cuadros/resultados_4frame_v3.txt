@@ -1,0 +1,44 @@
+Checkpoint v3 cargado: epoch 47, best_psnr=36.76 dB
+
+Escena 01:
+  Modelo (4f, v3) -> PSNR 27.95 dB | SSIM 0.8894 | MAE 0.0167
+  TAA             -> PSNR 27.52 dB | SSIM 0.8732 | MAE 0.0171
+  Bicúbico        -> PSNR 27.79 dB | SSIM 0.8860 | MAE 0.0162
+
+Escena 02:
+  Modelo (4f, v3) -> PSNR 37.69 dB | SSIM 0.9606 | MAE 0.0058
+  TAA             -> PSNR 37.59 dB | SSIM 0.9574 | MAE 0.0050
+  Bicúbico        -> PSNR 36.93 dB | SSIM 0.9586 | MAE 0.0051
+
+Escena 03:
+  Modelo (4f, v3) -> PSNR 35.81 dB | SSIM 0.9449 | MAE 0.0088
+  TAA             -> PSNR 35.07 dB | SSIM 0.9326 | MAE 0.0079
+  Bicúbico        -> PSNR 35.06 dB | SSIM 0.9304 | MAE 0.0082
+
+--- Resumen final v3 (multi-cuadro, todas las escenas) ---
+{'escena': 1, 'modelo': {'psnr': 27.948055267333984, 'ssim': 0.8893682360649109, 'mae': 0.01673060469329357}, 'taa': {'psnr': 27.51668930053711, 'ssim': 0.8732296228408813, 'mae': 0.017060913145542145}, 'bicubico': {'psnr': 27.793058395385742, 'ssim': 0.8860124349594116, 'mae': 0.01620372198522091}}
+{'escena': 2, 'modelo': {'psnr': 37.693695068359375, 'ssim': 0.960607647895813, 'mae': 0.0057677216827869415}, 'taa': {'psnr': 37.594547271728516, 'ssim': 0.9573774933815002, 'mae': 0.004979202523827553}, 'bicubico': {'psnr': 36.931983947753906, 'ssim': 0.9586260318756104, 'mae': 0.005099189002066851}}
+{'escena': 3, 'modelo': {'psnr': 35.808868408203125, 'ssim': 0.9448686838150024, 'mae': 0.00876751821488142}, 'taa': {'psnr': 35.0655403137207, 'ssim': 0.9326125383377075, 'mae': 0.007882624864578247}, 'bicubico': {'psnr': 35.05616760253906, 'ssim': 0.9303780794143677, 'mae': 0.008187493309378624}}
+
+--- 4 cuadros: v1 vs v2 vs v3 (PSNR dB | SSIM | MAE) ---
+Escena 01
+  4c v1: 27.95 | 0.8875 | 0.0173
+  4c v2: 28.03 | 0.8913 | 0.0172
+  4c v3: 27.95 | 0.8894 | 0.0167
+  TAA: 27.52 | 0.8732 | 0.0171   Bicúbico: 27.79 | 0.8860 | 0.0162
+Escena 02
+  4c v1: 37.38 | 0.9585 | 0.0067
+  4c v2: 37.72 | 0.9616 | 0.0057
+  4c v3: 37.69 | 0.9606 | 0.0058
+  TAA: 37.59 | 0.9574 | 0.0050   Bicúbico: 36.93 | 0.9586 | 0.0051
+Escena 03
+  4c v1: 35.63 | 0.9424 | 0.0091
+  4c v2: 35.93 | 0.9454 | 0.0087
+  4c v3: 35.81 | 0.9449 | 0.0088
+  TAA: 35.07 | 0.9326 | 0.0079   Bicúbico: 35.06 | 0.9304 | 0.0082
+
+--- Par v3: 4 cuadros (v3) - 1 cuadro (v3) ---
+Escena 01: dPSNR = +0.1858 dB | dSSIM = +0.0083
+Escena 02: dPSNR = +0.7216 dB | dSSIM = +0.0037
+Escena 03: dPSNR = +0.7379 dB | dSSIM = +0.0060
+Media: dPSNR = +0.5484 dB | dSSIM = +0.0060

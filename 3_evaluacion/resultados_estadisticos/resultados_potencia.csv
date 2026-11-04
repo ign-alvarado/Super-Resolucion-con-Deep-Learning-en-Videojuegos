@@ -1,0 +1,7 @@
+analisis,n,alfa,d_z,potencia
+dz_minimo_detectable,3,0.05,3.2640435496995703,0.8
+dz_minimo_detectable,4,0.05,2.127949343257807,0.8
+dz_minimo_detectable,5,0.05,1.6819969659556928,0.8
+potencia,3,0.05,0.2,0.0555412759647857
+potencia,3,0.05,0.5,0.0841070558963894
+potencia,3,0.05,0.8,0.1348853992309049
