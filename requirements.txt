@@ -1,2 +1,27 @@
 # Dependencias del repositorio.
-# WiP
+#
+# Las versiones fijadas son las que usaron el entrenamiento y la evaluación
+# (Google Colab, Python 3.13.15, GPU NVIDIA Tesla T4), según la salida de
+# instalación de los notebooks.
+#
+# PyTorch con soporte CUDA 12.8 se instala desde el índice oficial de PyTorch:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+# En Google Colab, torch y torchvision ya vienen preinstalados.
+
+# --- Entrenamiento, evaluación y costo de inferencia ---
+torch==2.11.0
+torchvision                 # versión preinstalada en Colab junto a torch 2.11.0; no se registró
+torchmetrics==1.9.0
+lightning-utilities==0.15.3 # dependencia de torchmetrics
+numpy==2.1.3
+pillow==11.3.0
+matplotlib==3.10.0
+scikit-image==0.25.2
+
+# --- Análisis estadístico y análisis del efecto glow ---
+scipy==1.16.3               # versión de Colab; el análisis del glow se ejecutó en un
+                            # equipo local con una versión no registrada
+
+# --- Comparador de regiones (herramienta de escritorio) ---
+opencv-python               # versión no registrada
+openpyxl                    # opcional: exporta las métricas también a .xlsx
