@@ -1,0 +1,13 @@
+Protocolo de recaptura — escena 2
+Fecha: 2026-11-11T20:32:18
+Godot: 4.7.1-stable (official) | interfaz: vulkan | GPU: NVIDIA GeForce GTX 1050
+
+C:/Capturas Godot/Confirmacion/original_r1 | espera original | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+C:/Capturas Godot/Confirmacion/original_r2 | espera original | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+C:/Capturas Godot/Confirmacion/original_r3 | espera original | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+C:/Capturas Godot/Confirmacion/corregido_r1 | espera corregido | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+C:/Capturas Godot/Confirmacion/corregido_r2 | espera corregido | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+C:/Capturas Godot/Confirmacion/corregido_r3 | espera corregido | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+C:/Capturas Godot/Recaptura_corregido | espera corregido | completa | diferencias entre cuadros consecutivos (niveles): 0.225, 0.371, 0.340
+
+Una diferencia cercana a 0 entre dos cuadros consecutivos indica cuadros duplicados (defecto).

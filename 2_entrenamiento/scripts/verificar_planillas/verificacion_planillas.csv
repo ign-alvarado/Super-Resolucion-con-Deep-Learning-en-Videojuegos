@@ -1,0 +1,520 @@
+ejecucion,variante,fuente,epoca,loss_planilla,psnr_planilla,loss_fuente,psnr_fuente,estado
+v1,1f,salida del notebook,1,0.0028,31.34,,,no disponible en la fuente
+v1,1f,salida del notebook,2,0.0008,29.79,,,no disponible en la fuente
+v1,1f,salida del notebook,3,0.0006,28.9,,,no disponible en la fuente
+v1,1f,salida del notebook,4,0.0006,33.15,,,no disponible en la fuente
+v1,1f,salida del notebook,5,0.0007,33.63,,,no disponible en la fuente
+v1,1f,salida del notebook,6,0.0005,34.33,,,no disponible en la fuente
+v1,1f,salida del notebook,7,0.0005,32.54,,,no disponible en la fuente
+v1,1f,salida del notebook,8,0.0005,34.51,,,no disponible en la fuente
+v1,1f,salida del notebook,9,0.0005,34.25,,,no disponible en la fuente
+v1,1f,salida del notebook,10,0.0004,34.73,,,no disponible en la fuente
+v1,1f,salida del notebook,11,0.0004,34.8,,,no disponible en la fuente
+v1,1f,salida del notebook,12,0.0004,35.35,,,no disponible en la fuente
+v1,1f,salida del notebook,13,0.0004,35.21,0.0004,35.21,coincide
+v1,1f,salida del notebook,14,0.0004,35.72,0.0004,35.72,coincide
+v1,1f,salida del notebook,15,0.0004,36.09,0.0004,36.09,coincide
+v1,1f,salida del notebook,16,0.0004,34.78,0.0004,34.78,coincide
+v1,1f,salida del notebook,17,0.0004,35.64,0.0004,35.64,coincide
+v1,1f,salida del notebook,18,0.0004,35.22,0.0004,35.22,coincide
+v1,1f,salida del notebook,19,0.0004,35.83,0.0004,35.83,coincide
+v1,1f,salida del notebook,20,0.0004,35.73,0.0004,35.73,coincide
+v1,1f,salida del notebook,21,0.0004,35.32,0.0004,35.32,coincide
+v1,1f,salida del notebook,22,0.0004,35.47,0.0004,35.47,coincide
+v1,1f,salida del notebook,23,0.0004,35.53,0.0004,35.53,coincide
+v1,1f,salida del notebook,24,0.0004,35.23,0.0004,35.23,coincide
+v1,1f,salida del notebook,25,0.0004,35.23,0.0004,35.23,coincide
+v1,4f,salida del notebook,1,0.0036,30.61,,,no disponible en la fuente
+v1,4f,salida del notebook,2,0.001,31.44,,,no disponible en la fuente
+v1,4f,salida del notebook,3,0.0009,31.99,,,no disponible en la fuente
+v1,4f,salida del notebook,4,0.0008,30.88,,,no disponible en la fuente
+v1,4f,salida del notebook,5,0.0009,31.26,,,no disponible en la fuente
+v1,4f,salida del notebook,6,0.0007,33.48,,,no disponible en la fuente
+v1,4f,salida del notebook,7,0.0006,32.6,,,no disponible en la fuente
+v1,4f,salida del notebook,8,0.0004,35.22,,,no disponible en la fuente
+v1,4f,salida del notebook,9,0.0004,35.57,,,no disponible en la fuente
+v1,4f,salida del notebook,10,0.0004,35.68,,,no disponible en la fuente
+v1,4f,salida del notebook,11,0.0003,35.83,,,no disponible en la fuente
+v1,4f,salida del notebook,12,0.0004,35.24,,,no disponible en la fuente
+v1,4f,salida del notebook,13,0.0004,35.69,,,no disponible en la fuente
+v1,4f,salida del notebook,14,0.0003,35.06,,,no disponible en la fuente
+v1,4f,salida del notebook,15,0.0003,35.85,,,no disponible en la fuente
+v1,4f,salida del notebook,16,0.0003,35.7,,,no disponible en la fuente
+v1,4f,salida del notebook,17,0.0003,35.64,,,no disponible en la fuente
+v1,4f,salida del notebook,18,0.0003,35.74,,,no disponible en la fuente
+v1,4f,salida del notebook,19,0.0004,35.04,,,no disponible en la fuente
+v1,4f,salida del notebook,20,0.0003,36.04,,,no disponible en la fuente
+v1,4f,salida del notebook,21,0.0003,35.87,,,no disponible en la fuente
+v1,4f,salida del notebook,22,0.0003,35.86,,,no disponible en la fuente
+v1,4f,salida del notebook,23,0.0003,35.96,,,no disponible en la fuente
+v1,4f,salida del notebook,24,0.0003,35.68,,,no disponible en la fuente
+v1,4f,salida del notebook,25,0.0003,35.33,,,no disponible en la fuente
+v1,4f,salida del notebook,26,0.0003,36.18,,,no disponible en la fuente
+v1,4f,salida del notebook,27,0.0003,36.3,,,no disponible en la fuente
+v1,4f,salida del notebook,28,0.0003,35.49,0.0003,35.49,coincide
+v1,4f,salida del notebook,29,0.0003,36.41,0.0003,36.41,coincide
+v1,4f,salida del notebook,30,0.0003,35.68,0.0003,35.68,coincide
+v1,4f,salida del notebook,31,0.0003,35.68,0.0003,35.68,coincide
+v1,4f,salida del notebook,32,0.0003,35.66,0.0003,35.66,coincide
+v1,4f,salida del notebook,33,0.0003,35.64,0.0003,35.64,coincide
+v1,4f,salida del notebook,34,0.0003,35.85,0.0003,35.85,coincide
+v1,4f,salida del notebook,35,0.0003,35.51,0.0003,35.51,coincide
+v1,4f,salida del notebook,36,0.0004,35.67,0.0004,35.67,coincide
+v1,4f,salida del notebook,37,0.0003,35.79,,,no disponible en la fuente
+v1,4f,salida del notebook,38,0.0003,36.33,,,no disponible en la fuente
+v1,4f,salida del notebook,39,0.0003,35.73,,,no disponible en la fuente
+v2,1f,salida del notebook,1,0.0021,32.57,,,no disponible en la fuente
+v2,1f,salida del notebook,2,0.0007,33.67,,,no disponible en la fuente
+v2,1f,salida del notebook,3,0.0006,32.88,,,no disponible en la fuente
+v2,1f,salida del notebook,4,0.0006,34.01,,,no disponible en la fuente
+v2,1f,salida del notebook,5,0.0005,33.25,,,no disponible en la fuente
+v2,1f,salida del notebook,6,0.0005,34.18,,,no disponible en la fuente
+v2,1f,salida del notebook,7,0.0005,35.25,,,no disponible en la fuente
+v2,1f,salida del notebook,8,0.0004,35.02,,,no disponible en la fuente
+v2,1f,salida del notebook,9,0.0004,35.06,,,no disponible en la fuente
+v2,1f,salida del notebook,10,0.0004,35.251,,,no disponible en la fuente
+v2,1f,salida del notebook,11,0.0004,35.01,,,no disponible en la fuente
+v2,1f,salida del notebook,12,0.0004,35.13,,,no disponible en la fuente
+v2,1f,salida del notebook,13,0.0004,35.24,,,no disponible en la fuente
+v2,1f,salida del notebook,14,0.0003,35.47,,,no disponible en la fuente
+v2,1f,salida del notebook,15,0.0004,35.27,,,no disponible en la fuente
+v2,1f,salida del notebook,16,0.0003,35.17,,,no disponible en la fuente
+v2,1f,salida del notebook,17,0.0004,35.27,,,no disponible en la fuente
+v2,1f,salida del notebook,18,0.0004,35.65,,,no disponible en la fuente
+v2,1f,salida del notebook,19,0.0004,35.18,,,no disponible en la fuente
+v2,1f,salida del notebook,20,0.0003,35.66,,,no disponible en la fuente
+v2,1f,salida del notebook,21,0.0004,35.67,,,no disponible en la fuente
+v2,1f,salida del notebook,22,0.0004,35.26,0.0004,35.26,coincide
+v2,1f,salida del notebook,23,0.0004,35.42,0.0004,35.42,coincide
+v2,1f,salida del notebook,24,0.0004,34.88,0.0004,34.88,coincide
+v2,1f,salida del notebook,25,0.0004,35.14,0.0004,35.14,coincide
+v2,1f,salida del notebook,26,0.0004,35.65,,,no disponible en la fuente
+v2,1f,salida del notebook,27,0.0004,34.94,,,no disponible en la fuente
+v2,1f,salida del notebook,28,0.0004,35.67,,,no disponible en la fuente
+v2,1f,salida del notebook,29,0.0004,35.64,,,no disponible en la fuente
+v2,1f,salida del notebook,30,0.0004,35.66,,,no disponible en la fuente
+v2,1f,salida del notebook,31,0.0004,35.9,,,no disponible en la fuente
+v2,1f,salida del notebook,32,0.0004,35.3,,,no disponible en la fuente
+v2,1f,salida del notebook,33,0.0004,35.43,,,no disponible en la fuente
+v2,1f,salida del notebook,34,0.0004,35.39,,,no disponible en la fuente
+v2,1f,salida del notebook,35,0.0004,35.67,,,no disponible en la fuente
+v2,1f,salida del notebook,36,0.0003,35.63,,,no disponible en la fuente
+v2,1f,salida del notebook,37,0.0003,35.86,,,no disponible en la fuente
+v2,1f,salida del notebook,38,0.0004,35.62,,,no disponible en la fuente
+v2,1f,salida del notebook,39,0.0004,35.87,,,no disponible en la fuente
+v2,1f,salida del notebook,40,0.0004,35.86,,,no disponible en la fuente
+v2,1f,salida del notebook,41,0.0004,35.69,,,no disponible en la fuente
+v2,1f,salida del notebook,42,0.0004,35.48,,,no disponible en la fuente
+v2,1f,salida del notebook,43,0.0004,35.32,,,no disponible en la fuente
+v2,4f,salida del notebook,1,0.0025,32.33,,,no disponible en la fuente
+v2,4f,salida del notebook,2,0.0008,32.72,,,no disponible en la fuente
+v2,4f,salida del notebook,3,0.0007,34.38,,,no disponible en la fuente
+v2,4f,salida del notebook,4,0.0007,31.54,,,no disponible en la fuente
+v2,4f,salida del notebook,5,0.0006,33.05,,,no disponible en la fuente
+v2,4f,salida del notebook,6,0.0005,34.39,,,no disponible en la fuente
+v2,4f,salida del notebook,7,0.001,34.74,,,no disponible en la fuente
+v2,4f,salida del notebook,8,0.0004,34.57,,,no disponible en la fuente
+v2,4f,salida del notebook,9,0.0005,34.42,,,no disponible en la fuente
+v2,4f,salida del notebook,10,0.0005,34.49,,,no disponible en la fuente
+v2,4f,salida del notebook,11,0.0003,35.95,,,no disponible en la fuente
+v2,4f,salida del notebook,12,0.0003,36.24,,,no disponible en la fuente
+v2,4f,salida del notebook,13,0.0003,35.39,,,no disponible en la fuente
+v2,4f,salida del notebook,14,0.0003,36.26,,,no disponible en la fuente
+v2,4f,salida del notebook,15,0.0003,36.15,,,no disponible en la fuente
+v2,4f,salida del notebook,16,0.0003,36.52,,,no disponible en la fuente
+v2,4f,salida del notebook,17,0.0003,36.44,,,no disponible en la fuente
+v2,4f,salida del notebook,18,0.0003,36.63,,,no disponible en la fuente
+v2,4f,salida del notebook,19,0.0003,36.11,0.0003,36.11,coincide
+v2,4f,salida del notebook,20,0.0003,36.09,0.0003,36.09,coincide
+v2,4f,salida del notebook,21,0.0003,35.89,0.0003,35.89,coincide
+v2,4f,salida del notebook,22,0.0003,36.13,0.0003,36.13,coincide
+v2,4f,salida del notebook,23,0.0003,35.93,,,no disponible en la fuente
+v2,4f,salida del notebook,24,0.0003,36.05,,,no disponible en la fuente
+v2,4f,salida del notebook,25,0.0003,36.11,,,no disponible en la fuente
+v2,4f,salida del notebook,26,0.0003,36.09,,,no disponible en la fuente
+v2,4f,salida del notebook,27,0.0003,35.89,,,no disponible en la fuente
+v2,4f,salida del notebook,28,0.0003,36.13,,,no disponible en la fuente
+v2,4f,salida del notebook,29,0.0003,36.34,,,no disponible en la fuente
+v2,4f,salida del notebook,30,0.0003,36.24,,,no disponible en la fuente
+v3,1f,salida del notebook,1,0.004196,31.84,0.004196,31.84,coincide
+v3,1f,salida del notebook,2,0.000769,32.95,0.000769,32.95,coincide
+v3,1f,salida del notebook,3,0.00068,33.38,0.00068,33.38,coincide
+v3,1f,salida del notebook,4,0.000663,33.6,0.000663,33.6,coincide
+v3,1f,salida del notebook,5,0.00054,34.46,0.00054,34.46,coincide
+v3,1f,salida del notebook,6,0.000598,33.67,0.000598,33.67,coincide
+v3,1f,salida del notebook,7,0.000508,30.99,0.000508,30.99,coincide
+v3,1f,salida del notebook,8,0.000522,34.29,0.000522,34.29,coincide
+v3,1f,salida del notebook,9,0.00055,33.83,0.00055,33.83,coincide
+v3,1f,salida del notebook,10,0.000528,32.53,0.000528,32.53,coincide
+v3,1f,salida del notebook,11,0.000492,33.27,0.000492,33.27,coincide
+v3,1f,salida del notebook,12,0.000372,34.98,0.000372,34.98,coincide
+v3,1f,salida del notebook,13,0.000382,34.73,0.000382,34.73,coincide
+v3,1f,salida del notebook,14,0.00037,35.39,0.00037,35.39,coincide
+v3,1f,salida del notebook,15,0.000367,34.73,0.000367,34.73,coincide
+v3,1f,salida del notebook,16,0.000383,34.7,0.000383,34.7,coincide
+v3,1f,salida del notebook,17,0.000378,34.76,0.000378,34.76,coincide
+v3,1f,salida del notebook,18,0.000379,34.98,0.000379,34.98,coincide
+v3,1f,salida del notebook,19,0.000356,35.1,0.000356,35.1,coincide
+v3,1f,salida del notebook,20,0.000366,35.33,0.000366,35.33,coincide
+v3,1f,salida del notebook,21,0.000348,35.68,0.000348,35.68,coincide
+v3,1f,salida del notebook,22,0.000372,35.35,0.000372,35.35,coincide
+v3,1f,salida del notebook,23,0.000356,35.7,0.000356,35.7,coincide
+v3,1f,salida del notebook,24,0.00036,35.3,0.00036,35.3,coincide
+v3,1f,salida del notebook,25,0.00039,35.6,0.00039,35.6,coincide
+v3,1f,salida del notebook,26,0.000358,34.84,0.000358,34.84,coincide
+v3,1f,salida del notebook,27,0.000349,35.05,0.000349,35.05,coincide
+v3,1f,salida del notebook,28,0.000346,35.54,0.000346,35.54,coincide
+v3,1f,salida del notebook,29,0.00036,35.61,0.00036,35.61,coincide
+v3,1f,salida del notebook,30,0.000348,34.86,0.000348,34.86,coincide
+v3,1f,salida del notebook,31,0.00036,35.57,0.00036,35.57,coincide
+v3,1f,salida del notebook,32,0.000356,35.21,0.000356,35.21,coincide
+v3,1f,salida del notebook,33,0.000362,35.17,0.000362,35.17,coincide
+v3,1f,historial CSV,1,0.004196,31.84,0.004195746902897904,31.835323666769362,coincide
+v3,1f,historial CSV,2,0.000769,32.95,0.0007690720990168668,32.95326620434958,coincide
+v3,1f,historial CSV,3,0.00068,33.38,0.0006803948315688397,33.38245727902367,coincide
+v3,1f,historial CSV,4,0.000663,33.6,0.0006634118140891829,33.59545698620024,coincide
+v3,1f,historial CSV,5,0.00054,34.46,0.0005403105616430978,34.462061019170854,coincide
+v3,1f,historial CSV,6,0.000598,33.67,0.0005979036725990327,33.668505108545695,coincide
+v3,1f,historial CSV,7,0.000508,30.99,0.0005077710153938637,30.99403768872458,coincide
+v3,1f,historial CSV,8,0.000522,34.29,0.0005222336085110846,34.286489486694336,coincide
+v3,1f,historial CSV,9,0.00055,33.83,0.0005499408146519286,33.8330016060481,coincide
+v3,1f,historial CSV,10,0.000528,32.53,0.000528376175927186,32.52955179365854,coincide
+v3,1f,historial CSV,11,0.000492,33.27,0.0004917260583357383,33.274744730147106,coincide
+v3,1f,historial CSV,12,0.000372,34.98,0.0003716362963983608,34.97950847565182,coincide
+v3,1f,historial CSV,13,0.000382,34.73,0.0003822788341533513,34.734713841998385,coincide
+v3,1f,historial CSV,14,0.00037,35.39,0.00036993122424001495,35.39207440330868,coincide
+v3,1f,historial CSV,15,0.000367,34.73,0.0003670914708017405,34.727582235184926,coincide
+v3,1f,historial CSV,16,0.000383,34.7,0.0003832976205168903,34.702494212559294,coincide
+v3,1f,historial CSV,17,0.000378,34.76,0.00037750235511907905,34.76278819735088,coincide
+v3,1f,historial CSV,18,0.000379,34.98,0.00037949852066861627,34.977642210703046,coincide
+v3,1f,historial CSV,19,0.000356,35.1,0.0003562881634356127,35.09713963099888,coincide
+v3,1f,historial CSV,20,0.000366,35.33,0.00036638571466066994,35.3331672426254,coincide
+v3,1f,historial CSV,21,0.000348,35.68,0.0003479088783875392,35.68240032498799,coincide
+v3,1f,historial CSV,22,0.000372,35.35,0.00037182073904839087,35.35416615198529,coincide
+v3,1f,historial CSV,23,0.000356,35.7,0.00035568220695912043,35.701805235847594,coincide
+v3,1f,historial CSV,24,0.00036,35.3,0.00036025753692403513,35.30358889746287,coincide
+v3,1f,historial CSV,25,0.00039,35.6,0.0003897321917687656,35.600601559593564,coincide
+v3,1f,historial CSV,26,0.000358,34.84,0.0003576925625193051,34.83758905198839,coincide
+v3,1f,historial CSV,27,0.000349,35.05,0.000348726591381404,35.05134570409381,coincide
+v3,1f,historial CSV,28,0.000346,35.54,0.00034649691668254916,35.53963455321297,coincide
+v3,1f,historial CSV,29,0.00036,35.61,0.0003598035384022997,35.60707673572359,coincide
+v3,1f,historial CSV,30,0.000348,34.86,0.00034758563492404544,34.864967800322034,coincide
+v3,1f,historial CSV,31,0.00036,35.57,0.0003603751068615018,35.57455289931524,coincide
+v3,1f,historial CSV,32,0.000356,35.21,0.00035627124328987665,35.21084119403173,coincide
+v3,1f,historial CSV,33,0.000362,35.17,0.0003623925170958473,35.16817719595773,coincide
+v3,4f,salida del notebook,1,0.003464,30.43,,,no disponible en la fuente
+v3,4f,salida del notebook,2,0.000975,31.82,,,no disponible en la fuente
+v3,4f,salida del notebook,3,0.000917,31.13,,,no disponible en la fuente
+v3,4f,salida del notebook,4,0.000961,31.2,,,no disponible en la fuente
+v3,4f,salida del notebook,5,0.000724,33.88,,,no disponible en la fuente
+v3,4f,salida del notebook,6,0.000679,33.15,,,no disponible en la fuente
+v3,4f,salida del notebook,7,0.000639,32.72,,,no disponible en la fuente
+v3,4f,salida del notebook,8,0.00126,32.53,,,no disponible en la fuente
+v3,4f,salida del notebook,9,0.000586,34.43,,,no disponible en la fuente
+v3,4f,salida del notebook,10,0.000491,34.37,,,no disponible en la fuente
+v3,4f,salida del notebook,11,0.000639,32.36,,,no disponible en la fuente
+v3,4f,salida del notebook,12,0.000531,33.07,,,no disponible en la fuente
+v3,4f,salida del notebook,13,0.000789,34.99,,,no disponible en la fuente
+v3,4f,salida del notebook,14,0.000494,27.05,,,no disponible en la fuente
+v3,4f,salida del notebook,15,0.000539,35.22,,,no disponible en la fuente
+v3,4f,salida del notebook,16,0.000423,35.31,,,no disponible en la fuente
+v3,4f,salida del notebook,17,0.004318,32.01,,,no disponible en la fuente
+v3,4f,salida del notebook,18,0.000806,33.86,,,no disponible en la fuente
+v3,4f,salida del notebook,19,0.000594,33.68,,,no disponible en la fuente
+v3,4f,salida del notebook,20,0.000505,33.68,,,no disponible en la fuente
+v3,4f,salida del notebook,21,0.000686,33.36,,,no disponible en la fuente
+v3,4f,salida del notebook,22,0.000627,35.67,,,no disponible en la fuente
+v3,4f,salida del notebook,23,0.000492,30.28,,,no disponible en la fuente
+v3,4f,salida del notebook,24,0.00064,27.81,,,no disponible en la fuente
+v3,4f,salida del notebook,25,0.000486,35.04,,,no disponible en la fuente
+v3,4f,salida del notebook,26,0.000599,33.83,,,no disponible en la fuente
+v3,4f,salida del notebook,27,0.00057,34.91,,,no disponible en la fuente
+v3,4f,salida del notebook,28,0.000538,33.76,,,no disponible en la fuente
+v3,4f,salida del notebook,29,0.000331,35.49,,,no disponible en la fuente
+v3,4f,salida del notebook,30,0.000323,36.05,,,no disponible en la fuente
+v3,4f,salida del notebook,31,0.000319,36.29,,,no disponible en la fuente
+v3,4f,salida del notebook,32,0.000305,35.85,,,no disponible en la fuente
+v3,4f,salida del notebook,33,0.000312,36.16,,,no disponible en la fuente
+v3,4f,salida del notebook,34,0.000319,35.65,,,no disponible en la fuente
+v3,4f,salida del notebook,35,0.000315,35.92,,,no disponible en la fuente
+v3,4f,salida del notebook,36,0.000304,36.23,,,no disponible en la fuente
+v3,4f,salida del notebook,37,0.000326,36.15,,,no disponible en la fuente
+v3,4f,salida del notebook,38,0.000316,36.07,,,no disponible en la fuente
+v3,4f,salida del notebook,39,0.000311,36.18,,,no disponible en la fuente
+v3,4f,salida del notebook,40,0.000318,35.95,,,no disponible en la fuente
+v3,4f,salida del notebook,41,0.000303,36.74,,,no disponible en la fuente
+v3,4f,salida del notebook,42,0.000301,35.91,,,no disponible en la fuente
+v3,4f,salida del notebook,43,0.000338,36.1,,,no disponible en la fuente
+v3,4f,salida del notebook,44,0.000304,35.97,,,no disponible en la fuente
+v3,4f,salida del notebook,45,0.00032,36.12,,,no disponible en la fuente
+v3,4f,salida del notebook,46,0.000313,36.39,,,no disponible en la fuente
+v3,4f,salida del notebook,47,0.000318,36.76,,,no disponible en la fuente
+v3,4f,salida del notebook,48,0.000318,36.27,0.000318,36.27,coincide
+v3,4f,salida del notebook,49,0.000294,36.64,0.000294,36.64,coincide
+v3,4f,salida del notebook,50,0.000295,36.04,0.000295,36.04,coincide
+v3,4f,salida del notebook,51,0.000306,35.81,0.000306,35.81,coincide
+v3,4f,salida del notebook,52,0.000288,35.84,0.000288,35.84,coincide
+v3,4f,salida del notebook,53,0.000291,36.18,0.000291,36.18,coincide
+v3,4f,salida del notebook,54,0.000314,36.28,0.000314,36.28,coincide
+v3,4f,salida del notebook,55,0.000296,36.5,0.000296,36.5,coincide
+v3,4f,salida del notebook,56,0.00031,36.05,0.00031,36.05,coincide
+v3,4f,salida del notebook,57,0.00031,36.32,0.00031,36.32,coincide
+v3,4f,historial CSV,1,0.003464,30.43,0.003463999709793901,30.428212453448584,coincide
+v3,4f,historial CSV,2,0.000975,31.82,0.0009754100307548455,31.824430193219865,coincide
+v3,4f,historial CSV,3,0.000917,31.13,0.0009172242225274331,31.12867670210581,coincide
+v3,4f,historial CSV,4,0.000961,31.2,0.0009609973686964369,31.195374685620504,coincide
+v3,4f,historial CSV,5,0.000724,33.88,0.0007238379286951178,33.88198643638974,coincide
+v3,4f,historial CSV,6,0.000679,33.15,0.0006787411668619098,33.151709783644904,coincide
+v3,4f,historial CSV,7,0.000639,32.72,0.0006387103961805067,32.721798427521236,coincide
+v3,4f,historial CSV,8,0.00126,32.53,0.0012597486583254842,32.53249129038009,coincide
+v3,4f,historial CSV,9,0.000586,34.43,0.0005857755412880272,34.43498929341634,coincide
+v3,4f,historial CSV,10,0.000491,34.37,0.0004909430820429549,34.36753118605841,coincide
+v3,4f,historial CSV,11,0.000639,32.36,0.000639430125119689,32.36250162881518,coincide
+v3,4f,historial CSV,12,0.000531,33.07,0.0005311783414065662,33.07068842933292,coincide
+v3,4f,historial CSV,13,0.000789,34.99,0.0007888455488803825,34.99174272446405,coincide
+v3,4f,historial CSV,14,0.000494,27.05,0.0004935896795747147,27.04980220491924,coincide
+v3,4f,historial CSV,15,0.000539,35.22,0.0005388991421261855,35.222300514342294,coincide
+v3,4f,historial CSV,16,0.000423,35.31,0.00042334820128525283,35.31070721338666,coincide
+v3,4f,historial CSV,17,0.004318,32.01,0.00431845212701297,32.01368017045279,coincide
+v3,4f,historial CSV,18,0.000806,33.86,0.000806356282467618,33.85759831988622,coincide
+v3,4f,historial CSV,19,0.000594,33.68,0.0005944563690233863,33.67578121972463,coincide
+v3,4f,historial CSV,20,0.000505,33.68,0.0005048986244781297,33.678904306320916,coincide
+v3,4f,historial CSV,21,0.000686,33.36,0.0006862491997771278,33.35909486195398,coincide
+v3,4f,historial CSV,22,0.000627,35.67,0.000627164376540222,35.66548489767408,coincide
+v3,4f,historial CSV,23,0.000492,30.28,0.0004920610612717153,30.277346656436013,coincide
+v3,4f,historial CSV,24,0.00064,27.81,0.000640047628224288,27.808086637466673,coincide
+v3,4f,historial CSV,25,0.000486,35.04,0.00048614972723918,35.04367937360491,coincide
+v3,4f,historial CSV,26,0.000599,33.83,0.0005989171778515427,33.82846390254914,coincide
+v3,4f,historial CSV,27,0.00057,34.91,0.0005704788450162227,34.91365808153909,coincide
+v3,4f,historial CSV,28,0.000538,33.76,0.0005380336773197405,33.761315936133975,coincide
+v3,4f,historial CSV,29,0.000331,35.49,0.00033085293905074637,35.48961872524686,coincide
+v3,4f,historial CSV,30,0.000323,36.05,0.00032267591872317243,36.05449201190282,coincide
+v3,4f,historial CSV,31,0.000319,36.29,0.0003186813387037869,36.28582439725361,coincide
+v3,4f,historial CSV,32,0.000305,35.85,0.00030456092168302417,35.8497427683028,coincide
+v3,4f,historial CSV,33,0.000312,36.16,0.0003115454208610131,36.16066305977957,coincide
+v3,4f,historial CSV,34,0.000319,35.65,0.0003187225316896713,35.65468630715022,coincide
+v3,4f,historial CSV,35,0.000315,35.92,0.00031509618260263923,35.9185542757549,coincide
+v3,4f,historial CSV,36,0.000304,36.23,0.00030418595469689706,36.232613699776785,coincide
+v3,4f,historial CSV,37,0.000326,36.15,0.0003258250673129066,36.15304432218037,coincide
+v3,4f,historial CSV,38,0.000316,36.07,0.0003159701317636839,36.07444203089154,coincide
+v3,4f,historial CSV,39,0.000311,36.18,0.0003107392872338335,36.17522584824335,coincide
+v3,4f,historial CSV,40,0.000318,35.95,0.00031836606544768356,35.95030751304021,coincide
+v3,4f,historial CSV,41,0.000303,36.74,0.0003030795668827996,36.73805793883309,coincide
+v3,4f,historial CSV,42,0.000301,35.91,0.0003005465525160581,35.911125849163724,coincide
+v3,4f,historial CSV,43,0.000338,36.1,0.00033848018563659794,36.097095156472825,coincide
+v3,4f,historial CSV,44,0.000304,35.97,0.00030374344915115825,35.96787404257154,coincide
+v3,4f,historial CSV,45,0.00032,36.12,0.0003201622163052265,36.12205172341967,coincide
+v3,4f,historial CSV,46,0.000313,36.39,0.00031257770179322593,36.392028505839995,coincide
+v3,4f,historial CSV,47,0.000318,36.76,0.00031802141402973577,36.7557568928552,coincide
+v3,4f,historial CSV,48,0.000318,36.27,0.0003175885108450552,36.26774893866645,coincide
+v3,4f,historial CSV,49,0.000294,36.64,0.0002937976785633154,36.63968183123876,coincide
+v3,4f,historial CSV,50,0.000295,36.04,0.0002945365262377865,36.04225821722122,coincide
+v3,4f,historial CSV,51,0.000306,35.81,0.0003056212724907614,35.811964701092435,coincide
+v3,4f,historial CSV,52,0.000288,35.84,0.0002884463066421594,35.84021220131526,coincide
+v3,4f,historial CSV,53,0.000291,36.18,0.00029069730004544457,36.175930325947114,coincide
+v3,4f,historial CSV,54,0.000314,36.28,0.00031447719103161166,36.275236190311496,coincide
+v3,4f,historial CSV,55,0.000296,36.5,0.000296025848256831,36.499330308702255,coincide
+v3,4f,historial CSV,56,0.00031,36.05,0.0003097333283867992,36.05449576604934,coincide
+v3,4f,historial CSV,57,0.00031,36.32,0.0003099284935044228,36.31950532822382,coincide
+v4,1f,salida del notebook,1,0.002666,29.63,,,no disponible en la fuente
+v4,1f,salida del notebook,2,0.0007,33.58,,,no disponible en la fuente
+v4,1f,salida del notebook,3,0.000602,32.92,0.000602,32.92,coincide
+v4,1f,salida del notebook,4,0.000548,34.08,0.000548,34.08,coincide
+v4,1f,salida del notebook,5,0.000517,34.33,0.000517,34.33,coincide
+v4,1f,salida del notebook,6,0.000491,34.7,0.000491,34.7,coincide
+v4,1f,salida del notebook,7,0.000493,32.56,0.000493,32.56,coincide
+v4,1f,salida del notebook,8,0.000671,34.4,0.000671,34.4,coincide
+v4,1f,salida del notebook,9,0.000427,35.15,0.000427,35.15,coincide
+v4,1f,salida del notebook,10,0.000431,35.28,0.000431,35.28,coincide
+v4,1f,salida del notebook,11,0.000428,35.03,0.000428,35.03,coincide
+v4,1f,salida del notebook,12,0.000841,35.14,0.000841,35.14,coincide
+v4,1f,salida del notebook,13,0.000404,35.39,0.000404,35.39,coincide
+v4,1f,salida del notebook,14,0.000405,34.53,0.000405,34.53,coincide
+v4,1f,salida del notebook,15,0.001029,33.65,0.001029,33.65,coincide
+v4,1f,salida del notebook,16,0.00044,34.98,0.00044,34.98,coincide
+v4,1f,salida del notebook,17,0.000423,35.35,0.000423,35.35,coincide
+v4,1f,salida del notebook,18,0.000425,34.64,0.000425,34.64,coincide
+v4,1f,salida del notebook,19,0.000463,35.51,0.000463,35.51,coincide
+v4,1f,salida del notebook,20,0.000406,34.56,0.000406,34.56,coincide
+v4,1f,salida del notebook,21,0.000426,35.23,0.000426,35.23,coincide
+v4,1f,salida del notebook,22,0.001136,34.31,0.001136,34.31,coincide
+v4,1f,salida del notebook,23,0.000406,35.02,0.000406,35.02,coincide
+v4,1f,salida del notebook,24,0.000433,35.27,0.000433,35.27,coincide
+v4,1f,salida del notebook,25,0.000441,35.28,0.000441,35.28,coincide
+v4,1f,salida del notebook,26,0.000371,35.78,0.000371,35.78,coincide
+v4,1f,salida del notebook,27,0.00037,35.71,0.00037,35.71,coincide
+v4,1f,salida del notebook,28,0.000367,35.37,0.000367,35.37,coincide
+v4,1f,salida del notebook,29,0.000363,35.73,0.000363,35.73,coincide
+v4,1f,salida del notebook,30,0.000362,35.27,0.000362,35.27,coincide
+v4,1f,salida del notebook,31,0.000368,35.66,0.000368,35.66,coincide
+v4,1f,salida del notebook,32,0.000355,35.46,0.000355,35.46,coincide
+v4,1f,salida del notebook,33,0.000351,35.93,0.000351,35.93,coincide
+v4,1f,salida del notebook,34,0.000356,35.71,0.000356,35.71,coincide
+v4,1f,salida del notebook,35,0.000362,35.57,0.000362,35.57,coincide
+v4,1f,salida del notebook,36,0.00035,35.53,0.00035,35.53,coincide
+v4,1f,salida del notebook,37,0.000363,35.58,0.000363,35.58,coincide
+v4,1f,salida del notebook,38,0.000349,35.69,0.000349,35.69,coincide
+v4,1f,salida del notebook,39,0.000352,35.66,0.000352,35.66,coincide
+v4,1f,salida del notebook,40,0.000361,36.02,0.000361,36.02,coincide
+v4,1f,salida del notebook,41,0.000359,35.46,0.000359,35.46,coincide
+v4,1f,salida del notebook,42,0.000355,35.49,0.000355,35.49,coincide
+v4,1f,salida del notebook,43,0.000363,35.81,0.000363,35.81,coincide
+v4,1f,salida del notebook,44,0.000339,35.48,0.000339,35.48,coincide
+v4,1f,salida del notebook,45,0.000361,36.14,0.000361,36.14,coincide
+v4,1f,salida del notebook,46,0.000362,35.26,0.000362,35.26,coincide
+v4,1f,salida del notebook,47,0.000345,35.78,0.000345,35.78,coincide
+v4,1f,salida del notebook,48,0.000353,35.43,0.000353,35.43,coincide
+v4,1f,salida del notebook,49,0.000347,35.97,0.000347,35.97,coincide
+v4,1f,salida del notebook,50,0.000355,35.79,0.000355,35.79,coincide
+v4,1f,salida del notebook,51,0.000366,35.71,0.000366,35.71,coincide
+v4,1f,salida del notebook,52,0.000368,35.97,0.000368,35.97,coincide
+v4,1f,salida del notebook,53,0.000352,36.03,0.000352,36.03,coincide
+v4,1f,salida del notebook,54,0.000356,35.89,0.000356,35.89,coincide
+v4,1f,salida del notebook,55,0.000355,35.5,0.000355,35.5,coincide
+v4,1f,salida del notebook,56,0.000343,36.12,0.000343,36.12,coincide
+v4,1f,salida del notebook,57,0.000362,35.7,0.000362,35.7,coincide
+v4,1f,historial CSV,1,0.002666,29.63,0.0026655453575852636,29.627196182250977,coincide
+v4,1f,historial CSV,2,0.0007,33.58,0.0007003333233555572,33.58403504943848,coincide
+v4,1f,historial CSV,3,0.000602,32.92,0.0006023276157987614,32.92332014465332,coincide
+v4,1f,historial CSV,4,0.000548,34.08,0.0005482131369644776,34.07712391662598,coincide
+v4,1f,historial CSV,5,0.000517,34.33,0.0005172001157382814,34.32797940063477,coincide
+v4,1f,historial CSV,6,0.000491,34.7,0.0004908370386110619,34.70410612487793,coincide
+v4,1f,historial CSV,7,0.000493,32.56,0.0004928106888611284,32.56282542419434,coincide
+v4,1f,historial CSV,8,0.000671,34.4,0.0006710314728423125,34.40434466552735,coincide
+v4,1f,historial CSV,9,0.000427,35.15,0.00042671340524167236,35.14834120178222,coincide
+v4,1f,historial CSV,10,0.000431,35.28,0.0004313091037135261,35.28100392150879,coincide
+v4,1f,historial CSV,11,0.000428,35.03,0.00042797713540494443,35.03217491149903,coincide
+v4,1f,historial CSV,12,0.000841,35.14,0.0008413101308461692,35.14372412109375,coincide
+v4,1f,historial CSV,13,0.000404,35.39,0.0004035235578000235,35.39071629333496,coincide
+v4,1f,historial CSV,14,0.000405,34.53,0.00040461176849849935,34.53121704101562,coincide
+v4,1f,historial CSV,15,0.001029,33.65,0.001029156433353718,33.6548140411377,coincide
+v4,1f,historial CSV,16,0.00044,34.98,0.00044036024910423696,34.979911956787106,coincide
+v4,1f,historial CSV,17,0.000423,35.35,0.00042287071488357876,35.349175888061524,coincide
+v4,1f,historial CSV,18,0.000425,34.64,0.00042467245619627646,34.64025138854981,coincide
+v4,1f,historial CSV,19,0.000463,35.51,0.00046267420890702243,35.51238417053223,coincide
+v4,1f,historial CSV,20,0.000406,34.56,0.00040632348336900275,34.56415272521973,coincide
+v4,1f,historial CSV,21,0.000426,35.23,0.000425651217147889,35.23231535339355,coincide
+v4,1f,historial CSV,22,0.001136,34.31,0.0011364381210555116,34.314119567871096,coincide
+v4,1f,historial CSV,23,0.000406,35.02,0.0004058190281729266,35.02015950012207,coincide
+v4,1f,historial CSV,24,0.000433,35.27,0.0004329804378794506,35.2694761352539,coincide
+v4,1f,historial CSV,25,0.000441,35.28,0.0004410825138361866,35.2768697052002,coincide
+v4,1f,historial CSV,26,0.000371,35.78,0.000370653203795276,35.78123031616211,coincide
+v4,1f,historial CSV,27,0.00037,35.71,0.0003704464386424257,35.705221496582034,coincide
+v4,1f,historial CSV,28,0.000367,35.37,0.0003673086326582254,35.373574783325196,coincide
+v4,1f,historial CSV,29,0.000363,35.73,0.00036289520751678437,35.7278194732666,coincide
+v4,1f,historial CSV,30,0.000362,35.27,0.00036185051077821604,35.26863067626953,coincide
+v4,1f,historial CSV,31,0.000368,35.66,0.00036790140996324934,35.66304144287109,coincide
+v4,1f,historial CSV,32,0.000355,35.46,0.0003551898456240047,35.463348571777345,coincide
+v4,1f,historial CSV,33,0.000351,35.93,0.0003508334843564727,35.92809268188476,coincide
+v4,1f,historial CSV,34,0.000356,35.71,0.00035617667119287134,35.71458917236328,coincide
+v4,1f,historial CSV,35,0.000362,35.57,0.0003615193643846497,35.57387841796875,coincide
+v4,1f,historial CSV,36,0.00035,35.53,0.0003503484482304581,35.53213101196289,coincide
+v4,1f,historial CSV,37,0.000363,35.58,0.00036315030731687634,35.578444030761716,coincide
+v4,1f,historial CSV,38,0.000349,35.69,0.00034896488146073855,35.6886396484375,coincide
+v4,1f,historial CSV,39,0.000352,35.66,0.00035225142302483113,35.66103047180176,coincide
+v4,1f,historial CSV,40,0.000361,36.02,0.0003605348888474206,36.021902313232424,coincide
+v4,1f,historial CSV,41,0.000359,35.46,0.0003588648671640031,35.461181564331056,coincide
+v4,1f,historial CSV,42,0.000355,35.49,0.0003548849198365739,35.48561845397949,coincide
+v4,1f,historial CSV,43,0.000363,35.81,0.000362510553186035,35.81449365234375,coincide
+v4,1f,historial CSV,44,0.000339,35.48,0.0003390526854491327,35.47973199462891,coincide
+v4,1f,historial CSV,45,0.000361,36.14,0.00036133472777308067,36.13847807312012,coincide
+v4,1f,historial CSV,46,0.000362,35.26,0.0003620946371019171,35.26078790283203,coincide
+v4,1f,historial CSV,47,0.000345,35.78,0.00034458951240554195,35.78082991027832,coincide
+v4,1f,historial CSV,48,0.000353,35.43,0.0003526304792548116,35.427548751831054,coincide
+v4,1f,historial CSV,49,0.000347,35.97,0.00034680908675202067,35.97404512023926,coincide
+v4,1f,historial CSV,50,0.000355,35.79,0.00035501428442269873,35.78737843322754,coincide
+v4,1f,historial CSV,51,0.000366,35.71,0.0003655224310447617,35.706958663940426,coincide
+v4,1f,historial CSV,52,0.000368,35.97,0.0003679061241564341,35.970168960571286,coincide
+v4,1f,historial CSV,53,0.000352,36.03,0.0003520260572323524,36.03006251525879,coincide
+v4,1f,historial CSV,54,0.000356,35.89,0.00035648556634421564,35.89385383605957,coincide
+v4,1f,historial CSV,55,0.000355,35.5,0.00035458109693394766,35.49862455749512,coincide
+v4,1f,historial CSV,56,0.000343,36.12,0.000343004165168774,36.12096096801758,coincide
+v4,1f,historial CSV,57,0.000362,35.7,0.00036187616314984754,35.69746119689941,coincide
+v4,4f,salida del notebook,1,0.002059,27.8,0.002059,27.8,coincide
+v4,4f,salida del notebook,2,0.000857,28.84,0.000857,28.84,coincide
+v4,4f,salida del notebook,3,0.000743,32.85,0.000743,32.85,coincide
+v4,4f,salida del notebook,4,0.000635,31.75,0.000635,31.75,coincide
+v4,4f,salida del notebook,5,0.000654,35.09,0.000654,35.09,coincide
+v4,4f,salida del notebook,6,0.000574,33.7,0.000574,33.7,coincide
+v4,4f,salida del notebook,7,0.000562,35.54,0.000562,35.54,coincide
+v4,4f,salida del notebook,8,0.002201,33.17,0.002201,33.17,coincide
+v4,4f,salida del notebook,9,0.000463,35.0,0.000463,35.0,coincide
+v4,4f,salida del notebook,10,0.000527,31.63,0.000527,31.63,coincide
+v4,4f,salida del notebook,11,0.000504,35.46,0.000504,35.46,coincide
+v4,4f,salida del notebook,12,0.001138,33.68,0.001138,33.68,coincide
+v4,4f,salida del notebook,13,0.000446,35.4,0.000446,35.4,coincide
+v4,4f,salida del notebook,14,0.000323,36.24,0.000323,36.24,coincide
+v4,4f,salida del notebook,15,0.000314,36.29,0.000314,36.29,coincide
+v4,4f,salida del notebook,16,0.000322,36.05,0.000322,36.05,coincide
+v4,4f,salida del notebook,17,0.000312,36.27,0.000312,36.27,coincide
+v4,4f,salida del notebook,18,0.000319,36.06,0.000319,36.06,coincide
+v4,4f,salida del notebook,19,0.000319,35.99,0.000319,35.99,coincide
+v4,4f,salida del notebook,20,0.000321,36.51,0.000321,36.51,coincide
+v4,4f,salida del notebook,21,0.000314,36.33,0.000314,36.33,coincide
+v4,4f,salida del notebook,22,0.000317,36.6,0.000317,36.6,coincide
+v4,4f,salida del notebook,23,0.000316,36.45,0.000316,36.45,coincide
+v4,4f,salida del notebook,24,0.00031,36.04,0.00031,36.04,coincide
+v4,4f,salida del notebook,25,0.000313,35.95,0.000313,35.95,coincide
+v4,4f,salida del notebook,26,0.000328,34.07,0.000328,34.07,coincide
+v4,4f,salida del notebook,27,0.000313,36.21,0.000313,36.21,coincide
+v4,4f,salida del notebook,28,0.000309,36.51,0.000309,36.51,coincide
+v4,4f,salida del notebook,29,0.000288,36.47,0.000288,36.47,coincide
+v4,4f,salida del notebook,30,0.000304,36.25,0.000304,36.25,coincide
+v4,4f,salida del notebook,31,0.000304,36.35,0.000304,36.35,coincide
+v4,4f,salida del notebook,32,0.000302,36.79,0.000302,36.79,coincide
+v4,4f,salida del notebook,33,0.0003,36.61,0.0003,36.61,coincide
+v4,4f,salida del notebook,34,0.000306,36.79,0.000306,36.79,coincide
+v4,4f,salida del notebook,35,0.000302,36.55,0.000302,36.55,coincide
+v4,4f,salida del notebook,36,0.0003,36.09,0.0003,36.09,coincide
+v4,4f,salida del notebook,37,0.00031,36.59,0.00031,36.59,coincide
+v4,4f,salida del notebook,38,0.000308,36.38,0.000308,36.38,coincide
+v4,4f,salida del notebook,39,0.0003,36.76,0.0003,36.76,coincide
+v4,4f,salida del notebook,40,0.0003,36.26,0.0003,36.26,coincide
+v4,4f,salida del notebook,41,0.000297,36.62,0.000297,36.62,coincide
+v4,4f,salida del notebook,42,0.000298,36.57,0.000298,36.57,coincide
+v4,4f,salida del notebook,43,0.000307,36.46,0.000307,36.46,coincide
+v4,4f,salida del notebook,44,0.000303,36.58,0.000303,36.58,coincide
+v4,4f,historial CSV,1,0.002059,27.8,0.0020589967470667843,27.800877868652343,coincide
+v4,4f,historial CSV,2,0.000857,28.84,0.0008565363100238351,28.839235595703126,coincide
+v4,4f,historial CSV,3,0.000743,32.85,0.0007434972942444599,32.85308905029297,coincide
+v4,4f,historial CSV,4,0.000635,31.75,0.0006346292420122255,31.745990371704103,coincide
+v4,4f,historial CSV,5,0.000654,35.09,0.0006537014410520594,35.08662879943848,coincide
+v4,4f,historial CSV,6,0.000574,33.7,0.0005735995020950213,33.703027236938475,coincide
+v4,4f,historial CSV,7,0.000562,35.54,0.0005621820997395035,35.53541653442383,coincide
+v4,4f,historial CSV,8,0.002201,33.17,0.002200902867299091,33.17307551574707,coincide
+v4,4f,historial CSV,9,0.000463,35.0,0.00046314070847842633,34.99541673278809,coincide
+v4,4f,historial CSV,10,0.000527,31.63,0.0005270983738203843,31.63151315307617,coincide
+v4,4f,historial CSV,11,0.000504,35.46,0.0005039029511196228,35.45953150939941,coincide
+v4,4f,historial CSV,12,0.001138,33.68,0.0011380959638562572,33.681025161743165,coincide
+v4,4f,historial CSV,13,0.000446,35.4,0.00044596265811317913,35.39508689880371,coincide
+v4,4f,historial CSV,14,0.000323,36.24,0.0003231591021467466,36.23510629272461,coincide
+v4,4f,historial CSV,15,0.000314,36.29,0.0003141083996096212,36.29404515075684,coincide
+v4,4f,historial CSV,16,0.000322,36.05,0.00032181694379930075,36.04770007324219,coincide
+v4,4f,historial CSV,17,0.000312,36.27,0.00031204490927888806,36.270376556396485,coincide
+v4,4f,historial CSV,18,0.000319,36.06,0.00031920602774900746,36.05793844604492,coincide
+v4,4f,historial CSV,19,0.000319,35.99,0.00031870453090394017,35.98928233337402,coincide
+v4,4f,historial CSV,20,0.000321,36.51,0.0003210642934847985,36.51355351257324,coincide
+v4,4f,historial CSV,21,0.000314,36.33,0.0003141885618549875,36.32812245178223,coincide
+v4,4f,historial CSV,22,0.000317,36.6,0.00031723061852325274,36.5988076171875,coincide
+v4,4f,historial CSV,23,0.000316,36.45,0.0003156559692094258,36.44534321594238,coincide
+v4,4f,historial CSV,24,0.00031,36.04,0.0003102560671799842,36.04315571594238,coincide
+v4,4f,historial CSV,25,0.000313,35.95,0.00031347671049297785,35.95134410095215,coincide
+v4,4f,historial CSV,26,0.000328,34.07,0.0003278095983777247,34.06511250305176,coincide
+v4,4f,historial CSV,27,0.000313,36.21,0.00031256340855098744,36.2124354095459,coincide
+v4,4f,historial CSV,28,0.000309,36.51,0.0003090152190577808,36.50985408020019,coincide
+v4,4f,historial CSV,29,0.000288,36.47,0.000288197829911951,36.46542337036133,coincide
+v4,4f,historial CSV,30,0.000304,36.25,0.0003041110695533765,36.24669046020508,coincide
+v4,4f,historial CSV,31,0.000304,36.35,0.0003044270077419545,36.34691014099121,coincide
+v4,4f,historial CSV,32,0.000302,36.79,0.0003021666988449094,36.790871551513675,coincide
+v4,4f,historial CSV,33,0.0003,36.61,0.00029983040167523236,36.61060539245605,coincide
+v4,4f,historial CSV,34,0.000306,36.79,0.000305687991971758,36.788087265014646,coincide
+v4,4f,historial CSV,35,0.000302,36.55,0.0003020911889761919,36.54979602050781,coincide
+v4,4f,historial CSV,36,0.0003,36.09,0.0002996770106611722,36.086909362792966,coincide
+v4,4f,historial CSV,37,0.00031,36.59,0.0003098925306468219,36.585522155761716,coincide
+v4,4f,historial CSV,38,0.000308,36.38,0.00030826515036945544,36.3751063079834,coincide
+v4,4f,historial CSV,39,0.0003,36.76,0.0002997090610054632,36.75881501770019,coincide
+v4,4f,historial CSV,40,0.0003,36.26,0.0003000596786845967,36.26396081542969,coincide
+v4,4f,historial CSV,41,0.000297,36.62,0.000297053683270254,36.61650372314453,coincide
+v4,4f,historial CSV,42,0.000298,36.57,0.00029779367386234095,36.566508499145506,coincide
+v4,4f,historial CSV,43,0.000307,36.46,0.00030683513419353404,36.45638790893555,coincide
+v4,4f,historial CSV,44,0.000303,36.58,0.00030335260222070956,36.57699633789063,coincide

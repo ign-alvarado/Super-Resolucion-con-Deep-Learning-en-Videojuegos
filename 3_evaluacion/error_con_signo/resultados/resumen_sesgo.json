@@ -1,0 +1,170 @@
+{
+  "1c_v1": {
+    "sesgo_max_escena": 0.5324205198436315,
+    "frac_sesgo_region03": 0.88029542542887,
+    "recuperado_region03": 0.15745788142240752,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      -0.29406583091655303,
+      -0.056510716479939535,
+      -0.0467745348260994
+    ]
+  },
+  "4c_v1": {
+    "sesgo_max_escena": 0.7482636364831347,
+    "frac_sesgo_region03": 0.8114525244256613,
+    "recuperado_region03": 0.013581373325964489,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      -0.01769283593299195,
+      -0.010179419736973241,
+      0.006455852144427779
+    ]
+  },
+  "1c_v2": {
+    "sesgo_max_escena": 0.793903925576963,
+    "frac_sesgo_region03": 0.6500338248968462,
+    "recuperado_region03": -0.32310284360614305,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.023635921555693433,
+      0.029635941882505082,
+      0.0411331714274638
+    ]
+  },
+  "4c_v2": {
+    "sesgo_max_escena": 0.6163790673427183,
+    "frac_sesgo_region03": 0.8951714556137849,
+    "recuperado_region03": 0.10045962697845415,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      -0.06804287882976315,
+      -0.09872624690017885,
+      -0.022507874339458916
+    ]
+  },
+  "1c_v3": {
+    "sesgo_max_escena": 0.6254775634728427,
+    "frac_sesgo_region03": 0.8795610413670566,
+    "recuperado_region03": 0.1271695016714963,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      -0.04752748397576923,
+      -0.06382383023679779,
+      -0.12042694780851892
+    ]
+  },
+  "4c_v3": {
+    "sesgo_max_escena": 0.9785239470262227,
+    "frac_sesgo_region03": 0.6487521230903168,
+    "recuperado_region03": -2.4514474836202003,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.14226192974518267,
+      0.11785488661251232,
+      0.1311129628722444
+    ]
+  },
+  "1c_v4": {
+    "sesgo_max_escena": 0.8432919700466454,
+    "frac_sesgo_region03": 0.7729633040900646,
+    "recuperado_region03": -0.030696909400732487,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.03429326524832143,
+      -0.0007878995867213486,
+      -0.007601498438897085
+    ]
+  },
+  "4c_v4": {
+    "sesgo_max_escena": 0.8172889843541571,
+    "frac_sesgo_region03": 0.49414992047342965,
+    "recuperado_region03": NaN,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.15246014450961273,
+      -0.08949523419230587,
+      0.030838716933668346
+    ]
+  },
+  "1c_conrot_s42": {
+    "sesgo_max_escena": 0.6720209228788807,
+    "frac_sesgo_region03": 0.8373369799430094,
+    "recuperado_region03": -0.1309615519294068,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.08587603270277668,
+      0.005101089746607049,
+      0.07996292925566714
+    ]
+  },
+  "4c_conrot_s42": {
+    "sesgo_max_escena": 0.6041127424607741,
+    "frac_sesgo_region03": 0.8428570784439685,
+    "recuperado_region03": -0.011627139899963822,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.0431206632336086,
+      0.00801839101295408,
+      -0.0014771595587178344
+    ]
+  },
+  "1c_conrot_s43": {
+    "sesgo_max_escena": 0.5194779576663141,
+    "frac_sesgo_region03": 0.8892868953517792,
+    "recuperado_region03": 0.22725606657614356,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      -0.24075838671179944,
+      -0.1405117888892958,
+      -0.09959498998637459
+    ]
+  },
+  "4c_conrot_s43": {
+    "sesgo_max_escena": 0.9460129717163911,
+    "frac_sesgo_region03": 0.5543137348189145,
+    "recuperado_region03": -1.0090562299469195,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.12616443500772748,
+      0.19640384281865383,
+      0.215846629711891
+    ]
+  },
+  "1c_conrot_s44": {
+    "sesgo_max_escena": 0.9664466393841963,
+    "frac_sesgo_region03": 0.48533512246522276,
+    "recuperado_region03": NaN,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.15006233309337647,
+      0.13847410431060295,
+      0.2026884636547561
+    ]
+  },
+  "4c_conrot_s44": {
+    "sesgo_max_escena": 0.6643339256744151,
+    "frac_sesgo_region03": 0.8339399342321521,
+    "recuperado_region03": -0.12050713953558499,
+    "sesgo_relevante": true,
+    "explica_caida_cielo": false,
+    "sesgo_entrenamiento_RGB": [
+      0.05200450694950849,
+      0.0494388192590505,
+      0.07933579796458519
+    ]
+  }
+}

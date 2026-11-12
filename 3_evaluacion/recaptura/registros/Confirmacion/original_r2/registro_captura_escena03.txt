@@ -1,0 +1,13 @@
+Registro de captura
+Fecha: 2026-11-11T20:31:24
+Godot: 4.7.1-stable (official)
+Interfaz gráfica: vulkan
+GPU: NVIDIA GeForce GTX 1050
+Modo de espera: process_frame (original)
+Escena: 3 | evaluación: true
+Carpeta: C:/Capturas Godot/Confirmacion/original_r2/Evaluacion
+
+eval_escena3_posicion_1 | cuadros 1-2 | diferencia media 0.282 niveles
+eval_escena3_posicion_1 | cuadros 2-3 | diferencia media 0.446 niveles
+eval_escena3_posicion_1 | cuadros 3-4 | diferencia media 0.331 niveles
+Resultado: captura completa

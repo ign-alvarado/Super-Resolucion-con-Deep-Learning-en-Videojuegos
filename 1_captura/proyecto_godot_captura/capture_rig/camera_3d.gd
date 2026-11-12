@@ -51,7 +51,8 @@ func _ejecutar_captura_completa() -> void:
 		frame_index = 1
 		while frame_index <= num_phases:
 			_apply_jitter()
-			await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
 			_capture()
 			frame_index += 1
 
