@@ -1,0 +1,161 @@
+{
+  "referencia_rafagas": {
+    "g": 0.9147799890746973,
+    "p95_error": 0.23947926122345636,
+    "p5_coseno": 0.9021272366637599
+  },
+  "rafagas": {
+    "01_original_dataset": false,
+    "01_nueva_1": true,
+    "01_nueva_2": true,
+    "02_original_dataset": true,
+    "02_nueva_1": true,
+    "02_nueva_2": false,
+    "03_original_dataset": true,
+    "03_nueva_1": true,
+    "03_nueva_2": true,
+    "01_original_recapturada": true
+  },
+  "vistas_nuevas_excluidas": [
+    "02_nueva_2"
+  ],
+  "lecturas_E4": {
+    "B (principal)": {
+      "direccion": "SE MANTIENE",
+      "peso_encuadre": "EL ENCUADRE PESA TANTO O M\u00c1S QUE LA ESCENA",
+      "contraste_promediando_vistas": {
+        "media": 0.6490169807716653,
+        "ic_inf": 0.5095087938821616,
+        "ic_sup": 0.7885251676611689,
+        "p": 0.0024865231118992915,
+        "dz": 11.556651931533027
+      },
+      "ssim": {
+        "media": 0.006396399603949652,
+        "ic_inf": -0.0011430966244444065,
+        "ic_sup": 0.013935895832343712,
+        "p": 0.06753435892225959,
+        "dz": 2.1075065221942326
+      },
+      "vistas_positivas": 8,
+      "vistas_validas": 8,
+      "de_entre_vistas": 0.15519728848188788,
+      "de_entre_escenas": 0.05615960267876399
+    },
+    "A (referencia)": {
+      "direccion": "SE MANTIENE",
+      "peso_encuadre": "EL ENCUADRE PESA TANTO O M\u00c1S QUE LA ESCENA",
+      "contraste_promediando_vistas": {
+        "media": 0.6302334114357278,
+        "ic_inf": 0.4127618941574911,
+        "ic_sup": 0.8477049287139644,
+        "p": 0.006370359216117941,
+        "dz": 7.1990419900833
+      },
+      "ssim": {
+        "media": 0.006422444626137062,
+        "ic_inf": -0.0011902476576546974,
+        "ic_sup": 0.01403513690992882,
+        "p": 0.06821867209630333,
+        "dz": 2.0957417300559884
+      },
+      "vistas_positivas": 8,
+      "vistas_validas": 8,
+      "de_entre_vistas": 0.1936908433416639,
+      "de_entre_escenas": 0.08754406659995538
+    }
+  },
+  "comparadores_E4": [
+    {
+      "escena": 1,
+      "vista": "original_dataset",
+      "bicubico": 27.793058395385742,
+      "taa": 27.51668930053711,
+      "1c_E4": 27.75744374593099,
+      "4c_E4": 27.994179407755535,
+      "1c_menos_bicubico": -0.03561464945475379
+    },
+    {
+      "escena": 1,
+      "vista": "nueva_1",
+      "bicubico": 36.03947830200195,
+      "taa": 36.78526306152344,
+      "1c_E4": 36.094983418782554,
+      "4c_E4": 36.9451789855957,
+      "1c_menos_bicubico": 0.05550511678060133
+    },
+    {
+      "escena": 1,
+      "vista": "nueva_2",
+      "bicubico": 33.038246154785156,
+      "taa": 33.16387939453125,
+      "1c_E4": 32.94613265991211,
+      "4c_E4": 33.453444163004555,
+      "1c_menos_bicubico": -0.09211349487304688
+    },
+    {
+      "escena": 2,
+      "vista": "original_dataset",
+      "bicubico": 36.931983947753906,
+      "taa": 37.594547271728516,
+      "1c_E4": 36.999542236328125,
+      "4c_E4": 37.701063791910805,
+      "1c_menos_bicubico": 0.06755828857421875
+    },
+    {
+      "escena": 2,
+      "vista": "nueva_1",
+      "bicubico": 38.31719970703125,
+      "taa": 39.63406753540039,
+      "1c_E4": 38.40839513142904,
+      "4c_E4": 39.103040059407554,
+      "1c_menos_bicubico": 0.09119542439778883
+    },
+    {
+      "escena": 2,
+      "vista": "nueva_2",
+      "bicubico": 40.117645263671875,
+      "taa": 41.59592819213867,
+      "1c_E4": 40.250885009765625,
+      "4c_E4": 41.478399912516274,
+      "1c_menos_bicubico": 0.13323974609375
+    },
+    {
+      "escena": 3,
+      "vista": "original_dataset",
+      "bicubico": 35.05616760253906,
+      "taa": 35.0655403137207,
+      "1c_E4": 35.10893885294596,
+      "4c_E4": 35.91765848795573,
+      "1c_menos_bicubico": 0.05277125040689867
+    },
+    {
+      "escena": 3,
+      "vista": "nueva_1",
+      "bicubico": 35.448089599609375,
+      "taa": 35.581600189208984,
+      "1c_E4": 35.29119364420573,
+      "4c_E4": 35.83759053548177,
+      "1c_menos_bicubico": -0.1568959554036482
+    },
+    {
+      "escena": 3,
+      "vista": "nueva_2",
+      "bicubico": 36.73496627807617,
+      "taa": 37.21946716308594,
+      "1c_E4": 36.49066034952799,
+      "4c_E4": 37.1191520690918,
+      "1c_menos_bicubico": -0.24430592854817945
+    },
+    {
+      "escena": 1,
+      "vista": "original_recapturada",
+      "bicubico": 27.753644943237305,
+      "taa": 28.247697830200195,
+      "1c_E4": 27.716750462849934,
+      "4c_E4": 28.122538248697918,
+      "1c_menos_bicubico": -0.036894480387370976
+    }
+  ],
+  "torch": "2.14.1+cu130"
+}
