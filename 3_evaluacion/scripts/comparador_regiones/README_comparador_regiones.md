@@ -6,26 +6,23 @@ Se inspira en ICAT (_Image Comparison & Analysis Tool_), la herramienta de NVIDI
 
 ## 1. Qué hace
 
-- **Carga dos o más imágenes a la vez**, cada una en su propia columna y todas sincronizadas, con el mismo acercamiento y el mismo desplazamiento.
-- **Detecta el _ground truth_** por convención de nombre (sección 4).
-- **Calcula PSNR, SSIM y MAE** de cada imagen frente al _ground truth_, en vivo mientras se mueve el cuadro de selección (sección 7) y al capturar con clic izquierdo, que además guarda todo en disco (sección 6).
-- **Ofrece un selector de región**, un cuadro rojo de tamaño ajustable que marca el recorte que se comparará o capturará, en las mismas coordenadas de imagen en todas las columnas.
-- **Permite acercar y desplazar la vista** con la rueda y el arrastre del mouse, de forma sincronizada entre las columnas visibles.
-- **Muestra u oculta cada imagen** sin afectar el cálculo de métricas, que siempre usa todas las imágenes cargadas.
-- **Gestiona la sesión desde la interfaz**: cargar un nuevo conjunto de imágenes, abrir un proyecto guardado o guardar el actual, con botones y atajos de teclado.
-- **Exporta las métricas** a `.txt`, `.csv` y, si `openpyxl` está instalado, `.xlsx` cada vez que se captura una región.
-- **Tiene un modo por lotes** (`--batch`) que recalcula las métricas de regiones ya definidas para todas las variantes, sin abrir la ventana (sección 10).
+- Carga dos o más imágenes a la vez, cada una en su propia columna y todas sincronizadas, con el mismo acercamiento y el mismo desplazamiento.
+- Detecta el _ground truth_ por convención de nombre (sección 4).
+- Calcula PSNR, SSIM y MAE de cada imagen frente al _ground truth_, en vivo mientras se mueve el cuadro de selección (sección 7) y al capturar con clic izquierdo, que además guarda todo en disco (sección 6).
+- Ofrece un selector de región, un cuadro rojo de tamaño ajustable que marca el recorte que se comparará o capturará, en las mismas coordenadas de imagen en todas las columnas.
+- Permite acercar y desplazar la vista con la rueda y el arrastre del mouse, de forma sincronizada entre las columnas visibles.
+- Muestra u oculta cada imagen sin afectar el cálculo de métricas, que siempre usa todas las imágenes cargadas.
+- Permite cargar un nuevo conjunto de imágenes, abrir un proyecto guardado o guardar el actual desde la interfaz, con botones y atajos de teclado.
+- Exporta las métricas a `.txt`, `.csv` y, si `openpyxl` está instalado, `.xlsx` cada vez que se captura una región.
+- Tiene un modo por lotes (`--batch`) que recalcula las métricas de regiones ya definidas para todas las variantes, sin abrir la ventana (sección 10).
 
 ## 2. Qué no hace
 
-- **No alinea ni registra las imágenes entre sí.** Supone que todas están alineadas píxel a píxel, con el mismo encuadre y la misma resolución. Si tienen tamaños distintos, avisa por consola pero usa igual las mismas coordenadas de recorte, y el resultado no es válido.
-- **No genera ni entrena modelos.** Solo inspecciona y mide imágenes generadas por otros procesos.
-- **No define regiones de forma automática.** En el modo interactivo, cada captura corresponde a la posición del cuadro rojo al hacer clic. El modo por lotes solo repite regiones ya capturadas.
-- **No sobrescribe capturas previas.** Cada clic crea una carpeta numerada nueva (`capturas/01`, `capturas/02`, …), y el programa no permite sobrescribir ni eliminar una captura.
-- **No admite formatos que Pillow no decodifique.** PNG es el uso previsto y probado; JPG u otros formatos pueden funcionar, sin garantía.
-- **No valida que el _ground truth_ detectado sea el correcto.** Solo busca el patrón `_gt_` o `_gt.` en el nombre, y si más de un archivo coincide usa el primero y lo advierte por consola, sin bloquear.
-- **No guarda las métricas en vivo.** Solo el clic izquierdo escribe resultados en disco.
-- **No se probó en otras plataformas.** Se desarrolló y usó en Windows. El manejo de las flechas tiene un camino para Windows y otro genérico para Linux/GTK, pero solo el primero se verificó en uso real.
+El programa no alinea ni registra las imágenes entre sí, sino que supone que todas están alineadas píxel a píxel, con el mismo encuadre y la misma resolución. Si tienen tamaños distintos, avisa por consola pero usa igual las mismas coordenadas de recorte, y el resultado no es válido. Tampoco genera ni entrena modelos, porque solo inspecciona y mide imágenes generadas por otros procesos.
+
+Las regiones no se definen de forma automática. En el modo interactivo, cada captura corresponde a la posición del cuadro rojo al hacer clic, y el modo por lotes solo repite regiones ya capturadas. Cada clic crea una carpeta numerada nueva (`capturas/01`, `capturas/02`, …), y el programa no permite sobrescribir ni eliminar una captura. Las métricas en vivo no se guardan, y solo el clic izquierdo escribe resultados en disco.
+
+Para detectar el _ground truth_, el programa solo busca el patrón `_gt_` o `_gt.` en el nombre, sin validar que sea el correcto. Si más de un archivo coincide, usa el primero y lo advierte por consola, sin bloquear. Admite los formatos que decodifica Pillow, aunque solo PNG es el uso previsto y probado. Se desarrolló y usó en Windows, y el manejo de las flechas tiene un camino para Windows y otro genérico para Linux/GTK, de los cuales solo el primero se verificó en uso real.
 
 ## 3. Requisitos e instalación
 
@@ -58,7 +55,7 @@ Al cargar un conjunto de imágenes, el programa busca en los nombres de archivo 
 
 | Botón | Atajo | Acción |
 |---|---|---|
-| Cargar imagenes | `n` | Abre un diálogo de archivos. Las imágenes elegidas **reemplazan por completo** el conjunto actual y la vista se restablece |
+| Cargar imagenes | `n` | Abre un diálogo de archivos. Las imágenes elegidas reemplazan por completo el conjunto actual y la vista se restablece |
 | Abrir proyecto | `o` | Carga un `.json` guardado antes con `guardar_proyecto` |
 | Guardar proyecto | `s` | Guarda en un `.json` las rutas de las imágenes cargadas |
 
@@ -90,7 +87,7 @@ Cada imagen visible ocupa una columna de ancho igual al de la ventana dividido p
 
 Al hacer clic izquierdo sobre cualquier columna:
 
-1. Se recorta la región actual, definida por el centro y el tamaño del cuadro rojo, en **todas** las imágenes cargadas, visibles o no.
+1. Se recorta la región actual, definida por el centro y el tamaño del cuadro rojo, en todas las imágenes cargadas, visibles o no.
 2. Cada recorte se guarda como PNG en una carpeta nueva, `capturas/01/`, `capturas/02/`, etc., con numeración automática que nunca sobrescribe.
 3. Si hay un _ground truth_ detectado, se calculan PSNR, SSIM y MAE de cada imagen frente a él, con ese mismo recorte.
 4. En la misma carpeta se generan `metricas.txt` (resumen legible), `metricas.csv` (una fila por imagen, con las coordenadas del recorte y las tres métricas) y, si `openpyxl` está instalado, `metricas.xlsx`.
@@ -164,12 +161,14 @@ Una carpeta `capturas/NN/` por región, con la misma estructura que una captura 
 
 ### Consideraciones
 
-- **Numeración.** Las regiones se numeran según su posición en la lista ordenada de archivos de región. Si en la carpeta existe también un `metricas.txt` sin número, queda primero en esa lista y desplaza la numeración, así que conviene retirarlo antes de ejecutar el modo por lotes.
-- **Sufijo de la v1.** Los nombres de las variantes de la v1 llevan el sufijo `_v1`, según la convención del repositorio. Para trabajar con los nombres originales, sin sufijo, hay que ajustar las dos entradas correspondientes de la lista `VARIANTES` del script.
-- **Nombres en el repositorio.** En el repositorio, las carpetas `capturas/NN/` se renombraron según la región (`regiones/r01_follaje`, …), y sus archivos se separaron en `recortes/`, `metricas/` y `grillas/`.
+Las regiones se numeran según su posición en la lista ordenada de archivos de región. Si en la carpeta existe también un `metricas.txt` sin número, queda primero en esa lista y desplaza la numeración, así que conviene retirarlo antes de ejecutar el modo por lotes.
+
+Los nombres de las variantes de la v1 llevan el sufijo `_v1`, según la convención del repositorio. Para trabajar con los nombres originales, sin sufijo, hay que ajustar las dos entradas correspondientes de la lista `VARIANTES` del _script_. En el repositorio, además, las carpetas `capturas/NN/` se renombraron según la región (`regiones/r01_follaje`, …), y sus archivos se separaron en `recortes/`, `metricas/` y `grillas/`.
 
 ## 11. Relación con las métricas del informe
 
-Las métricas se calculan con torchmetrics sobre valores normalizados a [0, 1] (rango de datos 1,0), con los parámetros por defecto del SSIM (ventana gaussiana de 11×11 y desviación estándar de 1,5) y sobre los tres canales de color, la misma configuración de la celda de evaluación de los _notebooks_. Las métricas regionales se calculan sobre las reconstrucciones guardadas en PNG de 8 bits, y las de escena completa, en punto flotante sin cuantizar, una diferencia que solo importa en zonas de error casi nulo, como la región 03 (cielo). Las métricas de las regiones 08 y 09 se reprodujeron exactamente en Colab con el _notebook_ de verificación (Anexo E.5 del informe).
+Las métricas se calculan con torchmetrics y con la misma configuración de la celda de evaluación de los _notebooks_. Usan valores normalizados a [0, 1] (rango de datos 1,0), los tres canales de color y los parámetros por defecto del SSIM (ventana gaussiana de 11×11 y desviación estándar de 1,5). Las métricas regionales se calculan sobre las reconstrucciones guardadas en PNG de 8 bits, y las de escena completa, en punto flotante sin cuantizar, una diferencia que solo importa en zonas de error casi nulo, como la región 03 (cielo).
+
+Las métricas de las regiones 08 y 09 se reprodujeron exactamente en Colab con el _notebook_ de verificación (Anexo E.5 del informe).
 
 Las regiones se eligieron después de inspeccionar las reconstrucciones, para examinar por separado zonas con mejoras y con regresiones. Por eso el análisis regional es exploratorio y descriptivo. Las regiones no son unidades estadísticas independientes, la 08 y la 09 se superponen en cerca del 23 % y ninguna interviene en el contraste de H1 (la hipótesis del trabajo, según la cual fusionar cuatro cuadros con _jitter_ mejora la fidelidad espacial frente a un solo cuadro).

@@ -20,7 +20,7 @@ Las rutas de entrada están fijas respecto de la raíz del repositorio (`RAIZ_RE
 ## Salida
 
 - Un resumen por fuente en la consola.
-- `verificacion_planillas.csv`, con una fila por época y fuente, en la misma carpeta que el script. El archivo incluido corresponde a la ejecución cuyos resultados se informan en el trabajo de título.
+- `verificacion_planillas.csv`, con una fila por época y fuente, en la misma carpeta que el _script_. El archivo incluido corresponde a la ejecución cuyos resultados se informan en el trabajo de título.
 
 ## Resultado
 

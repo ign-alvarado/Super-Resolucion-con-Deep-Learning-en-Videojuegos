@@ -31,11 +31,13 @@ Las columnas `x_mediana`, `y_mediana`, `x_mismo_signo_%` e `y_mismo_signo_%` se 
 
 ## Resultado
 
-Los desplazamientos nominales oₙ coinciden en signo con el desplazamiento del contenido en coordenadas de imagen (X hacia la derecha, Y hacia abajo), de modo que la posición de muestreo de cada cuadro es la opuesta, -oₙ.
+Los desplazamientos nominales oₙ coinciden en signo con el desplazamiento del contenido en coordenadas de imagen, de modo que la posición de muestreo de cada cuadro es la opuesta, -oₙ.
 
-El patrón se recupera con claridad en 7 de las 10 escenas de entrenamiento, pero no en las 02, 03 y 06. En evaluación se recupera en los cuatro cuadros de las escenas 02 y 03 y en los cuadros 1 y 4 de la escena 01. En esa escena, el cuadro 2 no tiene desplazamiento vertical medido (0,00 px) y el cuadro 3 tiene el signo invertido en ambos ejes. En las 350 posiciones de las siete escenas de entrenamiento con el patrón recuperado, la mediana de la razón entre el desplazamiento medido y el nominal es de 0,78, 0,84, 0,89 y 0,90 para los cuadros 1 a 4. El _notebook_ no calcula ese desglose por escena ni esa razón, que se obtienen de `eje_y_registros.csv` filtrando por escena.
+El patrón se recupera con claridad en 7 de las 10 escenas de entrenamiento, pero no en las 02, 03 y 06. En evaluación se recupera en los cuatro cuadros de las escenas 02 y 03 y en los cuadros 1 y 4 de la escena 01. En esa escena, el cuadro 2 no tiene desplazamiento vertical medido (0,00 px) y el cuadro 3 tiene el signo invertido en ambos ejes.
 
 Las escenas y cuadros en que el patrón no se recupera coinciden con el defecto de captura que detectó después el registro entre pares de cuadros (`../desplazamiento_pares`). En ellos, los cuadros 2 y 3 quedaron casi duplicados porque cada cuadro se leía antes de que terminara su render (Anexos E.9 y E.10 del informe).
+
+En las 350 posiciones de las siete escenas de entrenamiento con el patrón recuperado, la mediana de la razón entre el desplazamiento medido y el nominal es de 0,78, 0,84, 0,89 y 0,90 para los cuadros 1 a 4. El _notebook_ no calcula ese desglose por escena ni esa razón, que se obtienen de `eje_y_registros.csv` filtrando por escena.
 
 ## Limitaciones
 
@@ -43,4 +45,4 @@ El análisis se apoya en el signo y no en la magnitud. La atenuación medida no 
 
 ## Ejecución
 
-En Google Colab, sin GPU, con `dataset.zip` en `MyDrive/TT2/Capturas Godot TT/`. La primera celda copia y descomprime el _dataset_ en el disco de la sesión, y los dos CSV se guardan en `MyDrive/TT2/`. El registro de las 2.012 imágenes tardó unos 6 minutos.
+Se ejecuta en Google Colab, sin GPU, con `dataset.zip` en `MyDrive/TT2/Capturas Godot TT/`. La primera celda copia y descomprime el _dataset_ en el disco de la sesión, y los dos CSV se guardan en `MyDrive/TT2/`. El registro de las 2.012 imágenes tardó unos 6 minutos.

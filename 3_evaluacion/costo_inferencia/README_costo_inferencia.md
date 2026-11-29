@@ -28,9 +28,9 @@ Ejecute las celdas en orden, en una sesión nueva y sin entrenar en paralelo. Co
 
 ## Qué mide
 
-- **Tiempo de la red:** una pasada completa de la red, con la entrada ya en la memoria de la GPU.
-- **Tiempo de la red con copia:** incluye la transferencia de la entrada desde la memoria del sistema, que en la variante de 4 cuadros es cuatro veces mayor.
-- **Número de parámetros y operaciones por cuadro:** en GMAC, miles de millones de multiplicaciones y acumulaciones.
+- El tiempo de la red, una pasada completa con la entrada ya en la memoria de la GPU.
+- El tiempo de la red con la copia de la entrada desde la memoria del sistema, que en la variante de 4 cuadros es cuatro veces mayor.
+- El número de parámetros y las operaciones por cuadro, en GMAC (miles de millones de multiplicaciones y acumulaciones).
 
 El tiempo depende solo de la arquitectura, no de los pesos, así que el resultado vale para los modelos de todas las ejecuciones de entrenamiento.
 

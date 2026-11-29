@@ -1,6 +1,6 @@
 # Control entrenado con degradación sintética
 
-Los _notebooks_ `TT2_SF_DEGRADACION_S42`, `_S43` y `_S44` entrenan el **control de un cuadro** con entradas sintéticas en lugar de capturas reales. Ponen a prueba la hipótesis de que el control rinde como la interpolación bicúbica por el modelo de degradación de la entrada y no por la red. Es un análisis a posteriori que no modifica la clasificación de H1 (Secciones 7.5.2 y 7.7.2 y Anexo E.13 del informe del trabajo de título). H1 es la hipótesis del trabajo, según la cual fusionar cuatro cuadros con _jitter_ mejora la fidelidad espacial frente a un solo cuadro.
+Los _notebooks_ `TT2_SF_DEGRADACION_S42`, `_S43` y `_S44` entrenan el control de un cuadro con entradas sintéticas en lugar de capturas reales. Ponen a prueba la hipótesis de que el control rinde como la interpolación bicúbica por el modelo de degradación de la entrada y no por la red. Es un análisis a posteriori que no modifica la clasificación de H1 (Secciones 7.5.2 y 7.7.2 y Anexo E.13 del informe del trabajo de título). H1 es la hipótesis del trabajo, según la cual fusionar cuatro cuadros con _jitter_ mejora la fidelidad espacial frente a un solo cuadro.
 
 Las entradas se obtienen del _ground truth_ de 1080p con este proceso:
 
@@ -10,12 +10,13 @@ Las entradas se obtienen del _ground truth_ de 1080p con este proceso:
 
 ## Configuración y criterio
 
-- Usa la configuración y las semillas (42 a 44) de la serie con rotación (`../con_rotacion`), que entrena ambas variantes con el aumento de datos planificado, con PyTorch 2.14.1 compilado para CUDA 13.0 en Colab, frente a 2.11.0 en esa serie (Tabla D2 del informe).
+- Usa la configuración y las semillas (42 a 44) de la serie con rotación (`../con_rotacion`), que entrena ambas variantes con el aumento de datos planificado.
+- Se ejecutó en Colab con PyTorch 2.14.1 compilado para CUDA 13.0, frente a 2.11.0 en esa serie (Tabla D2 del informe).
 - La evaluación se hace en dos condiciones:
-  - **(a)** escenas de evaluación degradadas de la misma forma, frente a la bicúbica de esas mismas entradas;
-  - **(b)** capturas reales de 540p.
+  - (a) escenas de evaluación degradadas de la misma forma, frente a la bicúbica de esas mismas entradas;
+  - (b) capturas reales de 540p.
 - En ambas se incluye como referencia el control con capturas reales de la misma semilla.
-- **Criterio fijado antes de ejecutar:** la hipótesis queda respaldada si en (a) el control sintético supera a la bicúbica sintética por +0,10 dB o más, en promedio y en las tres escenas, mientras que el control con capturas reales no supera a la bicúbica real.
+- Según el criterio fijado antes de ejecutar, la hipótesis queda respaldada si en (a) el control sintético supera a la bicúbica sintética por +0,10 dB o más, en promedio y en las tres escenas, mientras que el control con capturas reales no supera a la bicúbica real.
 
 ## Archivos
 
@@ -41,4 +42,4 @@ Con entradas sintéticas, el control supera a la bicúbica en las tres escenas y
 
 ## Ejecución
 
-En Google Colab con GPU, con `dataset.zip` en Drive. Las rutas están en la primera celda.
+Se ejecutan en Google Colab con GPU, con `dataset.zip` en Drive, y las rutas están en la primera celda.

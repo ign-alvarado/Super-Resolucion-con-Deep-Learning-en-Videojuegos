@@ -26,6 +26,6 @@ En las ocho orientaciones, el PSNR medio de cada modelo varía 0,07 dB o menos y
 
 ## Limitaciones
 
-Es una prueba débil. La invarianza concuerda con la hipótesis sin confirmarla, porque una red que girara junto con la entrada la asociación de cada cuadro a su posición daría el mismo resultado. Los valores de franja de borde e interior de este _notebook_ usan una calibración distinta de la del _notebook_ de verificación y solo sirven para comparar orientaciones entre sí. El ancho de la transición se mide en píxeles enteros y no distingue variantes.
+La prueba es débil, porque la invarianza concuerda con la hipótesis sin confirmarla. Una red que girara junto con la entrada la asociación de cada cuadro a su posición también daría el mismo resultado. Los valores de franja de borde e interior de este _notebook_ usan una calibración distinta de la del _notebook_ de verificación y solo sirven para comparar orientaciones entre sí. El ancho de la transición se mide en píxeles enteros y no distingue variantes.
 
 Junto con el entrenamiento sin rotación (`2_entrenamiento/notebooks/sin_rotacion`), en el que el sobreimpulso de la fusión no baja y su MAE en la región 08 sigue siendo mayor que el del control, la hipótesis del sangrado no recibe apoyo y su origen sigue abierto (Anexo E.7).

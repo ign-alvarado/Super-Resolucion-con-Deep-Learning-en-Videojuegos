@@ -36,21 +36,20 @@ El _script_ no recorre subcarpetas. En el repositorio, los _checkpoints_ están 
 
 ## Funcionamiento
 
-1. **Lectura segura.** Un archivo `.pt` es un zip que contiene un _pickle_ con la estructura del objeto y, por separado, los datos de cada tensor. Como un _pickle_ puede ejecutar código al cargarse, el _script_ usa un deserializador restringido que solo acepta un conjunto conocido de clases de PyTorch, NumPy y `collections`, y reconstruye los tensores como arreglos de NumPy. Solo admite el formato que usa `torch.save` desde PyTorch 1.6.
-2. **Informe por archivo.** Para cada _checkpoint_ muestra:
+1. Lee cada archivo de forma segura. Un archivo `.pt` es un zip que contiene un _pickle_ con la estructura del objeto y, por separado, los datos de cada tensor. Como un _pickle_ puede ejecutar código al cargarse, el _script_ usa un deserializador restringido que solo acepta un conjunto conocido de clases de PyTorch, NumPy y `collections`, y reconstruye los tensores como arreglos de NumPy. Solo admite el formato que usa `torch.save` desde PyTorch 1.6.
+2. Para cada _checkpoint_ muestra:
    - los valores escalares guardados (época, mejor PSNR y contadores), con el PSNR en su valor exacto;
    - la arquitectura inferida por la forma de los pesos, el número de parámetros, una huella SHA-256 de los pesos y si contienen valores NaN o infinitos;
    - la tasa de aprendizaje y los pasos del optimizador, y de ellos los pasos por época;
    - el estado completo del mecanismo de reducción de la tasa.
-3. **Avisos de consistencia.** Señala tres situaciones:
+3. Avisa de tres inconsistencias posibles:
    - un mecanismo en modo `min` que convive con un PSNR, que es una métrica a maximizar;
    - un _checkpoint_ sin contador de épocas sin mejora;
    - una diferencia entre el mejor valor del mecanismo y el mejor PSNR guardado.
-4. **Resumen comparativo.** Ordena los _checkpoints_ por mejor PSNR y destaca el mejor.
+4. Resume la comparación ordenando los _checkpoints_ por mejor PSNR y destaca el mejor.
 
 ## Interpretación
 
-- **Época.** El campo `epoch` empieza en 0, de modo que la época 14 guardada corresponde a la 15.ª del entrenamiento.
-- **Pasos por época.** Se deducen solo si el número total de pasos es múltiplo exacto de las épocas completadas. En los _checkpoints_ de las cuatro ejecuciones de entrenamiento (v1 a v4) son 563 pasos (9.000 muestras de entrenamiento en lotes de 16) o 1.125 (18.000 muestras).
-- **Tasa de aprendizaje.** Es la del momento en que se guardó el mejor _checkpoint_, no la del final del entrenamiento.
-- **Arquitectura.** La nota sobre el reordenamiento PixelShuffle y los cuadros apilados es una inferencia a partir de las formas de los pesos, no una lectura del código del modelo. La red de cuatro copias del cuadro 1 tiene la misma arquitectura que la variante de cuatro cuadros, así que la forma de sus pesos no permite distinguirlas.
+El campo `epoch` empieza en 0, de modo que la época 14 guardada corresponde a la 15.ª del entrenamiento. Los pasos por época se deducen solo si el número total de pasos es múltiplo exacto de las épocas completadas, y en los _checkpoints_ de las cuatro ejecuciones de entrenamiento (v1 a v4) son 563 (9.000 muestras de entrenamiento en lotes de 16) o 1.125 (18.000 muestras). La tasa de aprendizaje que se informa es la del momento en que se guardó el mejor _checkpoint_, no la del final del entrenamiento.
+
+La nota sobre el reordenamiento PixelShuffle y los cuadros apilados es una inferencia a partir de las formas de los pesos, no una lectura del código del modelo. La red de cuatro copias del cuadro 1 tiene la misma arquitectura que la variante de cuatro cuadros, así que la forma de sus pesos no permite distinguirlas.

@@ -2,7 +2,7 @@
 
 `TT2_DESPLAZAMIENTO_CUADROS.ipynb` mide el PSNR de cada cuadro de la ráfaga, ampliado de 540p a 1080p por interpolación bicúbica, frente al _ground truth_ de su posición. Comprueba así la elección del cuadro 1 como entrada del modelo de control, la ESPCN que recibe un solo cuadro (Sección 5.6.3 y Tabla 11 del informe del trabajo de título).
 
-Es un análisis descriptivo, hecho después de evaluar la ejecución principal de entrenamiento (v1) y posterior a la elección del control, que se había fijado antes del primer entrenamiento por ser el cuadro de menor desplazamiento respecto de la grilla del _ground truth_. No intervino en el diseño ni en el entrenamiento.
+El cuadro 1 se eligió antes del primer entrenamiento, por ser el de menor desplazamiento respecto de la grilla del _ground truth_. Este análisis es descriptivo, se hizo después de evaluar la ejecución principal (v1) y no intervino en el diseño ni en el entrenamiento.
 
 ## Método
 
@@ -28,10 +28,10 @@ Es un análisis descriptivo, hecho después de evaluar la ejecución principal d
 | 3 | 0,925 | 37,03 | 9,8 % | 32,01 |
 | 4 | 0,758 | 37,74 | 2,8 % | 32,42 |
 
-En la escena de evaluación 01, la única con el defecto de captura, el cuadro con mayor PSNR es el 2 (28,01 frente a 27,79 dB del cuadro 1). En promedio, el cuadro 1 es la entrada individual más fiel y supera en 0,96 dB en entrenamiento y en 0,84 dB en evaluación al cuadro 4, que el diseño experimental planificado preveía como entrada del control, una diferencia del orden de la ventaja que el experimento busca medir. El orden de fidelidad es el inverso del de los desplazamientos.
+En promedio, el cuadro 1 es la entrada individual más fiel y supera en 0,96 dB en entrenamiento y en 0,84 dB en evaluación al cuadro 4, que el diseño experimental planificado preveía como entrada del control. Esa diferencia es del orden de la ventaja que el experimento busca medir. El orden de fidelidad es el inverso del de los desplazamientos, con una excepción en la escena de evaluación 01, la única con el defecto de captura, donde el cuadro con mayor PSNR es el 2 (28,01 frente a 27,79 dB del cuadro 1).
 
 El desplazamiento estimado sobre imágenes con aliasing es solo aproximado, y el informe no lo usa. La razón entre el desplazamiento medido y el nominal que informa el trabajo proviene de la verificación del sentido del _jitter_ (`../eje_y_jitter`).
 
 ## Ejecución
 
-En Google Colab con GPU, que usa torchmetrics para las métricas, con `dataset.zip` en `MyDrive/TT2/Capturas Godot TT/`. El _notebook_ instala torchmetrics, copia y descomprime el _dataset_ en el disco de la sesión, precarga las imágenes en RAM y guarda `desplazamiento_cuadros.csv` en `MyDrive/TT2/`. Las 500 posiciones de entrenamiento tardaron unos 24 minutos, y la variable `N_TRAIN` permite procesar una muestra menor.
+Se ejecuta en Google Colab con GPU, que acelera el cálculo de las métricas con torchmetrics, y requiere `dataset.zip` en `MyDrive/TT2/Capturas Godot TT/`. El _notebook_ instala torchmetrics, copia y descomprime el _dataset_ en el disco de la sesión, precarga las imágenes en RAM y guarda `desplazamiento_cuadros.csv` en `MyDrive/TT2/`. Las 500 posiciones de entrenamiento tardaron unos 24 minutos, y la variable `N_TRAIN` permite procesar una muestra menor.

@@ -39,14 +39,14 @@ python validar_dataset.py "RUTA_DATASET"
 
 ## Funcionamiento
 
-1. **Agrupación.** Recorre todas las imágenes PNG, ignora las copias a 1080p y agrupa las demás por conjunto, carpeta de la cúpula y nombre base. Un archivo cuyo nombre no sigue la convención se informa como no reconocido.
-2. **Completitud y formato.** Comprueba que el grupo tenga todos sus archivos y que cada imagen sea PNG con la resolución esperada.
-3. **Anomalías visuales.** Reescala todas las imágenes a 960×540 y aplica dos medidas complementarias:
-   - el **error absoluto medio (MAE)** en escala de grises, de 0 a 255, sensible a cualquier diferencia de contenido o de posición;
-   - la **similitud coseno entre histogramas de color** (32 intervalos por canal), que tolera el desplazamiento del _jitter_ porque no depende de la posición de los píxeles, pero reacciona a un cambio de contenido.
+1. Recorre todas las imágenes PNG, ignora las copias a 1080p y agrupa las demás por conjunto, carpeta de la cúpula y nombre base. Un archivo cuyo nombre no sigue la convención se informa como no reconocido.
+2. Comprueba que el grupo tenga todos sus archivos y que cada imagen sea PNG con la resolución esperada.
+3. Busca anomalías visuales. Reescala todas las imágenes a 960×540 y aplica dos medidas complementarias:
+   - el error absoluto medio (MAE) en escala de grises, de 0 a 255, sensible a cualquier diferencia de contenido o de posición;
+   - la similitud coseno entre histogramas de color (32 intervalos por canal), que tolera el desplazamiento del _jitter_ porque no depende de la posición de los píxeles, pero reacciona a un cambio de contenido.
 
    Los cuatro cuadros se comparan entre sí por pares. Un cuadro se señala como anómalo si su MAE promedio frente a los demás supera el umbral y además es más de 1,5 veces la mediana del grupo, una comparación con la mediana que evita que un solo cuadro corrupto haga señalar también a los correctos. El _ground truth_ y la captura con TAA se comparan con el promedio de los cuatro cuadros.
-4. **Agregación.** Calcula el promedio, el máximo, el mínimo y la desviación estándar poblacional de cada métrica, por escena, por cúpula y por conjunto.
+4. Calcula el promedio, el máximo, el mínimo y la desviación estándar poblacional de cada métrica, por escena, por cúpula y por conjunto.
 
 ## Salidas
 
@@ -56,7 +56,11 @@ python validar_dataset.py "RUTA_DATASET"
 | `reporte_metricas_por_grupo.csv` | Por grupo, escena, posición, cúpula, número de problemas y métricas (`frame_mae_max`, `frame_mae_prom`, `frame_hist_min`, `gt_mae`, `gt_hist`, `taa_mae`, `taa_hist`) |
 | `reporte_resumen_escena_cupula.csv` | Estadísticos agregados de cada métrica por escena, cúpula y conjunto |
 
-Además, imprime en pantalla los problemas de cada grupo y un resumen final. Las salidas de la verificación del _dataset_ están en `1_captura/resultados/validacion_dataset/`. En los 503 grupos no se encontraron problemas de completitud, formato ni resolución ni anomalías visuales, y el MAE medio entre los cuadros de un grupo de entrenamiento fue de 0,98 niveles (Tabla 10 del informe).
+Además, imprime en pantalla los problemas de cada grupo y un resumen final.
+
+## Resultado en el _dataset_
+
+Las salidas de la verificación del _dataset_ están en `1_captura/resultados/validacion_dataset/`. En los 503 grupos no se encontraron problemas de completitud, formato o resolución, ni anomalías visuales, y el MAE medio entre los cuadros de un grupo de entrenamiento fue de 0,98 niveles (Tabla 10 del informe).
 
 ## Validación del detector
 
@@ -64,4 +68,4 @@ El criterio basado en la mediana se probó insertando un cuadro negro en un grup
 
 ## Limitaciones
 
-Los umbrales por defecto están pensados para detectar errores groseros, como un cuadro negro, corrupto o de otra escena. La verificación no garantiza detectar discrepancias sutiles, como la confusión entre dos posiciones vecinas de una misma cúpula o dos cuadros casi idénticos dentro de una ráfaga. Este último caso, el defecto de captura de la escena de evaluación 01 y de 57 posiciones de entrenamiento, no lo detectó y se identificó con el registro entre pares de cuadros (`../desplazamiento_pares`).
+Los umbrales por defecto están pensados para detectar errores groseros, como un cuadro negro, corrupto o de otra escena. La verificación no garantiza detectar discrepancias sutiles, como la confusión entre dos posiciones vecinas de una misma cúpula o dos cuadros casi idénticos dentro de una ráfaga. El _script_ no detectó el defecto de captura de la escena de evaluación 01 y de 57 posiciones de entrenamiento, que corresponde a este último caso y se identificó después con el registro entre pares de cuadros (`../desplazamiento_pares`).

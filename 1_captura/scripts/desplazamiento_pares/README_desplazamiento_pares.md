@@ -1,6 +1,6 @@
 # Desplazamiento entre pares de cuadros
 
-`TT2_DESPLAZAMIENTO_PARES.ipynb` comprueba si las cuatro capturas de cada ráfaga tienen el desplazamiento sub-píxel de Halton(2,3) que fija el protocolo. Lo mide **cuadro contra cuadro**, sin pasar por el _ground truth_ (Anexo E.9 del informe del trabajo de título).
+`TT2_DESPLAZAMIENTO_PARES.ipynb` comprueba si las cuatro capturas de cada ráfaga tienen el desplazamiento sub-píxel de Halton(2,3) que fija el protocolo. Lo mide cuadro contra cuadro, sin pasar por el _ground truth_ (Anexo E.9 del informe del trabajo de título).
 
 Es un análisis a posteriori, que no modifica la clasificación de H1 (la hipótesis del trabajo, según la cual fusionar cuatro cuadros con _jitter_ mejora la fidelidad espacial frente a un solo cuadro).
 
@@ -12,7 +12,7 @@ Es un análisis a posteriori, que no modifica la clasificación de H1 (la hipót
 - Resume cada ráfaga en su error mediano de par y su coseno medio de dirección.
 - Lo hace en las 500 posiciones de entrenamiento y en las 3 de evaluación.
 
-**Criterio fijado antes de ejecutar:** una escena de evaluación es anómala si su error mediano de par supera el percentil 95 de entrenamiento o si su coseno medio de dirección queda bajo el percentil 5.
+Según el criterio fijado antes de ejecutar, una escena de evaluación es anómala si su error mediano de par supera el percentil 95 de entrenamiento o si su coseno medio de dirección queda bajo el percentil 5.
 
 ## Archivos
 
@@ -25,12 +25,14 @@ Es un análisis a posteriori, que no modifica la clasificación de H1 (la hipót
 
 ## Resultado
 
-- **Con el criterio preespecificado,** ninguna escena de evaluación resulta anómala (_g_ = 0,664). El criterio no discrimina porque su referencia de entrenamiento incluía posiciones afectadas por el mismo defecto.
-- **Descriptivamente,** la escena de evaluación 01 y 57 de las 500 posiciones de entrenamiento (11,4 %), concentradas en las escenas 02, 03 y 06, tienen los cuadros 2 y 3 casi duplicados. Con una referencia restringida a las siete escenas de entrenamiento que siguen el patrón esperado, elegida después de ver los resultados (_g_ = 0,915), la escena de evaluación 01 queda fuera de lo esperable y las escenas de evaluación 02 y 03 siguen dentro.
-- El defecto actúa en contra de la variante de cuatro cuadros, que recibe menos información sub-píxel de la prevista. Una recaptura confirmó después su causa, la lectura del _viewport_ antes de que terminara el render (`3_evaluacion/recaptura`).
+Con el criterio preespecificado, ninguna escena de evaluación resulta anómala (_g_ = 0,664), porque su referencia de entrenamiento incluía posiciones afectadas por el mismo defecto y el criterio no discrimina.
+
+Descriptivamente, la escena de evaluación 01 y 57 de las 500 posiciones de entrenamiento (11,4 %), concentradas en las escenas 02, 03 y 06, tienen los cuadros 2 y 3 casi duplicados. Con una referencia restringida a las siete escenas de entrenamiento que siguen el patrón esperado, elegida después de ver los resultados (_g_ = 0,915), la escena de evaluación 01 queda fuera de lo esperable y las escenas de evaluación 02 y 03 siguen dentro.
+
+El defecto actúa en contra de la variante de cuatro cuadros, que recibe menos información sub-píxel de la prevista. Una recaptura confirmó después su causa, la lectura del _viewport_ antes de que terminara el render (`3_evaluacion/recaptura`).
 
 `pares_entrenamiento.csv` es además la referencia que usa `TT2_RECAPTURA_EVALUACION.ipynb`, restringida a las escenas 01, 04, 05, 07, 08, 09 y 10.
 
 ## Ejecución
 
-En Google Colab, con `dataset.zip` en Drive. La ruta está en la primera celda.
+Se ejecuta en Google Colab, con `dataset.zip` en Drive, y la ruta está en la primera celda.

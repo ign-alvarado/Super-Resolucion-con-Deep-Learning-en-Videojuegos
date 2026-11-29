@@ -22,9 +22,9 @@ Descomprimido ocupa 2.922.045.742 bytes (≈2,72 GiB).
 
 Cada posición de cámara forma un grupo de imágenes:
 
-- **cuatro cuadros de baja resolución** (960×540), sin antialiasing, cada uno con un desplazamiento sub-píxel distinto de la cámara;
-- **un _ground truth_** a 3840×2160, sin desplazamiento ni antialiasing, que el protocolo reduce a 1080p;
-- **en evaluación, además, una captura a 960×540 con el antialiasing temporal (TAA) del motor**, que sirve como referencia de la técnica nativa.
+- cuatro cuadros de baja resolución (960×540), sin antialiasing, cada uno con un desplazamiento sub-píxel distinto de la cámara;
+- un _ground truth_ a 3840×2160, sin desplazamiento ni antialiasing, que el protocolo reduce a 1080p;
+- en evaluación, además, una captura a 960×540 con el antialiasing temporal (TAA) del motor, que sirve como referencia de la técnica nativa.
 
 ## Escenas
 
@@ -101,8 +101,8 @@ En la imagen capturada, la posición de muestreo de cada cuadro es $-o_n$, y el 
 
 Las imágenes con sufijo `_1080p` son derivadas, no capturas. Se generan con `1_captura/scripts/procesar_resoluciones/procesar_resoluciones.py`:
 
-- **`_gt_1080p`:** reducción del _ground truth_ por promedio exacto de bloques de 2×2 píxeles, aproximadamente equivalente a un supermuestreo de 4x;
-- **`_taa540p_1080p`:** ampliación de la captura con TAA por interpolación bicúbica.
+- `_gt_1080p` es la reducción del _ground truth_ por promedio exacto de bloques de 2×2 píxeles, aproximadamente equivalente a un supermuestreo de 4x;
+- `_taa540p_1080p` es la ampliación de la captura con TAA por interpolación bicúbica.
 
 La copia a 1080p del cuadro 1 (`_frame1_1080p`), usada como referencia bicúbica en la evaluación, no forma parte del _dataset_ y la genera la celda de evaluación de cada _notebook_.
 
@@ -114,16 +114,13 @@ Un registro a posteriori entre los pares de cuadros de cada ráfaga (`1_captura/
 
 ## Limitaciones de uso
 
-- **_Ground truth_ aproximado en bordes de alto contraste.** El _ground truth_ a 1080p promedia valores de color ya codificados y después del mapeo tonal, por lo que su equivalencia con un supermuestreo hecho en el motor es aproximada en esos bordes.
-- **Aspecto distinto al de producción.** El efecto _glow_ está desactivado, así que las imágenes no reproducen el aspecto final de las demos con ese efecto.
-- **Escenas estáticas.** Como las escenas son estáticas durante cada ráfaga, el _dataset_ no sirve para estudiar contenido en movimiento.
-- **Ráfagas con cuadros casi duplicados.** En la escena de evaluación 01 y en 57 posiciones de entrenamiento de las escenas 02, 03 y 06, los cuadros 2 y 3 son casi la misma imagen (ver Verificación). Quien use el _dataset_ puede identificarlas con `pares_entrenamiento.csv` y `pares_evaluacion.csv`, en `1_captura/scripts/desplazamiento_pares/`.
-- **Evaluación limitada.** El conjunto de evaluación tiene tres escenas, una por categoría, con una sola posición de cámara cada una.
-- **Captura con TAA no reproducible.** Al repetir una captura, el PSNR de la imagen con TAA varió unos 0,45 dB con cuadros y _ground truth_ idénticos, y su calentamiento no garantiza la convergencia del historial.
-- **Sin sesgo de nivel de detalle.** Los cuadros de baja resolución se capturaron sin el sesgo negativo de nivel de detalle de las texturas (_Mip Bias_), así que contienen menos detalle de textura que los de protocolos como QRISP (Mercier et al., 2023).
-- **Cobertura incompleta del bloque de 2×2.** Los cuatro desplazamientos dejan uno de los cuatro subcuadrantes de cada píxel sin muestrear, el superior izquierdo en la imagen.
+Las imágenes no reproducen el aspecto final de las demos, porque el efecto _glow_ está desactivado, y como las escenas están pausadas durante cada ráfaga, el _dataset_ no sirve para estudiar contenido en movimiento. Los cuadros de baja resolución se capturaron sin el sesgo negativo de nivel de detalle de las texturas (_Mip Bias_), así que contienen menos detalle de textura que los de protocolos como QRISP (Mercier et al., 2023). Sus cuatro desplazamientos dejan además sin muestrear uno de los cuatro subcuadrantes de cada píxel, el superior izquierdo en la imagen.
 
-El detalle de todas estas condiciones se encuentra en el documento del trabajo de título.
+El _ground truth_ a 1080p promedia valores de color ya codificados y posteriores al mapeo tonal, así que su equivalencia con un supermuestreo hecho en el motor es aproximada en los bordes de alto contraste. La captura con TAA no es reproducible, porque al repetirla su PSNR varió unos 0,45 dB con cuadros y _ground truth_ idénticos, y su calentamiento no garantiza la convergencia del historial.
+
+El conjunto de evaluación tiene solo tres escenas, una por categoría, con una posición de cámara cada una, y una de ellas, la escena 01, tiene el defecto de captura descrito en la sección anterior. Las posiciones afectadas pueden identificarse con `pares_entrenamiento.csv` y `pares_evaluacion.csv`, en `1_captura/scripts/desplazamiento_pares/`.
+
+El detalle de todas estas condiciones se encuentra en el informe del trabajo de título.
 
 ## Licencia
 
@@ -138,7 +135,9 @@ El _dataset_ combina contenido de terceros y contribuciones propias. Cada parte 
 | Modelo Dutch Ship Medium, visible en la escena de entrenamiento 01 (3D Antialiasing) | James Ray Cock, Nicolò Zubbini y Rico Cilliers | Dedicación al dominio público (CC0 1.0) |
 | Selección de escenas, posiciones de cámara, protocolo de captura y copias derivadas | Ignacio Alvarado Toledo | MIT |
 
-**Demos de Godot.** Las imágenes son renderizados de los proyectos de demostración de Godot, por lo que se reproduce el aviso de derechos y de licencia de godot-demo-projects, que la licencia MIT exige conservar. El aviso que se reproduce es el del repositorio de demostraciones, no el del motor.
+### Demos de Godot
+
+Como las imágenes son renderizados de los proyectos de demostración de Godot, se reproduce el aviso de derechos y de licencia del repositorio godot-demo-projects, no el del motor, que la licencia MIT exige conservar.
 
 ```
 Copyright (c) 2014-present Godot Engine contributors.
@@ -164,11 +163,17 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-**Logo de Godot Engine.** Las capturas de las escenas de entrenamiento 05 (Decals) y 08 (3D Lights and Shadows) y de la escena de evaluación 02 (Material Testers) muestran el logo de Godot Engine. Copyright (c) 2017 Andrea Calabró. Se distribuye bajo la licencia [Creative Commons Atribución 4.0 Internacional](https://creativecommons.org/licenses/by/4.0/). El logo aparece renderizado dentro de escenas 3D, a distintas resoluciones; no se modificó su diseño. Su presencia no implica respaldo de Godot Engine ni de su autor a este trabajo.
+### Logo de Godot Engine
 
-**Otros recursos de terceros.** Los créditos completos del mapa zdm2, de los modelos de Truck Town y del modelo Dutch Ship Medium están en `ATRIBUCIONES.md`. El _dataset_ contiene solo imágenes renderizadas; no redistribuye los archivos de esos recursos.
+Las capturas de las escenas de entrenamiento 05 (Decals) y 08 (3D Lights and Shadows) y de la escena de evaluación 02 (Material Testers) muestran el logo de Godot Engine. Copyright (c) 2017 Andrea Calabró. Se distribuye bajo la licencia [Creative Commons Atribución 4.0 Internacional](https://creativecommons.org/licenses/by/4.0/). El logo aparece renderizado dentro de escenas 3D, a distintas resoluciones, y no se modificó su diseño. Su presencia no implica respaldo de Godot Engine ni de su autor a este trabajo.
 
-**Contribuciones propias.** Se distribuyen bajo la licencia MIT, con el aviso:
+### Otros recursos de terceros
+
+Los créditos completos del mapa zdm2, de los modelos de Truck Town y del modelo Dutch Ship Medium están en `ATRIBUCIONES.md`. El _dataset_ contiene solo imágenes renderizadas y no redistribuye los archivos de esos recursos.
+
+### Contribuciones propias
+
+Se distribuyen bajo la licencia MIT, con el aviso:
 
 ```
 Copyright (c) 2026 Ignacio Alvarado Toledo

@@ -19,9 +19,9 @@ Todas las imágenes capturadas están en `capturas/Evaluacion/0N/Cupula1/`: los 
 ## Criterios (fijados antes de ejecutar)
 
 - Una vista nueva con ráfaga defectuosa se informa, pero queda fuera de las lecturas (mismo control que la recaptura).
-- **Dirección frente al encuadre:** «se mantiene» si la ventaja de la fusión, promediada sobre las tres semillas de la serie con rotación, es positiva en todas las vistas válidas.
-- **Peso del encuadre:** se compara la desviación estándar entre vistas de una misma escena con la desviación estándar entre las medias de las escenas.
-- **Contraste promediando las vistas de cada escena:** _t_ pareada con n = 3, descriptiva.
+- La dirección frente al encuadre «se mantiene» si la ventaja de la fusión, promediada sobre las tres semillas de la serie con rotación, es positiva en todas las vistas válidas.
+- El peso del encuadre se lee comparando la desviación estándar entre vistas de una misma escena con la desviación estándar entre las medias de las escenas.
+- El contraste promediando las vistas de cada escena es una prueba _t_ pareada con n = 3, descriptiva.
 
 Las lecturas se calculan sobre un conjunto principal (B), que toma la vista original de la escena 01 de su recaptura corregida, y sobre un conjunto de referencia (A), con las tres vistas originales del _dataset_.
 
@@ -30,12 +30,12 @@ Las lecturas se calculan sobre un conjunto principal (B), que toma la vista orig
 | Lectura | Resultado |
 |---|---|
 | Ráfagas | La vista nueva 2 de la escena 02 se excluye por un par duplicado (2-4, el de menor desplazamiento esperado). Su contenido liso dificulta el registro, por lo que no puede afirmarse que tenga el defecto de captura, e incluida tendría la mayor ventaja de todas las vistas (+1,23 dB) |
-| Dirección | **Se mantiene:** ventaja positiva en las 8 vistas válidas, en PSNR y SSIM, y en las 7 ejecuciones |
-| Peso del encuadre | **Pesa tanto o más que la escena:** 0,155 frente a 0,056 dB |
+| Dirección | Se mantiene, con ventaja positiva en las 8 vistas válidas, en PSNR y SSIM, y en las 7 ejecuciones |
+| Peso del encuadre | Pesa tanto o más que la escena (0,155 frente a 0,056 dB) |
 | Contraste promediando vistas | +0,65 dB de PSNR, IC 95 % [+0,51; +0,79], mientras que el intervalo de SSIM incluye el cero (descriptivo) |
 | Escena 01 | Su ventaja va de +0,41 a +0,85 dB según la vista, así que su menor ventaja en la evaluación original depende del encuadre |
 
-Las vistas promediadas acercan las tres escenas (+0,59, +0,70 y +0,66 dB) y estrechan el intervalo, pero no aumentan el número de escenas, y el contraste, a posteriori y sobre vistas ubicadas tras conocer la original, no puede leerse como un contraste de H1. Frente a los comparadores, el control queda entre -0,24 y +0,09 dB de la bicúbica en las ocho vistas válidas, y la variante de cuatro cuadros supera al TAA en cinco de ellas.
+Las vistas promediadas acercan las tres escenas (+0,59, +0,70 y +0,66 dB) y estrechan el intervalo, pero no aumentan el número de escenas. Como el contraste es a posteriori y usa vistas ubicadas tras conocer la original, no puede leerse como un contraste de H1. Frente a los comparadores, el control queda entre -0,24 y +0,09 dB de la bicúbica en las ocho vistas válidas, y la variante de cuatro cuadros supera al TAA en cinco de ellas.
 
 ## Archivos
 

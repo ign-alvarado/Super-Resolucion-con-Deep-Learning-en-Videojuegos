@@ -4,9 +4,9 @@
 
 ## Para qué sirve
 
-Aplica el criterio de tres vías que fija la primera parte del trabajo de título (TT1, sección 5.4.4; Secciones 5.1.4 y 7.1.4 del informe) a cada ejecución de entrenamiento (v1 a v4) y a cada métrica (PSNR y SSIM), con la escena como unidad de análisis (n = 3). La v1 es la ejecución preespecificada, que quedó comprometida por el defecto del mecanismo de reducción de la tasa de aprendizaje (Sección 6.3.3), y la v2, la v3 y la v4 son análisis de sensibilidad que se analizan por separado.
+Aplica el criterio de tres vías que fija la primera parte del trabajo de título (TT1, sección 5.4.4; Secciones 5.1.4 y 7.1.4 del informe) a cada ejecución de entrenamiento (v1 a v4) y a cada métrica (PSNR y SSIM), con la escena como unidad de análisis (n = 3). La v1 es la ejecución preespecificada, que quedó comprometida por el defecto del mecanismo de reducción de la tasa de aprendizaje (Sección 6.3.3), y la v2, la v3 y la v4 son análisis de sensibilidad que se interpretan por separado.
 
-La mejor estimación disponible, en la que se apoya la lectura principal del informe, no la calcula este script. Proviene de la configuración de la v3 repetida con tres semillas y la calcula `TT2_MF_CONROT_S44.ipynb` (`2_entrenamiento/notebooks/con_rotacion/`), con +0,58 dB de PSNR [-0,17; +1,34] (p = 0,080), también inconcluyente (Sección 7.3.2).
+La mejor estimación disponible, en la que se apoya la lectura principal del informe, no la calcula este _script_. Proviene de la configuración de la v3 repetida con tres semillas y la calcula `TT2_MF_CONROT_S44.ipynb` (`2_entrenamiento/notebooks/con_rotacion/`), con +0,58 dB de PSNR [-0,17; +1,34] (p = 0,080), también inconcluyente (Sección 7.3.2).
 
 ## Requisitos
 
@@ -19,7 +19,7 @@ La mejor estimación disponible, en la que se apoya la lectura principal del inf
 python analisis_estadistico.py
 ```
 
-No recibe argumentos. Los datos están incluidos en el _script_ (diccionario `CRUDOS`) y son los valores sin redondear del "Resumen final" de cada _notebook_ de evaluación. Para repetir el cálculo con los valores redondeados que muestran las tablas (PSNR con 2 decimales y SSIM con 4), cambie `USAR_REDONDEADOS` a `True`.
+El _script_ no recibe argumentos, porque los datos están incluidos en él (diccionario `CRUDOS`) y son los valores sin redondear del "Resumen final" de cada _notebook_ de evaluación. Para repetir el cálculo con los valores redondeados que muestran las tablas (PSNR con 2 decimales y SSIM con 4), cambie `USAR_REDONDEADOS` a `True`.
 
 Cada ejecución sobrescribe los tres archivos de salida de la carpeta desde la que se lanza.
 
@@ -49,7 +49,7 @@ Se calcula una sola vez y no depende de los datos observados. Usa la distribuci�
 
 Los tamaños de muestra (3 a 5) corresponden al rango de escenas de evaluación que admite el TT1. Los parámetros se ajustan en las constantes `ALFA`, `POTENCIA_OBJETIVO`, `N_POTENCIA` y `DZ_CONVENCIONALES`.
 
-El número de escenas expresado frente a una mejora mínima relevante en dB, unas 14 para detectar 0,25 dB con la dispersión de la mejor estimación (Sección 8.5), no lo calcula este script.
+El _script_ tampoco calcula el número de escenas necesario para detectar una mejora mínima relevante de 0,25 dB con la dispersión de la mejor estimación, que el informe sitúa en unas 14 (Sección 8.5).
 
 ## Criterio de clasificación
 
@@ -106,8 +106,8 @@ El _bootstrap_ usa una semilla fija, por lo que el _script_ produce los mismos r
 
 ## Interpretación y limitaciones
 
-- **$d_z$ y las convenciones de Cohen.** Cohen (1988, pp. 48–49) distingue $d_z$ de la $d$ de muestras independientes, y ambas se relacionan por $d_z = d/\sqrt{2(1-r)}$. Las convenciones de efecto pequeño, mediano y grande (0,2, 0,5 y 0,8) se definieron para $d$, así que su aplicación a $d_z$ es solo aproximada, y con tres escenas $d_z$ tiene además un sesgo positivo (Cohen, 1988, p. 66). Por eso el informe interpreta el resultado a partir de la diferencia media y su intervalo, no de la etiqueta del tamaño de efecto.
-- **Intervalo _bootstrap_.** Con tres diferencias del mismo signo no puede contener el cero, cualesquiera sean los datos. Los remuestreos que repiten tres veces la misma escena tienen desviación estándar nula y se descartan (1.061 de 10.000 en este conjunto de datos), y los válidos solo producen siete valores distintos de $d_z$, de modo que sus percentiles no describen una distribución continua.
-- **Potencia.** Es un análisis de sensibilidad del diseño, que indica qué efecto podría detectar la prueba con cada número de escenas. No es una potencia "observada" calculada a partir del $d_z$ de la muestra ni permite anticipar el resultado de un experimento con más escenas, y los tamaños de efecto convencionales que usa como referencia están sujetos a la reserva del primer punto.
-- **Supuestos de la prueba _t_.** Supone que las diferencias siguen una distribución normal, algo que con tres observaciones no puede verificarse. El análisis de potencia descansa en el mismo supuesto.
-- **Comparaciones múltiples.** Las ocho combinaciones de ejecución y métrica se contrastan sin corrección por comparaciones múltiples.
+Cohen (1988, pp. 48–49) distingue $d_z$ de la $d$ de muestras independientes, y ambas se relacionan por $d_z = d/\sqrt{2(1-r)}$. Sus convenciones de efecto pequeño, mediano y grande (0,2, 0,5 y 0,8) se definieron para $d$, así que su aplicación a $d_z$ es solo aproximada, y con tres escenas $d_z$ tiene además un sesgo positivo (Cohen, 1988, p. 66). Por eso el informe interpreta el resultado a partir de la diferencia media y su intervalo, no de la etiqueta del tamaño de efecto.
+
+Con tres diferencias del mismo signo, el intervalo _bootstrap_ no puede contener el cero, cualesquiera sean los datos. Los remuestreos que repiten tres veces la misma escena tienen desviación estándar nula y se descartan (1.061 de 10.000 en este conjunto de datos), y los válidos solo producen siete valores distintos de $d_z$, de modo que sus percentiles no describen una distribución continua.
+
+El análisis de potencia es un análisis de sensibilidad del diseño, que indica qué efecto podría detectar la prueba con cada número de escenas. No es una potencia "observada" calculada a partir del $d_z$ de la muestra ni permite anticipar el resultado de un experimento con más escenas, y los tamaños de efecto convencionales que usa como referencia tienen la misma reserva que las convenciones de Cohen. Tanto la prueba _t_ como el análisis de potencia suponen que las diferencias siguen una distribución normal, algo que con tres observaciones no puede verificarse. Las ocho combinaciones de ejecución y métrica se contrastan, además, sin corrección por comparaciones múltiples.

@@ -18,9 +18,24 @@ Para contrastarla se compararon dos variantes de la red de super-resolución ESP
 
 Las referencias a secciones, tablas y anexos remiten al informe del trabajo de título.
 
+## Ejecuciones de entrenamiento
+
+Cada variante se entrenó con cuatro configuraciones, que suman ocho entrenamientos:
+
+| Ejecución | Configuración | Rol |
+| --- | --- | --- |
+| v1 | 10.000 muestras por época, paciencia de 10 épocas | Principal y preespecificada, única configuración fijada antes de conocer resultados. Comprometida por el defecto de la tasa de aprendizaje |
+| v2 | 20.000 muestras por época, paciencia de 12 épocas | Sensibilidad, afectada por el mismo defecto |
+| v3 | Configuración de v1 con el mecanismo de reducción de la tasa de aprendizaje corregido | Sensibilidad. Repetida con tres semillas, da la mejor estimación disponible |
+| v4 | Configuración de v2 con el mecanismo corregido | Sensibilidad |
+
+En v1 y v2, el mecanismo de reducción de la tasa de aprendizaje se configuró por error en modo de minimización, aunque monitoreaba el PSNR, que se maximiza. La v3 y la v4 lo corrigen (Sección 6.3.3 del informe).
+
+Los análisis a posteriori del Anexo E suman dieciocho entrenamientos más, todos con la configuración de la v3 y las semillas 42, 43 y 44. Dos de ellos repiten ambas variantes, uno sin rotación en el aumento de datos y otro con el aumento de datos planificado, y los otros dos entrenan solo una red: la de doce canales con cuatro copias del cuadro 1 y el control con degradación sintética.
+
 ## Resultados principales
 
-La ejecución preespecificada (v1) quedó comprometida por un defecto del mecanismo de reducción de la tasa de aprendizaje, que impuso a cada variante un calendario distinto (Sección 6.3.3 del informe). Por eso la lectura principal se apoya en la mejor estimación disponible, definida a posteriori, que repite la configuración de la v3 (réplica de la v1 con el mecanismo corregido) con las semillas 42, 43 y 44. Esa estimación no reemplaza a la v1 y no modifica la clasificación de H1.
+Como el defecto de la tasa de aprendizaje impuso a cada variante un calendario distinto, la v1 quedó comprometida, y la lectura principal se apoya en la mejor estimación disponible. Esta estimación, definida a posteriori, repite la configuración de la v3 con las semillas 42, 43 y 44, y no reemplaza a la v1 ni modifica la clasificación de H1.
 
 | Estimación | Diferencia de PSNR (IC 95 %) | Diferencia de SSIM (IC 95 %) | Clasificación |
 | --- | --- | --- | --- |
@@ -29,20 +44,35 @@ La ejecución preespecificada (v1) quedó comprometida por un defecto del mecani
 
 Diferencias de cuatro cuadros menos un cuadro, con la escena como unidad (n = 3) y prueba _t_ pareada bilateral.
 
-- **Contraste de H1.** El resultado es inconcluyente y no confirma ni refuta la hipótesis. Declarar comprometida la v1 cambia la jerarquía de la evidencia, pero no el veredicto (Secciones 7.3.2 y 8.2).
-- **Refutabilidad.** H1 no fijó una mejora mínima relevante en dB, y con tres escenas la evidencia en contra era inalcanzable. Leída a posteriori frente a una mejora mínima de 0,25 dB, ningún intervalo permite afirmar una mejora relevante, y detectarla con una potencia del 80 % habría exigido unas 14 escenas (Secciones 7.1.4 y 8.5).
-- **Dirección del efecto.** La diferencia es positiva en PSNR y en SSIM en las doce combinaciones de escena y ejecución, con medias de +0,42 a +0,73 dB de PSNR según la ejecución. También lo es en las tres semillas (de +0,55 a +0,60 dB, con una desviación estándar de 0,028 dB) y en las vistas adicionales válidas (Anexo E.14). Esa estabilidad no amplía la muestra de tres escenas. Sin rotación en el aumento de datos, la diferencia varió de -0,46 a +0,83 dB según la semilla.
-- **Control.** La ESPCN de un cuadro rinde en PSNR al nivel de la interpolación bicúbica (de -0,03 a +0,01 dB en promedio), así que la ventaja medida es, en la práctica, una ventaja de la fusión sobre la interpolación. El experimento no permite pronunciarse frente a un modelo de un cuadro que la supere (Sección 7.5.2).
-- **Controles a posteriori.** Entrenado con entradas desenfocadas y submuestreadas, el control superó por +0,82 dB a la bicúbica calculada sobre esas mismas entradas, mientras que con capturas reales quedó a su nivel. Ese resultado respalda que su igualdad con la interpolación se deba al tipo de entrada y no a la red (Anexo E.13). Una red de doce canales con cuatro copias del cuadro 1 quedó bajo el control, de modo que el 54 % de parámetros adicionales de la variante de cuatro cuadros no explica su ventaja (Anexo E.12).
-- **Defecto de captura.** En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento, los cuadros 2 y 3 de la ráfaga quedaron casi duplicados, porque cada cuadro se leía antes de que terminara su render. El defecto actúa en contra de la fusión, y con la escena 01 recapturada su ventaja aumentó entre 0,16 y 0,19 dB, en un análisis no comparable que no modifica la clasificación de H1 (Anexos E.9 y E.10).
-- **Efecto visual.** La fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4).
-- **Costo.** En una Tesla T4, con precisión de 32 bits, la fusión eleva un 26 % el tiempo de la red (de 11,12 a 14,04 ms por cuadro) y un 54 % el número de operaciones. A 60 cuadros por segundo, esos tiempos ocupan el 67 % y el 84 % de los 16,67 ms del cuadro, y con la copia de la entrada la variante de cuatro cuadros lo excede (17,66 ms) (Sección 7.6).
+El resultado es inconcluyente en las dos métricas y no confirma ni refuta la hipótesis. Declarar comprometida la v1 cambia la jerarquía de la evidencia, pero no el veredicto (Secciones 7.3.2 y 8.2). Como H1 no fijó una mejora mínima relevante en dB, con tres escenas la evidencia en contra era inalcanzable. Si los intervalos se leen a posteriori frente a una mejora mínima de 0,25 dB, ninguno permite afirmar una mejora relevante, y detectarla con una potencia del 80 % habría exigido unas 14 escenas (Secciones 7.1.4 y 8.5).
+
+La dirección del efecto se mantiene en las doce combinaciones de escena y ejecución, con diferencias positivas en PSNR y en SSIM y medias de +0,42 a +0,73 dB de PSNR según la ejecución. También se mantiene en las tres semillas, de +0,55 a +0,60 dB con una desviación estándar de 0,028 dB, y en las vistas adicionales válidas (Anexo E.14), aunque esa estabilidad no amplía la muestra de tres escenas. Solo sin rotación en el aumento de datos la diferencia cambió de signo, de -0,46 a +0,83 dB según la semilla.
+
+La ESPCN de un cuadro rinde en PSNR al nivel de la interpolación bicúbica (de -0,03 a +0,01 dB en promedio), así que la ventaja medida es, en la práctica, una ventaja de la fusión sobre la interpolación. El experimento no permite pronunciarse frente a un modelo de un cuadro que la supere (Sección 7.5.2).
+
+Para explicar esa igualdad se entrenaron a posteriori dos controles. Con entradas desenfocadas y submuestreadas, la red de un cuadro superó por +0,82 dB a la bicúbica calculada sobre esas mismas entradas, mientras que con capturas reales quedó a su nivel. Ese resultado respalda que la igualdad se deba al tipo de entrada y no a la red (Anexo E.13). Una red de doce canales con cuatro copias del cuadro 1 quedó bajo el control, de modo que el 54 % de parámetros adicionales de la variante de cuatro cuadros no explica su ventaja (Anexo E.12).
+
+En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento, los cuadros 2 y 3 de la ráfaga quedaron casi duplicados porque cada cuadro se leía antes de que terminara su render. Ese defecto de captura actúa en contra de la fusión. Con la escena 01 recapturada, su ventaja aumentó entre 0,16 y 0,19 dB, en un análisis no comparable que no modifica la clasificación de H1 (Anexos E.9 y E.10).
+
+A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4).
+
+En una Tesla T4 y con precisión de 32 bits, la fusión eleva un 26 % el tiempo de la red (de 11,12 a 14,04 ms por cuadro) y un 54 % el número de operaciones. A 60 cuadros por segundo, esos tiempos ocupan el 67 % y el 84 % de los 16,67 ms del cuadro, y con la copia de la entrada la variante de cuatro cuadros lo excede (17,66 ms) (Sección 7.6).
 
 El detalle está en los Capítulos 7 y 8 y en el Anexo E del informe.
 
+## Limitaciones principales
+
+La principal limitación es el tamaño de la muestra, de tres escenas de evaluación con una posición de cámara cada una. Es el mínimo del rango planificado y, con él, H1 no podía refutarse. Las vistas adicionales muestran además que la ventaja varía con el encuadre tanto o más que entre escenas.
+
+La v1 quedó comprometida y la mejor estimación disponible es posterior a los resultados. Las métricas preliminares de evaluación intervinieron también en la decisión de ejecutar la v2. El defecto de captura afecta a la escena de evaluación 01 y a 57 posiciones de entrenamiento que no se recapturaron, y la validación que decide la detención usa recortes de las mismas imágenes de entrenamiento, no escenas separadas como preveía el diseño.
+
+La ventaja de la fusión se midió frente a un modelo de un cuadro que no supera a la interpolación bicúbica. El TAA es solo una cota inferior de lo que puede producir el motor, y su PSNR varió unos 0,45 dB entre capturas repetidas. Como las escenas son cuasi-estáticas, los resultados no se extienden a contenido en movimiento ni a otras formas de combinar cuadros. PSNR y SSIM miden fidelidad espacial, por lo que la atenuación del escalonamiento y el halo solo se constatan a la vista, y las regiones de interés se definieron después de inspeccionar las reconstrucciones.
+
+La lista completa está en la Sección 8.5 del informe.
+
 ## Estructura del repositorio
 
-La estructura sigue el orden del trabajo: captura de datos, entrenamiento y evaluación.
+La estructura sigue el orden del trabajo, desde la captura de datos hasta el entrenamiento y la evaluación.
 
 ```
 repositorio/
@@ -90,26 +120,11 @@ Cada _script_ o grupo de _notebooks_ se ubica en una carpeta propia, junto a un 
 
 En `historial/`, las ejecuciones v1 y v2 se registran en la planilla `metricas_entrenamiento.xlsx`, y las ejecuciones v3 y v4 y los análisis del Anexo E, en un archivo CSV por entrenamiento.
 
-## Ejecuciones de entrenamiento
-
-Cada variante se entrenó con cuatro configuraciones, que suman ocho entrenamientos:
-
-| Ejecución | Configuración | Rol |
-| --- | --- | --- |
-| v1 | 10.000 muestras por época, paciencia de 10 épocas | Principal: única configuración fijada antes de conocer resultados. Preespecificada y comprometida por el defecto de la tasa de aprendizaje |
-| v2 | 20.000 muestras por época, paciencia de 12 épocas | Sensibilidad, afectada por el mismo defecto |
-| v3 | Configuración de v1 con el mecanismo de reducción de la tasa de aprendizaje corregido | Sensibilidad. Repetida con tres semillas, da la mejor estimación disponible |
-| v4 | Configuración de v2 con el mecanismo corregido | Sensibilidad |
-
-En v1 y v2, el mecanismo de reducción de la tasa de aprendizaje se configuró por error en modo de minimización, aunque monitoreaba el PSNR, que se maximiza; v3 y v4 lo corrigen (Sección 6.3.3 del informe).
-
-Los análisis a posteriori del Anexo E suman dieciocho entrenamientos más, todos con la configuración de la v3 y las semillas 42, 43 y 44. Dos de ellos repiten ambas variantes, uno sin rotación en el aumento de datos y otro con el aumento de datos planificado, y los otros dos entrenan solo una red: la de doce canales con cuatro copias del cuadro 1 y el control con degradación sintética.
-
 ## Requisitos
 
 | Componente | Entorno |
 | --- | --- |
-| Captura del _dataset_ | Godot Engine **4.7.1** (no una versión posterior), en Windows, con Direct3D 12 y la GPU integrada de un AMD Ryzen 5 5600GT |
+| Captura del _dataset_ | Godot Engine 4.7.1 (no una versión posterior), en Windows, con Direct3D 12 y la GPU integrada de un AMD Ryzen 5 5600GT |
 | Recaptura y vistas adicionales | Godot Engine 4.7.1 con Vulkan, en una GPU GTX 1050 |
 | Entrenamiento, evaluación por escena y costo de inferencia | Google Colab con GPU (NVIDIA Tesla T4), Python 3.13, PyTorch 2.11.0 |
 | Análisis a posteriori de los Anexos E.10, E.12, E.13 y E.14 | Google Colab con Tesla T4, PyTorch 2.14.1 compilado para CUDA 13.0 |
@@ -128,7 +143,7 @@ Las versiones de cada entorno están en la Tabla D2 del informe y en los comenta
 Descargue `dataset.zip` según `dataset/README_dataset.md`, o vuelva a generarlo:
 
 1. Descargue las demos de Godot de la publicación [4.7-6ad6167](https://github.com/godotengine/godot-demo-projects/releases/tag/4.7-6ad6167).
-2. Ejecute la captura con el sistema de `1_captura/proyecto_godot_captura/capture_rig/` en Godot 4.7.1, según `README_capture_rig.md`. El _dataset_ publicado se capturó con el _script_ original, que se conserva en `version_original/` y lee cada cuadro tras una sola iteración del bucle principal; el _script_ de `capture_rig/` tiene esa espera corregida. Las imágenes se guardan en `C:\Capturas Godot`, carpeta que en este trabajo se renombró como `Capturas Godot TT` al subirla a Google Drive.
+2. Ejecute la captura con el sistema de `1_captura/proyecto_godot_captura/capture_rig/` en Godot 4.7.1, según `README_capture_rig.md`. El _dataset_ publicado se capturó con el _script_ original, que se conserva en `version_original/` y lee cada cuadro tras una sola iteración del bucle principal. El _script_ de `capture_rig/` tiene esa espera corregida. Las imágenes se guardan en `C:\Capturas Godot`, carpeta que en este trabajo se renombró como `Capturas Godot TT` al subirla a Google Drive.
 3. Genere las copias a 1080p con `1_captura/scripts/procesar_resoluciones/procesar_resoluciones.py`.
 4. Verifique el resultado con `1_captura/scripts/validar_dataset/validar_dataset.py` y el desplazamiento de cada ráfaga con `1_captura/scripts/desplazamiento_pares/`.
 
@@ -138,34 +153,21 @@ Descargue `dataset.zip` según `dataset/README_dataset.md`, o vuelva a generarlo
 2. Abra el _notebook_ de la ejecución en Colab, conecte un entorno con GPU y ejecute las celdas en orden. Los de la v4 incluyen el mecanismo de la tasa de aprendizaje corregido y la precarga de los datos en memoria, y los de `notebooks/con_rotacion/` producen la mejor estimación disponible.
 3. Los _checkpoints_ se guardan en `MyDrive/TT2/`. Si la sesión de Colab se interrumpe, el entrenamiento puede reanudarse desde el estado guardado.
 
-La reproducción exacta tiene dos límites: v1 y v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse tras su reanudación (Sección 6.2.2 del informe).
+La reproducción exacta tiene dos límites. La v1 y la v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse tras su reanudación (Sección 6.2.2 del informe).
 
 ### 3. Evaluación
 
-1. **Métricas por escena.** La última celda de cada _notebook_ de entrenamiento evalúa el modelo sobre las tres escenas de evaluación (PSNR, SSIM y MAE frente al _ground truth_), junto con la referencia con TAA y la referencia bicúbica. Puede repetirse desde el _checkpoint_ sin volver a entrenar.
-2. **Contraste de H1.** `3_evaluacion/scripts/analisis_estadistico/analisis_estadistico.py` contiene los valores de evaluación de las cuatro ejecuciones y calcula el contraste y el análisis de potencia. La mejor estimación disponible la calcula `TT2_MF_CONROT_S44.ipynb`, en `2_entrenamiento/notebooks/con_rotacion/`.
-3. **Regiones de interés.** Mida las nueve regiones con `comparador_regiones.py --batch` y componga las grillas con `combinar_parches.py`, ambos en `3_evaluacion/scripts/`.
-4. **Verificación y análisis complementarios.** `TT2_VERIFICACION.ipynb` recalcula en Colab, desde los modelos guardados, los valores publicados y varios análisis del Anexo E.
-5. **Otros análisis.** Cada carpeta de `3_evaluacion/` (costo de inferencia, orientaciones, error con signo, recaptura y vistas adicionales) contiene su _notebook_ y su README, con los archivos que necesita.
+1. La última celda de cada _notebook_ de entrenamiento evalúa el modelo sobre las tres escenas de evaluación (PSNR, SSIM y MAE frente al _ground truth_), junto con la referencia con TAA y la referencia bicúbica, y puede repetirse desde el _checkpoint_ sin volver a entrenar.
+2. El contraste de H1 de las cuatro ejecuciones y el análisis de potencia los calcula `3_evaluacion/scripts/analisis_estadistico/analisis_estadistico.py`, que contiene los valores de evaluación. La mejor estimación disponible la calcula `TT2_MF_CONROT_S44.ipynb`, en `2_entrenamiento/notebooks/con_rotacion/`.
+3. Las nueve regiones de interés se miden con `comparador_regiones.py --batch`, y sus grillas se componen con `combinar_parches.py`, ambos en `3_evaluacion/scripts/`.
+4. `TT2_VERIFICACION.ipynb` recalcula en Colab, desde los modelos guardados, los valores publicados y varios análisis del Anexo E.
+5. Las demás carpetas de `3_evaluacion/` (costo de inferencia, orientaciones, error con signo, recaptura y vistas adicionales) contienen su _notebook_ y un README con los archivos que necesita.
 
 ## Convenciones de nombres
 
-- **Sufijo de la ejecución principal.** En el repositorio, los archivos de la ejecución principal llevan el sufijo `_v1` (por ejemplo, `checkpoint_espcn_1frame_v1.pt`). Los _notebooks_ conservan las rutas y los nombres originales de Google Drive, en los que la v1 no tiene sufijo.
-- **Nombre de las variantes.** `1frame` designa la variante de un cuadro y `4frame`, la de cuatro cuadros.
-- **Análisis a posteriori.** Los archivos llevan `sinrot`, `conrot`, `copias` o `degr` y el sufijo de su semilla (`_s42`, `_s43`, `_s44`). En el análisis sin rotación, los archivos de la semilla 42 no llevan sufijo.
-
-## Limitaciones principales
-
-- **Tamaño de la muestra.** Tres escenas de evaluación, una por categoría de contenido y con una posición de cámara cada una. Es el mínimo del rango planificado, y con él H1 no podía refutarse. Las vistas adicionales muestran además que la ventaja varía con el encuadre tanto o más que entre escenas.
-- **Ejecución principal comprometida.** En la v1, el mecanismo de reducción de la tasa de aprendizaje siguió calendarios distintos en cada variante, y la mejor estimación disponible es posterior a los resultados. Las métricas preliminares de evaluación intervinieron además en la decisión de ejecutar la v2.
-- **Defecto de captura.** Afecta a la escena de evaluación 01 y a 57 posiciones de entrenamiento, que no se recapturaron.
-- **Validación interna por muestra.** La validación que decide la detención usa recortes de las mismas imágenes de entrenamiento, y no escenas separadas como preveía el diseño.
-- **Control al nivel de la interpolación.** La ventaja de la fusión se midió frente a un modelo de un cuadro que no supera a la interpolación bicúbica.
-- **Comparador del motor.** El TAA es solo una cota inferior de lo que puede producir el motor y su PSNR varió unos 0,45 dB entre capturas repetidas.
-- **Escenas cuasi-estáticas.** Los resultados no se extienden a contenido en movimiento ni a otras formas de combinar cuadros.
-- **Métricas.** PSNR y SSIM miden fidelidad espacial; la atenuación del escalonamiento y el halo solo se constatan por inspección visual, y las regiones de interés se definieron después de inspeccionar las reconstrucciones.
-
-La lista completa está en la Sección 8.5 del informe.
+- Los archivos de la ejecución principal llevan el sufijo `_v1` (por ejemplo, `checkpoint_espcn_1frame_v1.pt`), salvo los _notebooks_, que conservan las rutas y los nombres originales de Google Drive, en los que la v1 no tiene sufijo.
+- `1frame` designa la variante de un cuadro y `4frame`, la de cuatro cuadros.
+- Los archivos de los análisis a posteriori llevan `sinrot`, `conrot`, `copias` o `degr` y el sufijo de su semilla (`_s42`, `_s43`, `_s44`). En el análisis sin rotación, los de la semilla 42 no llevan sufijo.
 
 ## Cómo citar
 
@@ -188,4 +190,4 @@ El repositorio reúne material propio y material de terceros, con licencias dist
 | Modelos tree low-poly y Lowpoly lamp, visibles en las capturas de la demo Truck Town | Creative Commons Atribución 4.0 (CC BY 4.0) | `ATRIBUCIONES.md` |
 | Modelo Dutch Ship Medium, visible en las capturas de la demo 3D Antialiasing e incluido en `1_captura/proyecto_godot_captura/capture_rig/polyhaven/` | Dedicación al dominio público (CC0) | `ATRIBUCIONES.md` y `README_capture_rig.md` |
 
-El repositorio no redistribuye los proyectos de las demos: se obtienen de la publicación indicada en la sección de reproducción. La licencia MIT de `LICENSE` cubre solo el material propio. El contenido de terceros conserva su licencia original.
+El repositorio no redistribuye los proyectos de las demos, que se obtienen de la publicación indicada en la sección de reproducción. La licencia MIT de `LICENSE` cubre solo el material propio. El contenido de terceros conserva su licencia original.

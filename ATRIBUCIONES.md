@@ -6,7 +6,7 @@ Este archivo reúne los avisos de derechos y las licencias del material de terce
 
 - **Origen:** https://github.com/godotengine/godot-demo-projects, publicación [4.7-6ad6167](https://github.com/godotengine/godot-demo-projects/releases/tag/4.7-6ad6167).
 - **Licencia:** MIT.
-- **Uso en este repositorio:** las imágenes son renderizados de trece de esas demos, capturados con el sistema de `1_captura/proyecto_godot_captura/`. Una decimocuarta, Constructive Solid Geometry (CSG), aparece solo en las capturas exploratorias, como escena descartada. El repositorio no redistribuye los proyectos de las demos: se obtienen de la publicación indicada.
+- **Uso en este repositorio:** las imágenes son renderizados de trece de esas demos, capturados con el sistema de `1_captura/proyecto_godot_captura/`. Una decimocuarta, Constructive Solid Geometry (CSG), aparece solo en las capturas exploratorias, como escena descartada. El repositorio no redistribuye los proyectos de las demos, que se obtienen de la publicación indicada.
 
 Según el README del repositorio de demostraciones, las demos se distribuyen bajo la licencia MIT. Tres de ellas declaran, además, recursos de terceros con créditos o licencias propias, que se detallan en las secciones 3 a 5.
 

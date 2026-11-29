@@ -22,10 +22,13 @@ La verificación de las Tablas 20 a 22 confirma además que la entrada de 12 can
 
 Son descriptivos y se hicieron después de conocer los resultados, de modo que no forman parte del contraste de H1. En el informe, el análisis A corresponde a la Sección 6.1.5; el B, a los Anexos E.5, E.6 y E.8; el C, a la Sección 7.3.2, y el D, al Anexo E.1.
 
-- **A. Brecha entre validación y entrenamiento.** El PSNR de entrenamiento se calcula con la pérdida MSE media de cada época, como 10·log10(1 / pérdida). La brecha es el PSNR de validación menos el de entrenamiento en la mejor época de cada variante, y sirve para ver si la partición por muestra favorece más a una variante que a la otra. Las pérdidas de v1 y v2 están redondeadas a 4 decimales en la planilla, así que esas brechas son solo indicativas.
-- **B. Regiones 08 y 09 de la escena 03.** Separa el error de cada modelo entre la franja de borde (a 3 px o menos de un borde del _ground truth_) y el interior (a 6 px o más). Calcula el sesgo de color con signo en el interior de cada cara, el porcentaje de píxeles de borde con un sobreimpulso de más de 3 niveles y el error en luminancia frente a crominancia (YCbCr). También entrega el perfil del borde rojo-verde y el error por fase de PixelShuffle (fila y columna par o impar).
-- **C. Último estado frente al mejor _checkpoint_.** Repite los contrastes de v3 y v4 con el último estado guardado en lugar del mejor _checkpoint_, para ver si elegir el _checkpoint_ por el PSNR de validación cambia la conclusión. Con el estado final, el PSNR de la v4 pasa a p = 0,0544.
-- **D. Imágenes de entrenamiento.** Evalúa todos los modelos y el bicúbico sobre las 500 imágenes completas de entrenamiento. Informa el PSNR y el MAE medios, la diferencia con el bicúbico por escena y el porcentaje de posiciones en que cada modelo supera al bicúbico, para distinguir si el rendimiento del control al nivel del bicúbico aparece también en los datos de entrenamiento. El control queda entre 0,08 y 0,29 dB bajo el bicúbico según la ejecución.
+El análisis A mide la brecha entre el PSNR de validación y el de entrenamiento. El PSNR de entrenamiento se obtiene de la pérdida MSE media de cada época, como 10·log10(1 / pérdida), y la brecha es el PSNR de validación menos el de entrenamiento en la mejor época de cada variante. Sirve para ver si la partición por muestra favorece más a una variante que a la otra, aunque en la v1 y la v2 las pérdidas están redondeadas a 4 decimales en la planilla y esas brechas son solo indicativas.
+
+En las regiones 08 y 09 de la escena 03, el análisis B separa el error de cada modelo entre la franja de borde (a 3 px o menos de un borde del _ground truth_) y el interior (a 6 px o más). Calcula el sesgo de color con signo en el interior de cada cara, el porcentaje de píxeles de borde con un sobreimpulso de más de 3 niveles y el error en luminancia frente a crominancia (YCbCr). Entrega también el perfil del borde rojo-verde y el error por fase de PixelShuffle (fila y columna par o impar).
+
+Para ver si elegir el _checkpoint_ por el PSNR de validación cambia la conclusión, el análisis C repite los contrastes de v3 y v4 con el último estado guardado en lugar del mejor _checkpoint_. Con el estado final, el PSNR de la v4 pasa a p = 0,0544.
+
+Sobre las 500 imágenes completas de entrenamiento, el análisis D evalúa todos los modelos y el bicúbico, con el PSNR y el MAE medios, la diferencia con el bicúbico por escena y el porcentaje de posiciones en que cada modelo lo supera. Distingue así si el rendimiento del control al nivel del bicúbico aparece también en los datos de entrenamiento. En ellos, el control queda entre 0,08 y 0,29 dB bajo el bicúbico según la ejecución.
 
 ## Archivos necesarios en Google Drive
 
@@ -43,9 +46,9 @@ MyDrive/TT2/
 └── ultimo_estado_espcn_1frame_v4.pt    ultimo_estado_espcn_4frame_v4.pt
 ```
 
-- **_Checkpoints_:** están en `2_entrenamiento/checkpoints/v1` a `v4` de este repositorio y se copian todos juntos a `MyDrive/TT2/`, sin subcarpetas. Para los de la v1 se aceptan los dos nombres, el original de Drive (`checkpoint_espcn_1frame.pt`) y el del repositorio (`checkpoint_espcn_1frame_v1.pt`). Los archivos `estado_entrenamiento_*_v2.pt` no se usan.
-- **`metricas_entrenamiento.xlsx`:** está en `2_entrenamiento/historial/` y solo se necesita para el análisis A.
-- **`dataset.zip`:** es el mismo que usan los _notebooks_ de entrenamiento (ver `dataset/README_dataset.md`).
+- Los _checkpoints_ están en `2_entrenamiento/checkpoints/v1` a `v4` de este repositorio y se copian todos juntos a `MyDrive/TT2/`, sin subcarpetas. Para los de la v1 se aceptan los dos nombres, el original de Drive (`checkpoint_espcn_1frame.pt`) y el del repositorio (`checkpoint_espcn_1frame_v1.pt`). Los archivos `estado_entrenamiento_*_v2.pt` no se usan.
+- `metricas_entrenamiento.xlsx` está en `2_entrenamiento/historial/` y solo se necesita para el análisis A.
+- `dataset.zip` es el mismo que usan los _notebooks_ de entrenamiento (ver `dataset/README_dataset.md`).
 
 Si falta un archivo, el _notebook_ lo informa y omite solo lo que depende de él. Para leer los modelos desde otra carpeta, cambie `CARPETA_MODELOS` en la primera celda de código.
 
