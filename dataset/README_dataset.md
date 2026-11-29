@@ -16,7 +16,7 @@ Descomprimido ocupa 2.922.045.742 bytes (≈2,72 GiB).
 
 | Conjunto | Escenas | Posiciones de cámara | Cuadros con _jitter_ (960×540) | _Ground truth_ (3840×2160) | Captura con TAA (960×540) | Copias a 1080p | Imágenes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Entrenamiento | 10 | 500 (50 por escena) | 2.000 | 500 | — | 500 | 3.000 |
+| Entrenamiento | 10 | 500 (50 por escena) | 2.000 | 500 | - | 500 | 3.000 |
 | Evaluación | 3 | 3 (1 por escena) | 12 | 3 | 3 | 6 | 24 |
 | Total | 13 | 503 | 2.012 | 503 | 3 | 506 | 3.024 |
 
@@ -76,12 +76,12 @@ Cada cuadro de una ráfaga se desplaza según la secuencia de Halton en bases 2 
 
 | Cuadro | Desplazamiento X | Desplazamiento Y |
 | --- | --- | --- |
-| `frame1` | 0,0000 | −0,1667 |
-| `frame2` | −0,2500 | +0,1667 |
-| `frame3` | +0,2500 | −0,3889 |
-| `frame4` | −0,3750 | −0,0556 |
+| `frame1` | 0,0000 | -0,1667 |
+| `frame2` | -0,2500 | +0,1667 |
+| `frame3` | +0,2500 | -0,3889 |
+| `frame4` | -0,3750 | -0,0556 |
 
-Toda comparación con el _ground truth_ debe hacerse en la grilla del _ground truth_, que no tiene desplazamiento, y no en la de ningún cuadro.
+En la imagen capturada, la posición de muestreo de cada cuadro es $-o_n$, y el subcuadrante superior izquierdo de cada píxel queda sin muestra (Sección 5.3.3 del informe del trabajo de título). Toda comparación con el _ground truth_ debe hacerse en la grilla del _ground truth_, que no tiene desplazamiento, y no en la de ningún cuadro.
 
 ## Condiciones de captura
 
@@ -93,7 +93,8 @@ Toda comparación con el _ground truth_ debe hacerse en la grilla del _ground tr
 | Antialiasing | Ninguno en los cuadros de baja resolución ni en el _ground truth_; TAA solo en la captura de referencia de evaluación |
 | Calentamiento del TAA | 24 cuadros tras cada cambio de posición, solo en la captura con TAA |
 | Efectos desactivados | _Glow_ (resplandor) en las 13 escenas; VRS en la escena de entrenamiento 10 |
-| Estado de la escena | Pausada durante cada ráfaga, de modo que el único cambio entre los cuatro cuadros es el desplazamiento de la cámara |
+| Estado de la escena | Pausada durante cada ráfaga, de modo que el único cambio previsto entre los cuatro cuadros es el desplazamiento de la cámara |
+| Lectura de cada cuadro | Tras una sola iteración del bucle principal (`process_frame`), con el _script_ de `1_captura/proyecto_godot_captura/version_original/` |
 | Posiciones | Distribuidas en espiral de Fibonacci sobre cúpulas centradas en puntos de interés |
 
 ## Copias a 1080p
@@ -103,20 +104,24 @@ Las imágenes con sufijo `_1080p` son derivadas, no capturas. Se generan con `1_
 - **`_gt_1080p`:** reducción del _ground truth_ por promedio exacto de bloques de 2×2 píxeles, aproximadamente equivalente a un supermuestreo de 4x;
 - **`_taa540p_1080p`:** ampliación de la captura con TAA por interpolación bicúbica.
 
-La copia a 1080p del cuadro 1 (`_frame1_1080p`), usada como referencia bicúbica en la evaluación, no forma parte del _dataset_: la genera la celda de evaluación de cada _notebook_.
+La copia a 1080p del cuadro 1 (`_frame1_1080p`), usada como referencia bicúbica en la evaluación, no forma parte del _dataset_ y la genera la celda de evaluación de cada _notebook_.
 
 ## Verificación
 
-Los 503 grupos se verificaron con `1_captura/scripts/validar_dataset/validar_dataset.py`. No se encontraron archivos faltantes, formatos o resoluciones incorrectos, ni anomalías visuales severas. La verificación detecta errores groseros, como una imagen corrupta, negra o de otra escena, pero no garantiza detectar discrepancias sutiles entre posiciones vecinas.
+Los 503 grupos se verificaron con `1_captura/scripts/validar_dataset/validar_dataset.py`. No se encontraron archivos faltantes, formatos o resoluciones incorrectos, ni anomalías visuales severas. La verificación detecta errores groseros, como una imagen corrupta, negra o de otra escena, pero no garantiza detectar discrepancias sutiles entre posiciones vecinas ni cuadros casi idénticos dentro de una ráfaga.
+
+Un registro a posteriori entre los pares de cuadros de cada ráfaga (`1_captura/scripts/desplazamiento_pares/`) detectó un defecto de captura que la verificación anterior no señala. En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento (11,4 %), concentradas en las escenas 02, 03 y 06, los cuadros 2 y 3 se capturaron casi sin el desplazamiento relativo de la tabla anterior. La causa fue leer cada cuadro antes de que terminara su render, confirmada con una recaptura de las escenas de evaluación (Anexos E.9 y E.10 del informe). El _dataset_ no se modificó y las posiciones afectadas no se recapturaron.
 
 ## Limitaciones de uso
 
 - **_Ground truth_ aproximado en bordes de alto contraste.** El _ground truth_ a 1080p promedia valores de color ya codificados y después del mapeo tonal, por lo que su equivalencia con un supermuestreo hecho en el motor es aproximada en esos bordes.
 - **Aspecto distinto al de producción.** El efecto _glow_ está desactivado, así que las imágenes no reproducen el aspecto final de las demos con ese efecto.
-- **Escenas estáticas.** Las escenas son estáticas durante cada ráfaga, de modo que el _dataset_ no sirve para estudiar contenido en movimiento.
+- **Escenas estáticas.** Como las escenas son estáticas durante cada ráfaga, el _dataset_ no sirve para estudiar contenido en movimiento.
+- **Ráfagas con cuadros casi duplicados.** En la escena de evaluación 01 y en 57 posiciones de entrenamiento de las escenas 02, 03 y 06, los cuadros 2 y 3 son casi la misma imagen (ver Verificación). Quien use el _dataset_ puede identificarlas con `pares_entrenamiento.csv` y `pares_evaluacion.csv`, en `1_captura/scripts/desplazamiento_pares/`.
 - **Evaluación limitada.** El conjunto de evaluación tiene tres escenas, una por categoría, con una sola posición de cámara cada una.
-- **Sin sesgo de nivel de detalle.** Los cuadros de baja resolución se capturaron sin el sesgo negativo de nivel de detalle de las texturas (_Mip Bias_), así que contienen menos detalle de textura que los de protocolos como QRISP.
-- **Cobertura incompleta del bloque de 2×2.** Los cuatro desplazamientos dejan uno de los cuatro subcuadrantes de cada píxel sin muestrear.
+- **Captura con TAA no reproducible.** Al repetir una captura, el PSNR de la imagen con TAA varió unos 0,45 dB con cuadros y _ground truth_ idénticos, y su calentamiento no garantiza la convergencia del historial.
+- **Sin sesgo de nivel de detalle.** Los cuadros de baja resolución se capturaron sin el sesgo negativo de nivel de detalle de las texturas (_Mip Bias_), así que contienen menos detalle de textura que los de protocolos como QRISP (Mercier et al., 2023).
+- **Cobertura incompleta del bloque de 2×2.** Los cuatro desplazamientos dejan uno de los cuatro subcuadrantes de cada píxel sin muestrear, el superior izquierdo en la imagen.
 
 El detalle de todas estas condiciones se encuentra en el documento del trabajo de título.
 
@@ -133,7 +138,7 @@ El _dataset_ combina contenido de terceros y contribuciones propias. Cada parte 
 | Modelo Dutch Ship Medium, visible en la escena de entrenamiento 01 (3D Antialiasing) | James Ray Cock, Nicolò Zubbini y Rico Cilliers | Dedicación al dominio público (CC0 1.0) |
 | Selección de escenas, posiciones de cámara, protocolo de captura y copias derivadas | Ignacio Alvarado Toledo | MIT |
 
-**Demos de Godot.** Las imágenes son renderizados de los proyectos de demostración de Godot, por lo que se reproduce el aviso de derechos y de licencia de godot-demo-projects, que la licencia MIT exige conservar. La licencia del motor Godot (MIT) no se extiende al contenido creado con él.
+**Demos de Godot.** Las imágenes son renderizados de los proyectos de demostración de Godot, por lo que se reproduce el aviso de derechos y de licencia de godot-demo-projects, que la licencia MIT exige conservar. El aviso que se reproduce es el del repositorio de demostraciones, no el del motor.
 
 ```
 Copyright (c) 2014-present Godot Engine contributors.
@@ -168,8 +173,6 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 Copyright (c) 2026 Ignacio Alvarado Toledo
 ```
-
-Esta lectura de las licencias corresponde al autor y no constituye asesoría jurídica.
 
 ## Cita
 

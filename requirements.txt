@@ -6,6 +6,12 @@
 # comparador de regiones, que se ejecutó en un equipo local (Tabla D2 del
 # informe).
 #
+# Los análisis a posteriori de los Anexos E.10, E.12, E.13 y E.14 (recaptura,
+# controles con cuatro copias y con degradación sintética y vistas adicionales)
+# se ejecutaron en Colab con PyTorch 2.14.1 compilado para CUDA 13.0, y la
+# variante de cuatro cuadros de la v4 y los análisis de los Anexos E.3 y E.4,
+# con PyTorch 2.11.0 compilado para CUDA 13.0 (Tablas 19 y D2 del informe).
+#
 # PyTorch con soporte CUDA 12.8 se instala desde el índice oficial de PyTorch:
 #   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
 # En Google Colab, torch y torchvision ya vienen preinstalados.
@@ -22,7 +28,9 @@ scikit-image==0.25.2
 
 # --- Análisis estadístico y análisis del efecto glow ---
 scipy==1.16.3               # versión de Colab; el análisis del glow se ejecutó en un
-                            # equipo local con una versión no registrada
+                            # equipo local con una versión no registrada, y el script
+                            # de análisis estadístico se comprobó con NumPy 2.4.6 y
+                            # SciPy 1.17.1 y con NumPy 2.5.3 y SciPy 1.18.1
 
 # --- Comparador de regiones (herramienta de escritorio, equipo local) ---
 # Se ejecutó con PyTorch 2.5.1 (CUDA 12.1), torchvision 0.20.1,

@@ -2,8 +2,6 @@
 
 Este archivo reúne los avisos de derechos y las licencias del material de terceros que contiene o del que deriva este repositorio. El material propio se distribuye bajo la licencia MIT del archivo `LICENSE`. Una copia de este archivo se incluye dentro de `dataset.zip`.
 
-Esta lectura de las licencias corresponde al autor del repositorio y no constituye asesoría jurídica.
-
 ## 1. Proyectos de demostración de Godot Engine
 
 - **Origen:** https://github.com/godotengine/godot-demo-projects, publicación [4.7-6ad6167](https://github.com/godotengine/godot-demo-projects/releases/tag/4.7-6ad6167).
@@ -18,6 +16,12 @@ Material derivado de las demos:
 | --- | --- |
 | `dataset.zip` | Cuadros de baja resolución, _ground truth_ y capturas con TAA |
 | `1_captura/capturas_exploratorias/` | Capturas de la selección de escenas |
+| `1_captura/resultados/analisis_halo_bloom/` | Mapas de diferencia de una captura de prueba de la demo Tonemapping and Color Correction |
+| `3_evaluacion/referencias/` | _Ground truth_, captura con TAA y cuadro 1 ampliado de las tres escenas de evaluación |
+| `3_evaluacion/resultados/` | Reconstrucciones y comparativas de los modelos sobre las escenas de evaluación |
+| `3_evaluacion/regiones/` | Recortes y grillas de las nueve regiones de interés |
+| `3_evaluacion/orientaciones/resultados/` | Recortes de la región 08 en las ocho orientaciones |
+| `3_evaluacion/vistas_adicionales/` | Las 48 capturas de las vistas adicionales y su mosaico |
 
 
 Aviso de derechos y de licencia de godot-demo-projects:
@@ -90,4 +94,4 @@ La demo acredita también cuatro sonidos ambientales. No se usan en este trabajo
 - **Licencia:** dedicación al dominio público (CC0 1.0 Universal), https://creativecommons.org/publicdomain/zero/1.0/
 - **Uso en este repositorio:** el modelo forma parte de la demo 3D Antialiasing y aparece renderizado en las capturas de la escena de entrenamiento 01. Además, se incluye una copia en `1_captura/proyecto_godot_captura/capture_rig/polyhaven/`, en resolución 1k y formato glTF, como contenido de ejemplo del sistema de captura.
 
-La licencia CC0 no exige atribución; se reconoce a los autores por buena práctica.
+La licencia CC0 no exige atribución, pero igual se nombra a los autores.
