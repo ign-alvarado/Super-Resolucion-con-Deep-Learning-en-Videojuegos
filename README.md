@@ -54,11 +54,15 @@ Para explicar esa igualdad se entrenaron a posteriori dos controles. Con entrada
 
 En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento, los cuadros 2 y 3 de la ráfaga quedaron casi duplicados porque cada cuadro se leía antes de que terminara su render. Ese defecto de captura actúa en contra de la fusión. Con la escena 01 recapturada, su ventaja aumentó entre 0,16 y 0,19 dB, en un análisis no comparable que no modifica la clasificación de H1 (Anexos E.9 y E.10).
 
-A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4).
+A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4). Las grillas siguientes, de la ejecución v1, muestran el escalonamiento de los contornos con uno y con cuatro cuadros en la esfera rocosa de la escena 02 (región 04) y en las esferas verde y azul de la escena 03 (región 09), donde también se ve el contorno que agrega la fusión (Anexo C).
+
+![Región 04, esfera rocosa de la escena de evaluación 02](3_evaluacion/regiones/r04_esfera_rocosa/grillas/grilla_A_04.png)
+
+En cada grilla, la celda 1 es el _ground truth_, la 2 la ESPCN de un cuadro, la 3 la ESPCN de cuatro cuadros, la 4 el cuadro 1 ampliado por interpolación bicúbica y la 5 la captura con TAA ampliada de la misma forma.
+
+![Región 09, esferas verde y azul de la escena de evaluación 03](3_evaluacion/regiones/r09_esferas_verde_azul/grillas/grilla_A_09.png)
 
 En una Tesla T4 y con precisión de 32 bits, la fusión eleva un 26 % el tiempo de la red (de 11,12 a 14,04 ms por cuadro) y un 54 % el número de operaciones. A 60 cuadros por segundo, esos tiempos ocupan el 67 % y el 84 % de los 16,67 ms del cuadro, y con la copia de la entrada la variante de cuatro cuadros lo excede (17,66 ms) (Sección 7.6).
-
-El detalle está en los Capítulos 7 y 8 y en el Anexo E del informe.
 
 ## Limitaciones principales
 
