@@ -1,0 +1,13 @@
+semilla,zona,psnr_1cuadro_gt_usado,psnr_4cuadros_gt_usado,diferencia_gt_usado,psnr_1cuadro_gt_lineal,psnr_4cuadros_gt_lineal,diferencia_gt_lineal,cambio_de_la_diferencia
+42,imagen completa,35.169,35.938,0.769,35.112,35.954,0.842,0.073
+42,r07_esfera_reflejo,33.109,33.98,0.872,33.243,34.207,0.965,0.093
+42,r08_cubos_saturados,33.054,34.227,1.173,32.941,34.136,1.195,0.022
+42,r09_esferas_verde_azul,36.036,35.991,-0.045,35.985,35.954,-0.032,0.013
+43,imagen completa,34.904,35.719,0.815,34.83,35.728,0.898,0.083
+43,r07_esfera_reflejo,33.05,33.775,0.725,33.187,33.981,0.794,0.069
+43,r08_cubos_saturados,32.787,33.071,0.284,32.655,32.968,0.313,0.029
+43,r09_esferas_verde_azul,35.804,34.789,-1.015,35.764,34.763,-1.001,0.014
+44,imagen completa,35.197,36.029,0.832,35.112,36.025,0.913,0.081
+44,r07_esfera_reflejo,33.187,34.039,0.852,33.335,34.255,0.919,0.067
+44,r08_cubos_saturados,33.519,34.102,0.583,33.405,34.014,0.61,0.027
+44,r09_esferas_verde_azul,36.21,36.09,-0.12,36.145,36.049,-0.096,0.024

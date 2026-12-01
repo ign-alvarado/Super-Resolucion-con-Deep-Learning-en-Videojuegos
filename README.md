@@ -52,9 +52,9 @@ La ESPCN de un cuadro rinde en PSNR al nivel de la interpolación bicúbica (de 
 
 Para explicar esa igualdad se entrenaron a posteriori dos controles. Con entradas desenfocadas y submuestreadas, la red de un cuadro superó por +0,82 dB a la bicúbica calculada sobre esas mismas entradas, mientras que con capturas reales quedó a su nivel. Ese resultado respalda que la igualdad se deba al tipo de entrada y no a la red (Anexo E.13). Una red de doce canales con cuatro copias del cuadro 1 quedó bajo el control, de modo que el 54 % de parámetros adicionales de la variante de cuatro cuadros no explica su ventaja (Anexo E.12).
 
-En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento, los cuadros 2 y 3 de la ráfaga quedaron casi duplicados porque cada cuadro se leía antes de que terminara su render. Ese defecto de captura actúa en contra de la fusión. Con la escena 01 recapturada, su ventaja aumentó entre 0,16 y 0,19 dB, en un análisis no comparable que no modifica la clasificación de H1 (Anexos E.9 y E.10).
+En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento, los cuadros 2 y 3 de la ráfaga quedaron casi duplicados porque cada cuadro se leía antes de que terminara su render. Ese defecto de captura actúa en contra de la fusión. Con la escena 01 recapturada, su ventaja aumentó entre 0,16 y 0,19 dB, en un análisis no comparable que no modifica la clasificación de H1 (Anexos E.9 y E.10). La lista de posiciones afectadas está en `dataset/posiciones_con_defecto_de_captura.csv`.
 
-A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4). Las grillas siguientes, de la ejecución v1, muestran el escalonamiento de los contornos con uno y con cuatro cuadros en la esfera rocosa de la escena 02 (región 04) y en las esferas verde y azul de la escena 03 (región 09), donde también se ve el contorno que agrega la fusión (Anexo C).
+A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4). Las grillas siguientes, de la ejecución v1, muestran el escalonamiento de los contornos con uno y con cuatro cuadros en la esfera rocosa de la escena 02 (región 04) y en las esferas verde y azul de la escena 03 (región 09), donde también se ve el contorno que agrega la fusión (Anexo C). El halo no proviene de cómo se redujo el _ground truth_: reducido en valores lineales en lugar de sRGB, la ventaja de la fusión en la escena 03 cambia en +0,08 dB y en las regiones del halo en +0,02 a +0,03 dB (`3_evaluacion/gt_lineal/`).
 
 ![Región 04, esfera rocosa de la escena de evaluación 02](3_evaluacion/regiones/r04_esfera_rocosa/grillas/grilla_A_04.png)
 
@@ -68,11 +68,17 @@ En una Tesla T4 y con precisión de 32 bits, la fusión eleva un 26 % el tiempo 
 
 La principal limitación es el tamaño de la muestra, de tres escenas de evaluación con una posición de cámara cada una. Es el mínimo del rango planificado y, con él, H1 no podía refutarse. Las vistas adicionales muestran además que la ventaja varía con el encuadre tanto o más que entre escenas.
 
-La v1 quedó comprometida y la mejor estimación disponible es posterior a los resultados. Las métricas preliminares de evaluación intervinieron también en la decisión de ejecutar la v2. El defecto de captura afecta a la escena de evaluación 01 y a 57 posiciones de entrenamiento que no se recapturaron, y la validación que decide la detención usa recortes de las mismas imágenes de entrenamiento, no escenas separadas como preveía el diseño.
+La v1 quedó comprometida y la mejor estimación disponible es posterior a los resultados. Las métricas preliminares de evaluación intervinieron también en la decisión de ejecutar la v2. El defecto de captura afecta a la escena de evaluación 01 y a 57 posiciones de entrenamiento que, por falta de tiempo, no se recapturaron ni se usaron para reentrenar, y la validación que decide la detención usa recortes de las mismas imágenes de entrenamiento, no escenas separadas como preveía el diseño.
 
 La ventaja de la fusión se midió frente a un modelo de un cuadro que no supera a la interpolación bicúbica. El TAA es solo una cota inferior de lo que puede producir el motor, y su PSNR varió unos 0,45 dB entre capturas repetidas. Como las escenas son cuasi-estáticas, los resultados no se extienden a contenido en movimiento ni a otras formas de combinar cuadros. PSNR y SSIM miden fidelidad espacial, por lo que la atenuación del escalonamiento y el halo solo se constatan a la vista, y las regiones de interés se definieron después de inspeccionar las reconstrucciones.
 
 La lista completa está en la Sección 8.5 del informe.
+
+## Problemas conocidos
+
+- **Defecto de captura en el _dataset_ publicado.** El _dataset_ conserva el defecto descrito en los resultados: en la escena de evaluación 01 y en 57 posiciones de entrenamiento de las escenas 02, 03 y 06, los cuadros 2 y 3 son casi idénticos. `dataset/posiciones_con_defecto_de_captura.csv` las lista con la regla que las identifica y marca aparte un caso aislado de la escena 09 que cumple la misma regla. Quien reutilice el _dataset_ puede excluirlas con ese archivo.
+- **Límites de la reproducción exacta.** La v1 y la v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse tras su reanudación (Sección 6.2.2 del informe).
+- **Registros de entrenamiento de la v1 y la v2.** De sus 137 épocas, 30 tienen como fuente la salida que conserva cada _notebook_ y se contrastaron automáticamente con `metricas_entrenamiento.xlsx`. Las otras 107 provienen solo de la transcripción manual, porque no se conservó otro registro de esas sesiones.
 
 ## Estructura del repositorio
 
@@ -93,7 +99,8 @@ repositorio/
 │   │                            incluida la escena descartada CSG
 │   ├── scripts/                 procesamiento de resoluciones, verificación del dataset,
 │   │                            análisis del glow, fidelidad de los cuadros de la ráfaga,
-│   │                            sentido del jitter y desplazamiento entre pares de cuadros
+│   │                            sentido del jitter, desplazamiento entre pares de cuadros
+│   │                            y lista de posiciones con el defecto de captura
 │   └── resultados/              salidas de la verificación y del análisis del glow
 │
 ├── 2_entrenamiento/             implementación y entrenamiento (Capítulo 6 y Anexo E)
@@ -115,9 +122,14 @@ repositorio/
 │   ├── error_con_signo/         error medio con signo por canal
 │   ├── recaptura/               causa del defecto de captura y recaptura de la evaluación
 │   ├── vistas_adicionales/      sensibilidad al encuadre, con dos vistas nuevas por escena
+│   ├── gt_lineal/               ground truth reducido en valores lineales
 │   └── scripts/                 análisis estadístico, comparador de regiones y grillas
 │
-└── dataset/                     descripción y licencia del dataset (las imágenes se descargan aparte)
+├── dataset/                     descripción y licencia del dataset y lista de posiciones con el
+│                                defecto de captura (las imágenes se descargan aparte)
+│
+└── licencias/                   copias archivadas de las licencias de los motores candidatos
+                                 (Sección 5.2 y Anexo A.1)
 ```
 
 Cada _script_ o grupo de _notebooks_ se ubica en una carpeta propia, junto a un README (`README_<nombre>.md`) con su propósito, uso y limitaciones. La correspondencia entre cada artefacto y las secciones del informe está en la Tabla D1 del Anexo D.
@@ -149,7 +161,7 @@ Descargue `dataset.zip` según `dataset/README_dataset.md`, o vuelva a generarlo
 1. Descargue las demos de Godot de la publicación [4.7-6ad6167](https://github.com/godotengine/godot-demo-projects/releases/tag/4.7-6ad6167).
 2. Ejecute la captura con el sistema de `1_captura/proyecto_godot_captura/capture_rig/` en Godot 4.7.1, según `README_capture_rig.md`. El _dataset_ publicado se capturó con el _script_ original, que se conserva en `version_original/` y lee cada cuadro tras una sola iteración del bucle principal. El _script_ de `capture_rig/` tiene esa espera corregida. Las imágenes se guardan en `C:\Capturas Godot`, carpeta que en este trabajo se renombró como `Capturas Godot TT` al subirla a Google Drive.
 3. Genere las copias a 1080p con `1_captura/scripts/procesar_resoluciones/procesar_resoluciones.py`.
-4. Verifique el resultado con `1_captura/scripts/validar_dataset/validar_dataset.py` y el desplazamiento de cada ráfaga con `1_captura/scripts/desplazamiento_pares/`.
+4. Verifique el resultado con `1_captura/scripts/validar_dataset/validar_dataset.py` y el desplazamiento de cada ráfaga con `1_captura/scripts/desplazamiento_pares/`, donde `posiciones_con_defecto.py` genera la lista de posiciones con el defecto de captura.
 
 ### 2. Entrenamiento
 
@@ -165,7 +177,7 @@ La reproducción exacta tiene dos límites. La v1 y la v2 no fijaron una semilla
 2. El contraste de H1 de las cuatro ejecuciones y el análisis de potencia los calcula `3_evaluacion/scripts/analisis_estadistico/analisis_estadistico.py`, que contiene los valores de evaluación. La mejor estimación disponible la calcula `TT2_MF_CONROT_S44.ipynb`, en `2_entrenamiento/notebooks/con_rotacion/`.
 3. Las nueve regiones de interés se miden con `comparador_regiones.py --batch`, y sus grillas se componen con `combinar_parches.py`, ambos en `3_evaluacion/scripts/`.
 4. `TT2_VERIFICACION.ipynb` recalcula en Colab, desde los modelos guardados, los valores publicados y varios análisis del Anexo E.
-5. Las demás carpetas de `3_evaluacion/` (costo de inferencia, orientaciones, error con signo, recaptura y vistas adicionales) contienen su _notebook_ y un README con los archivos que necesita.
+5. Las demás carpetas de `3_evaluacion/` (costo de inferencia, orientaciones, error con signo, recaptura, vistas adicionales y _ground truth_ lineal) contienen su _notebook_ y un README con los archivos que necesita.
 
 ## Convenciones de nombres
 
@@ -193,5 +205,6 @@ El repositorio reúne material propio y material de terceros, con licencias dist
 | Mapa zdm2 de Cube 2: Sauerbraten, visible en las capturas de la demo Global Illumination | Creative Commons Atribución 4.0 (CC BY 4.0) | `ATRIBUCIONES.md` |
 | Modelos tree low-poly y Lowpoly lamp, visibles en las capturas de la demo Truck Town | Creative Commons Atribución 4.0 (CC BY 4.0) | `ATRIBUCIONES.md` |
 | Modelo Dutch Ship Medium, visible en las capturas de la demo 3D Antialiasing e incluido en `1_captura/proyecto_godot_captura/capture_rig/polyhaven/` | Dedicación al dominio público (CC0) | `ATRIBUCIONES.md` y `README_capture_rig.md` |
+| Copias archivadas de los términos de Unity, Unreal Engine y Godot Engine (`licencias/`) | Conservan los derechos de sus titulares y se incluyen solo como registro de la versión consultada | `licencias/README_licencias.md` |
 
 El repositorio no redistribuye los proyectos de las demos, que se obtienen de la publicación indicada en la sección de reproducción. La licencia MIT de `LICENSE` cubre solo el material propio. El contenido de terceros conserva su licencia original.

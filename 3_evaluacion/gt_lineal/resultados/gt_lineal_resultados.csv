@@ -1,0 +1,7 @@
+escena,zona,psnr_db,mae_niveles,dif_max_niveles,dif_media_con_signo_niveles,fraccion_pixeles_distintos,verif_repro_dif_max
+01,imagen completa,43.69,0.494,38,0.113,0.5019,0
+02,imagen completa,53.05,0.164,35,-0.103,0.2961,0
+03,imagen completa,49.83,0.286,53,-0.228,0.5321,0
+03,r07_esfera_reflejo,46.37,0.398,43,-0.225,0.6488,0
+03,r08_cubos_saturados,48.3,0.11,34,0.025,0.1092,0
+03,r09_esferas_verde_azul,51.08,0.175,25,-0.108,0.3201,0
