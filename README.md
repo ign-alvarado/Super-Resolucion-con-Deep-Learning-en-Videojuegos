@@ -44,7 +44,7 @@ Como el defecto de la tasa de aprendizaje impuso a cada variante un calendario d
 
 Diferencias de cuatro cuadros menos un cuadro, con la escena como unidad (n = 3) y prueba _t_ pareada bilateral.
 
-El resultado es inconcluyente en las dos métricas y no confirma ni refuta la hipótesis. Declarar comprometida la v1 cambia la jerarquía de la evidencia, pero no el veredicto (Secciones 7.3.2 y 8.2). Como H1 no fijó una mejora mínima relevante en dB, con tres escenas la evidencia en contra era inalcanzable. Si los intervalos se leen a posteriori frente a una mejora mínima de 0,25 dB, ninguno permite afirmar una mejora relevante, y detectarla con una potencia del 80 % habría exigido unas 14 escenas (Secciones 7.1.4 y 8.5).
+El resultado es inconcluyente en las dos métricas y no confirma ni refuta la hipótesis. Declarar comprometida la v1 cambia la jerarquía de la evidencia, pero no el veredicto (Secciones 7.3.2 y 8.2). Como H1 no fijó una mejora mínima relevante en dB, con tres escenas la evidencia en contra era inalcanzable. Si los intervalos se leen a posteriori frente a una mejora mínima de 0,25 dB, ninguno permite afirmar una mejora relevante, y detectarla con una potencia del 80 % habría exigido unas 14 escenas, una estimación probablemente optimista porque la dispersión se estimó con tres escenas, y con una estimación conservadora de esa dispersión pasan a unas 53 (Secciones 7.1.4 y 8.5). Con el número de escenas alcanzado, el experimento cumple la función de un estudio piloto, que estima el efecto con su incertidumbre y dimensiona un experimento confirmatorio (Sección 8.2).
 
 La dirección del efecto se mantiene en las doce combinaciones de escena y ejecución, con diferencias positivas en PSNR y en SSIM y medias de +0,42 a +0,73 dB de PSNR según la ejecución. También se mantiene en las tres semillas, de +0,55 a +0,60 dB con una desviación estándar de 0,028 dB, y en las vistas adicionales válidas (Anexo E.14), aunque esa estabilidad no amplía la muestra de tres escenas. Solo sin rotación en el aumento de datos la diferencia cambió de signo, de -0,46 a +0,83 dB según la semilla.
 
@@ -54,7 +54,7 @@ Para explicar esa igualdad se entrenaron a posteriori dos controles. Con entrada
 
 En la escena de evaluación 01 y en 57 de las 500 posiciones de entrenamiento, los cuadros 2 y 3 de la ráfaga quedaron casi duplicados porque cada cuadro se leía antes de que terminara su render. Ese defecto de captura actúa en contra de la fusión. Con la escena 01 recapturada, su ventaja aumentó entre 0,16 y 0,19 dB, en un análisis no comparable que no modifica la clasificación de H1 (Anexos E.9 y E.10). La lista de posiciones afectadas está en `dataset/posiciones_con_defecto_de_captura.csv`.
 
-A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4). Las grillas siguientes, de la ejecución v1, muestran el escalonamiento de los contornos con uno y con cuatro cuadros en la esfera rocosa de la escena 02 (región 04) y en las esferas verde y azul de la escena 03 (región 09), donde también se ve el contorno que agrega la fusión (Anexo C). El halo no proviene de cómo se redujo el _ground truth_: reducido en valores lineales en lugar de sRGB, la ventaja de la fusión en la escena 03 cambia en +0,08 dB y en las regiones del halo en +0,02 a +0,03 dB (`3_evaluacion/gt_lineal/`).
+A la vista, la fusión atenúa el escalonamiento de los contornos, pero introduce un halo en los bordes entre colores saturados y un desplazamiento de color en el interior de esas caras (Sección 7.5.4). Las grillas siguientes, de la ejecución v1, muestran el escalonamiento de los contornos con uno y con cuatro cuadros en la esfera rocosa de la escena 02 (región 04) y en las esferas verde y azul de la escena 03 (región 09), donde también se ve el contorno que agrega la fusión (Anexo C). El halo no proviene de cómo se redujo el _ground truth_: reducido en valores lineales en lugar de sRGB, la ventaja de la fusión en la escena 03 cambia en +0,08 dB y en las regiones del halo en +0,03 dB (región 08) y +0,01 dB (región 09) (`3_evaluacion/gt_lineal/`).
 
 ![Región 04, esfera rocosa de la escena de evaluación 02](3_evaluacion/regiones/r04_esfera_rocosa/grillas/grilla_A_04.png)
 
@@ -77,7 +77,7 @@ La lista completa está en la Sección 8.5 del informe.
 ## Problemas conocidos
 
 - **Defecto de captura en el _dataset_ publicado.** El _dataset_ conserva el defecto descrito en los resultados: en la escena de evaluación 01 y en 57 posiciones de entrenamiento de las escenas 02, 03 y 06, los cuadros 2 y 3 son casi idénticos. `dataset/posiciones_con_defecto_de_captura.csv` las lista con la regla que las identifica y marca aparte un caso aislado de la escena 09 que cumple la misma regla. Quien reutilice el _dataset_ puede excluirlas con ese archivo.
-- **Límites de la reproducción exacta.** La v1 y la v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse tras su reanudación (Sección 6.2.2 del informe).
+- **Límites de la reproducción exacta.** La v1 y la v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse exactamente tras su reanudación (Sección 6.2.2 del informe).
 - **Registros de entrenamiento de la v1 y la v2.** De sus 137 épocas, 30 tienen como fuente la salida que conserva cada _notebook_ y se contrastaron automáticamente con `metricas_entrenamiento.xlsx`. Las otras 107 provienen solo de la transcripción manual, porque no se conservó otro registro de esas sesiones.
 
 ## Estructura del repositorio
@@ -169,7 +169,7 @@ Descargue `dataset.zip` según `dataset/README_dataset.md`, o vuelva a generarlo
 2. Abra el _notebook_ de la ejecución en Colab, conecte un entorno con GPU y ejecute las celdas en orden. Los de la v4 incluyen el mecanismo de la tasa de aprendizaje corregido y la precarga de los datos en memoria, y los de `notebooks/con_rotacion/` producen la mejor estimación disponible.
 3. Los _checkpoints_ se guardan en `MyDrive/TT2/`. Si la sesión de Colab se interrumpe, el entrenamiento puede reanudarse desde el estado guardado.
 
-La reproducción exacta tiene dos límites. La v1 y la v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse tras su reanudación (Sección 6.2.2 del informe).
+La reproducción exacta tiene dos límites. La v1 y la v2 no fijaron una semilla aleatoria, y la secuencia de aumento de datos del control de la v4 no puede reproducirse exactamente tras su reanudación (Sección 6.2.2 del informe).
 
 ### 3. Evaluación
 
