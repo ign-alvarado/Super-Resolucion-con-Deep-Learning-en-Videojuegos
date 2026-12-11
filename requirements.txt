@@ -10,7 +10,7 @@
 # controles con cuatro copias y con degradación sintética y vistas adicionales)
 # se ejecutaron en Colab con PyTorch 2.14.1 compilado para CUDA 13.0, y la
 # variante de cuatro cuadros de la v4 y los análisis de los Anexos E.3 y E.4,
-# con PyTorch 2.11.0 compilado para CUDA 13.0 (Tablas 19 y D2 del informe).
+# con PyTorch 2.11.0 compilado para CUDA 13.0 (Tablas 18 y D2 del informe).
 #
 # PyTorch con soporte CUDA 12.8 se instala desde el índice oficial de PyTorch:
 #   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128

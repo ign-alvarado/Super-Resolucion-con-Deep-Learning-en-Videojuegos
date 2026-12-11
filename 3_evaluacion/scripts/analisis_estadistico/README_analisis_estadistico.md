@@ -62,9 +62,9 @@ La diferencia se calcula como cuatro cuadros menos un cuadro, de modo que un val
 | En contra de H1 (efecto en la dirección opuesta) | Diferencia media negativa y, además, _p_ menor que 0,05 o intervalo de $d_z$ por debajo de cero, es decir, un efecto significativo a favor de la variante de un cuadro |
 | Inconcluyente | Cualquier otro caso, en particular un resultado no significativo con intervalo amplio |
 
-El _script_ clasifica cada métrica por separado. Para la ejecución en su conjunto, el informe aplica una regla conjunta (Sección 7.1.4 y fila 8 de la Tabla 31), según la cual una ejecución está a favor de H1 solo si lo está en PSNR y en SSIM. Con esa regla, las cuatro ejecuciones son inconcluyentes. El umbral de ±0,5 para la evidencia en contra (fila 3 de la Tabla 31) se fijó después de conocer los resultados y, con tres escenas, ningún intervalo puede quedar contenido en él. Por eso, con este diseño, H1 no podía refutarse.
+El _script_ clasifica cada métrica por separado. Para la ejecución en su conjunto, el informe aplica una regla conjunta (Sección 7.1.4 y fila 8 de la Tabla 30), según la cual una ejecución está a favor de H1 solo si lo está en PSNR y en SSIM. Con esa regla, las cuatro ejecuciones son inconcluyentes. El umbral de ±0,5 para la evidencia en contra (fila 3 de la Tabla 30) se fijó después de conocer los resultados y, con tres escenas, ningún intervalo puede quedar contenido en él. Por eso, con este diseño, H1 no podía refutarse.
 
-Como análisis de sensibilidad, el informe cita el valor _p_ unilateral, que es la mitad del bilateral cuando la diferencia media es positiva, y lee los intervalos de PSNR frente a una mejora mínima relevante de 0,25 dB, definida a posteriori (filas 7 y 9 de la Tabla 31). El _script_ no calcula ninguna de las dos lecturas ni las usa para clasificar.
+Como análisis de sensibilidad, el informe cita el valor _p_ unilateral, que es la mitad del bilateral cuando la diferencia media es positiva, y lee los intervalos de PSNR frente a una mejora mínima relevante de 0,25 dB, definida a posteriori (filas 7 y 9 de la Tabla 30). El _script_ no calcula ninguna de las dos lecturas ni las usa para clasificar.
 
 ## Salidas
 

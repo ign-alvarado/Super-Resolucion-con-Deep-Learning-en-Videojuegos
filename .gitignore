@@ -1,10 +1,20 @@
 # Archivos que superan el límite de 100 MB de GitHub
 dataset/dataset.zip
 
+# Borradores locales del trabajo de título (no subir a GitHub)
+*.docx
+
 # Godot 4 (caché, shaders e importaciones locales)
 .godot/
 
 # Archivos temporales y de sistema
+~$*
 *.tmp
 Thumbs.db
 .DS_Store
+
+# Python, Jupyter y variables de entorno
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env

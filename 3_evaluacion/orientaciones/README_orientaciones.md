@@ -4,7 +4,7 @@
 
 ## Método
 
-Cada modelo de v1 a v4, en ambas variantes, reconstruye las tres escenas de evaluación con la entrada transformada por cada una de las ocho orientaciones del aumento de datos (con y sin espejado, por rotación de 0, 90, 180 o 270 grados). La salida se devuelve a la orientación original y se compara con el _ground truth_. Con la orientación identidad, el _notebook_ reproduce las métricas publicadas de las tres escenas y de las regiones 08 y 09 (Tablas 20 a 22, C8 y C9 del informe).
+Cada modelo de v1 a v4, en ambas variantes, reconstruye las tres escenas de evaluación con la entrada transformada por cada una de las ocho orientaciones del aumento de datos (con y sin espejado, por rotación de 0, 90, 180 o 270 grados). La salida se devuelve a la orientación original y se compara con el _ground truth_. Con la orientación identidad, el _notebook_ reproduce las métricas publicadas de las tres escenas y de las regiones 08 y 09 (Tablas 19 a 21, C8 y C9 del informe).
 
 Pone a prueba uno de los mecanismos propuestos para el sangrado de color que la variante de cuatro cuadros muestra en los bordes entre colores saturados de la escena 03 (región 08). Según esa hipótesis, como el aumento de datos presenta el patrón de _jitter_ en ocho orientaciones, la red combinaría las cuatro muestras sin asociarlas a una posición sub-píxel fija.
 

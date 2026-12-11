@@ -22,9 +22,9 @@ Precisión: cada valor se compara con los decimales con que lo muestra la fuente
 menos precisa (el notebook imprime el PSNR con 2 decimales y la pérdida con 4 en
 la v1 y la v2 y con 6 en la v3 y la v4; la planilla tiene el PSNR con 2).
 
-El script puede guardarse en cualquier carpeta (por ejemplo, Descargas en el
-disco D). Las rutas de entrada están fijas respecto de la carpeta local del
-repositorio, definida en RAIZ_REPO.
+Las rutas de entrada se calculan respecto de la raíz del repositorio, definida en
+RAIZ_REPO (tres niveles sobre este script; puede ajustarse si se mueve fuera
+del repositorio).
 
 Uso (local, sin GPU), desde la carpeta donde se guardó:
     python verificar_planillas.py
@@ -45,7 +45,7 @@ import pandas as pd
 
 # --- Rutas fijas dentro del repositorio ---------------------------------------
 CARPETA_SCRIPT = os.path.dirname(os.path.abspath(__file__))
-RAIZ_REPO = r"D:\repositorio para subir a github"   # carpeta local del repositorio
+RAIZ_REPO = os.path.abspath(os.path.join(CARPETA_SCRIPT, "..", "..", ".."))
 
 ENTR = os.path.join(RAIZ_REPO, "2_entrenamiento")
 RUTA_XLSX = os.path.join(ENTR, "historial", "metricas_entrenamiento.xlsx")

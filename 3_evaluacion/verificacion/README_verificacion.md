@@ -8,15 +8,15 @@ Los contrastes que recalcula son los de H1, la hipótesis del trabajo, según la
 
 | Tabla del informe | Qué se recalcula |
 | --- | --- |
-| Tablas 20, 21 y 22 | PSNR, SSIM y MAE de los ocho mejores _checkpoints_, del TAA y del bicúbico en las tres escenas de evaluación |
-| Tabla 25 | Diferencia media, t(2), p bilateral y $d_z$ de los ocho contrastes de H1 (cuatro ejecuciones por dos métricas) |
-| Tabla 26 | Intervalo de confianza al 95 % de la diferencia de PSNR y de SSIM |
+| Tablas 19, 20 y 21 | PSNR, SSIM y MAE de los ocho mejores _checkpoints_, del TAA y del bicúbico en las tres escenas de evaluación |
+| Tabla 24 | Diferencia media, t(2), p bilateral y $d_z$ de los ocho contrastes de H1 (cuatro ejecuciones por dos métricas) |
+| Tabla 25 | Intervalo de confianza al 95 % de la diferencia de PSNR y de SSIM |
 | Tabla 11 | PSNR medio del bicúbico en entrenamiento (38,70 dB) y en evaluación (33,26 dB) |
 | Tablas C8 y C9 | PSNR, SSIM y MAE de las regiones 08 y 09 de la escena 03, medidos sobre las reconstrucciones en 8 bits |
 
 En el informe, los 200 valores recalculados coinciden con los publicados, cinco de ellos con una diferencia de una unidad en el último decimal (Sección 7.10). Cada valor se marca `OK` si coincide con el informe al mismo número de decimales, `OK (±1)` si difiere en una unidad del último decimal y `DIFERENCIA` en otro caso. Las diferencias de una unidad son esperables entre ejecuciones en GPU o con otra versión de PyTorch. La última celda informa cuántos valores coinciden.
 
-La verificación de las Tablas 20 a 22 confirma además que la entrada de 12 canales concatena los cuadros 1 a 4 en ese orden.
+La verificación de las Tablas 19 a 21 confirma además que la entrada de 12 canales concatena los cuadros 1 a 4 en ese orden.
 
 ## Análisis complementarios
 

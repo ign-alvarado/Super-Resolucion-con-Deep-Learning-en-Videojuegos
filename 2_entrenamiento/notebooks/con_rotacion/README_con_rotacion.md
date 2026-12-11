@@ -35,7 +35,7 @@ Está descrito en el encabezado de cada _notebook_. Para cada escena se promedia
 | 44 | +0,26 | +0,70 | +0,85 | +0,60 |
 | Promedio | +0,24 | +0,70 | +0,81 | +0,58 |
 
-Diferencias de PSNR en dB, cuatro cuadros menos control de la misma semilla (Tabla E1 del informe).
+Diferencias de PSNR en dB, cuatro cuadros menos control de la misma semilla (Tabla E2 del informe).
 
 La media de +0,582 dB supera el umbral con las tres escenas positivas, y según el criterio la ventaja se mantiene.
 
@@ -45,7 +45,7 @@ La desviación estándar entre semillas (0,028 dB) es mucho menor que la de las 
 
 ## Comprobaciones
 
-En cada _notebook_ de cuatro cuadros, el par de modelos de la v3 evaluado con el mismo código reproduce las Tablas 20 a 22. En cada _notebook_ de control, el control de la v3 reproduce su evaluación sobre las 500 imágenes de entrenamiento: PSNR medio de 38,59 dB, 0,11 dB bajo la bicúbica, a la que supera en el 55,6 % de las posiciones.
+En cada _notebook_ de cuatro cuadros, el par de modelos de la v3 evaluado con el mismo código reproduce las Tablas 19 a 21. En cada _notebook_ de control, el control de la v3 reproduce su evaluación sobre las 500 imágenes de entrenamiento: PSNR medio de 38,59 dB, 0,11 dB bajo la bicúbica, a la que supera en el 55,6 % de las posiciones.
 
 Los modelos de esta serie son también la referencia de los controles a posteriori con cuatro copias del cuadro 1 (`../copias`) y con degradación sintética (`../degradacion`), y los reevalúan la recaptura y las vistas adicionales de `3_evaluacion/`.
 

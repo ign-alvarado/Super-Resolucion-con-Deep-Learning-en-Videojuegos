@@ -38,7 +38,7 @@ Según el criterio, la hipótesis queda respaldada.
 | Control sintético aplicado a capturas reales menos bicúbica real | -1,29 |
 | Control real aplicado a entradas sintéticas menos bicúbica sintética | -0,58 |
 
-Con entradas sintéticas, el control supera a la bicúbica en las tres escenas y con las tres semillas. Cada control supera a la interpolación solo con el tipo de entrada con que se entrenó y queda por debajo con el otro. Esa doble disociación descarta que la arquitectura de tres capas, el volumen de datos o la duración del entrenamiento impidan por sí mismos superar a la interpolación (Tabla E13 del informe).
+Con entradas sintéticas, el control supera a la bicúbica en las tres escenas y con las tres semillas. Cada control supera a la interpolación solo con el tipo de entrada con que se entrenó y queda por debajo con el otro. Esa doble disociación descarta que la arquitectura de tres capas, el volumen de datos o la duración del entrenamiento impidan por sí mismos superar a la interpolación (Tabla E14 del informe).
 
 ## Ejecución
 

@@ -1,6 +1,6 @@
 # Costo de inferencia
 
-`TT2_CST_INF.ipynb` mide el costo de inferencia de las dos arquitecturas del trabajo, la ESPCN de 1 cuadro y la de 4 cuadros (Sección 7.6 y Tabla 29 del informe del trabajo de título).
+`TT2_CST_INF.ipynb` mide el costo de inferencia de las dos arquitecturas del trabajo, la ESPCN de 1 cuadro y la de 4 cuadros (Sección 7.6 y Tabla 28 del informe del trabajo de título).
 
 ## Para qué sirve
 
