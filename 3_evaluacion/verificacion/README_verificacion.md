@@ -54,9 +54,9 @@ Si falta un archivo, el _notebook_ lo informa y omite solo lo que depende de él
 
 ## Cómo ejecutar
 
-1. Abrir el _notebook_ en Google Colab y elegir un entorno con GPU (_Entorno de ejecución → Cambiar tipo de entorno → GPU T4_) antes de ejecutar cualquier celda.
-2. Ejecutar _Entorno de ejecución → Ejecutar todas_ y autorizar el acceso a Drive.
-3. Si la celda de dependencias informa que instaló otra versión de `torch`, reiniciar la sesión (_Entorno de ejecución → Reiniciar sesión_) y volver a ejecutar todo.
+1. Abrir el _notebook_ en Google Colab y elegir un entorno con GPU (_Entorno de ejecución > Cambiar tipo de entorno > GPU T4_) antes de ejecutar cualquier celda.
+2. Ejecutar _Entorno de ejecución > Ejecutar todas_ y autorizar el acceso a Drive.
+3. Si la celda de dependencias informa que instaló otra versión de `torch`, reiniciar la sesión (_Entorno de ejecución > Reiniciar sesión_) y volver a ejecutar todo.
 
 En una T4 tarda unos 15 minutos en total, de los que el análisis D ocupa unos 10. Sin GPU funciona igual, pero mucho más lento.
 
@@ -73,7 +73,7 @@ Se guardan en `MyDrive/TT2/verificacion/`:
 | `brecha_validacion.csv` | Análisis A |
 | `regiones_08_09.csv` | Métricas por zona del análisis B |
 
-Una copia de estas salidas, obtenida con los modelos del informe, está en `resultados/` dentro de esta misma carpeta.
+Una copia de estas salidas, obtenida con los modelos del informe, está en `resultados/` dentro de esta misma carpeta. Tanto `salida_verificacion.txt` como las salidas guardadas del _notebook_ conservan los encabezados de numeración de tablas de la corrida original, mientras que el código del _notebook_ ya usa la numeración final del informe.
 
 ## Entorno
 

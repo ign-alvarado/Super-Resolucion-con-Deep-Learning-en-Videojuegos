@@ -39,3 +39,4 @@ scipy==1.16.3               # versión de Colab; el análisis del glow se ejecut
 # reprodujeron exactamente en Colab (Anexo E.5 del informe).
 opencv-python==5.0.0.93
 openpyxl==3.1.5             # opcional: exporta las métricas también a .xlsx
+pandas==3.1.1               # versión del equipo local; requerido por posiciones_con_defecto.py y verificar_planillas.py

@@ -1,6 +1,6 @@
 # Copias archivadas de las licencias de los motores candidatos
 
-Los términos de licencia de los tres motores candidatos se consultaron entre el 17 y el 21 de agosto de 2026 (Sección 5.2 y Anexo A.1 del informe). Esta carpeta conserva, en PDF, las capturas del Internet Archive (Wayback Machine) más cercanas a ese intervalo, identificadas con la API CDX del Internet Archive y revisadas el 1 de diciembre de 2026.
+Los términos de licencia de los tres motores candidatos se verificaron el 17 de agosto de 2026 (Sección 5.2 y Anexo A.1 del informe). Esta carpeta conserva, en PDF, las capturas del Internet Archive (Wayback Machine) más cercanas a esa fecha, identificadas con la API CDX del Internet Archive y revisadas el 1 de diciembre de 2026.
 
 | Motor | Documento | Captura | Archivo | Comprobación |
 |---|---|---|---|---|

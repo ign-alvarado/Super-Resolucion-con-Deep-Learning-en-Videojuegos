@@ -1,6 +1,6 @@
 # Análisis estadístico
 
-`analisis_estadistico.py` realiza el contraste estadístico de la hipótesis H1 en las cuatro ejecuciones de entrenamiento, es decir, si la ESPCN de cuatro cuadros mejora la fidelidad espacial respecto de la ESPCN de un cuadro. Incluye, además, un análisis de potencia del diseño (Secciones 7.1.4, 7.3 y 8.5 del informe del trabajo de título).
+`analisis_estadistico.py` realiza el contraste estadístico de la hipótesis H1 en las cuatro ejecuciones de entrenamiento, es decir, si la ESPCN de cuatro cuadros mejora la fidelidad espacial respecto de la ESPCN de un cuadro. Incluye también un análisis de potencia del diseño (Secciones 7.1.4, 7.3 y 8.5 del informe del trabajo de título).
 
 ## Para qué sirve
 
@@ -49,7 +49,7 @@ Se calcula una sola vez y no depende de los datos observados. Usa la distribuci�
 
 Los tamaños de muestra (3 a 5) corresponden al rango de escenas de evaluación que admite el TT1. Los parámetros se ajustan en las constantes `ALFA`, `POTENCIA_OBJETIVO`, `N_POTENCIA` y `DZ_CONVENCIONALES`.
 
-El _script_ tampoco calcula el número de escenas necesario para detectar una mejora mínima relevante de 0,25 dB con la dispersión de la mejor estimación, que el informe sitúa en unas 14 (Sección 8.5).
+El _script_ tampoco calcula el número de escenas necesario para detectar la convención ilustrativa de 0,25 dB ni otros umbrales, que el informe sitúa entre 14 y 54 escenas según se emplee la dispersión observada o su cota conservadora (Tabla 32, Sección 8.5).
 
 ## Criterio de clasificación
 
@@ -57,14 +57,14 @@ La diferencia se calcula como cuatro cuadros menos un cuadro, de modo que un val
 
 | Clasificación | Condición |
 | --- | --- |
-| A favor de H1 | Diferencia media positiva y, además, _p_ de la prueba _t_ menor que 0,05 o intervalo analítico de $d_z$ que excluye el cero |
-| En contra de H1 | Intervalo analítico de $d_z$ contenido en (-0,5; 0,5), es decir, un efecto pequeño con intervalo estrecho en torno a cero |
-| En contra de H1 (efecto en la dirección opuesta) | Diferencia media negativa y, además, _p_ menor que 0,05 o intervalo de $d_z$ por debajo de cero, es decir, un efecto significativo a favor de la variante de un cuadro |
+| A favor de H1 | Diferencia media positiva y _p_ de la prueba _t_ menor que 0,05 o intervalo analítico de $d_z$ que excluye el cero |
+| En contra de H1 | Intervalo analítico de $d_z$ contenido en (-0,5; 0,5), un efecto pequeño con intervalo estrecho en torno a cero |
+| En contra de H1 (efecto en la dirección opuesta) | Diferencia media negativa y _p_ menor que 0,05 o intervalo de $d_z$ por debajo de cero, es decir, un efecto significativo a favor de la variante de un cuadro |
 | Inconcluyente | Cualquier otro caso, en particular un resultado no significativo con intervalo amplio |
 
 El _script_ clasifica cada métrica por separado. Para la ejecución en su conjunto, el informe aplica una regla conjunta (Sección 7.1.4 y fila 8 de la Tabla 30), según la cual una ejecución está a favor de H1 solo si lo está en PSNR y en SSIM. Con esa regla, las cuatro ejecuciones son inconcluyentes. El umbral de ±0,5 para la evidencia en contra (fila 3 de la Tabla 30) se fijó después de conocer los resultados y, con tres escenas, ningún intervalo puede quedar contenido en él. Por eso, con este diseño, H1 no podía refutarse.
 
-Como análisis de sensibilidad, el informe cita el valor _p_ unilateral, que es la mitad del bilateral cuando la diferencia media es positiva, y lee los intervalos de PSNR frente a una mejora mínima relevante de 0,25 dB, definida a posteriori (filas 7 y 9 de la Tabla 30). El _script_ no calcula ninguna de las dos lecturas ni las usa para clasificar.
+Como análisis de sensibilidad, el informe cita el valor _p_ unilateral, que es la mitad del bilateral cuando la diferencia media es positiva. También lee los intervalos de PSNR frente a una convención ilustrativa de mejora mínima relevante de 0,25 dB, definida a posteriori (filas 7 y 9 de la Tabla 30). El _script_ no calcula ninguna de las dos lecturas ni las usa para clasificar.
 
 ## Salidas
 
@@ -110,4 +110,4 @@ Cohen (1988, pp. 48–49) distingue $d_z$ de la $d$ de muestras independientes, 
 
 Con tres diferencias del mismo signo, el intervalo _bootstrap_ no puede contener el cero, cualesquiera sean los datos. Los remuestreos que repiten tres veces la misma escena tienen desviación estándar nula y se descartan (1.061 de 10.000 en este conjunto de datos), y los válidos solo producen siete valores distintos de $d_z$, de modo que sus percentiles no describen una distribución continua.
 
-El análisis de potencia es un análisis de sensibilidad del diseño, que indica qué efecto podría detectar la prueba con cada número de escenas. No es una potencia "observada" calculada a partir del $d_z$ de la muestra ni permite anticipar el resultado de un experimento con más escenas, y los tamaños de efecto convencionales que usa como referencia tienen la misma reserva que las convenciones de Cohen. Tanto la prueba _t_ como el análisis de potencia suponen que las diferencias siguen una distribución normal, algo que con tres observaciones no puede verificarse. Las ocho combinaciones de ejecución y métrica se contrastan, además, sin corrección por comparaciones múltiples.
+El análisis de potencia es un análisis de sensibilidad del diseño, que indica qué efecto podría detectar la prueba con cada número de escenas. No es una potencia "observada" calculada a partir del $d_z$ de la muestra ni permite anticipar el resultado de un experimento con más escenas, y los tamaños de efecto convencionales que usa como referencia tienen la misma reserva que las convenciones de Cohen. Tanto la prueba _t_ como el análisis de potencia suponen que las diferencias siguen una distribución normal, algo que con tres observaciones no puede verificarse. Además, las ocho combinaciones de ejecución y métrica se contrastan sin corrección por comparaciones múltiples.

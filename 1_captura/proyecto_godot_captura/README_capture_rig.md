@@ -1,6 +1,6 @@
 # Proyecto de captura en Godot
 
-Proyecto de Godot Engine 4.7.1 que genera el _dataset_ del trabajo de título. En cada posición de cámara captura, de forma automática, cuatro cuadros de baja resolución con desplazamiento sub-píxel (_jitter_) y un _ground truth_ de alta resolución. En las escenas de evaluación captura además una imagen con el antialiasing temporal (TAA) del motor.
+Proyecto de Godot Engine 4.7.1 que genera el _dataset_ del trabajo de título. En cada posición de cámara captura automáticamente cuatro cuadros de baja resolución con desplazamiento sub-píxel (_jitter_) y un _ground truth_ de alta resolución. En las escenas de evaluación captura además una imagen con el antialiasing temporal (TAA) del motor.
 
 El _script_ de la cámara de `capture_rig/` corrige un error en la espera antes de leer cada cuadro de la ráfaga. El _dataset_ publicado se capturó con la versión anterior, que se conserva en `version_original/` junto con la explicación del error (`README_version_original.md`).
 
@@ -16,7 +16,7 @@ Las copias a 1080p que usa la evaluación no se generan aquí, sino con `1_captu
 
 ## 2. Requisitos
 
-- Godot Engine 4.7.1, la versión utilizada en el trabajo, con el método de renderizado Forward+.
+- Godot Engine 4.7.1, la versión usada en el trabajo, con el método de renderizado Forward+.
 - Windows, porque la carpeta de salida está fijada en `C:\Capturas Godot`.
 - Para reproducir el _dataset_, los proyectos de demostración de Godot de la publicación [4.7-6ad6167](https://github.com/godotengine/godot-demo-projects/releases/tag/4.7-6ad6167).
 
@@ -41,7 +41,7 @@ El proyecto está en la carpeta `capture_rig/`.
 | `icon.svg` | Ícono del proyecto, el logo de Godot Engine que el editor asigna por defecto a los proyectos nuevos. Se usa además como textura del contenido de ejemplo de `capture_rig.tscn`, como color de la esfera y como textura metálica del cubo |
 | `project.godot` | Configuración del proyecto |
 
-Fuera de `capture_rig/`, la carpeta `version_original/` guarda el `camera_3d.gd` con que se capturó el _dataset_. Es un archivo de referencia y no forma parte del proyecto.
+Fuera de `capture_rig/`, la carpeta `version_original/` guarda el `camera_3d.gd` con que se capturó el _dataset_ (archivo de referencia que no forma parte del proyecto), y `interfaz.png` muestra una captura del editor de Godot 4.7.1 con `capture_rig.tscn` abierto.
 
 ## 4. Estructura de la escena
 
@@ -109,13 +109,13 @@ C:\Capturas Godot\
 
 La numeración de las posiciones es continua dentro de cada escena, con independencia de la cúpula.
 
-Después de la captura, las imágenes se procesan con los _scripts_ de `1_captura/scripts/`: primero `procesar_resoluciones/procesar_resoluciones.py`, que genera las copias a 1080p, y luego `validar_dataset/validar_dataset.py`, que verifica la completitud, el formato y la consistencia. El desplazamiento de cada ráfaga se comprueba con `desplazamiento_pares/`.
+Después de la captura, las imágenes se procesan con los _scripts_ de `1_captura/scripts/`. Primero `procesar_resoluciones/procesar_resoluciones.py` genera las copias a 1080p, y luego `validar_dataset/validar_dataset.py` verifica la completitud, el formato y la consistencia. El desplazamiento de cada ráfaga se comprueba con `1_captura/scripts/desplazamiento_pares/`.
 
 ## 8. Funcionamiento interno
 
 ### 8.1 Posiciones de cámara
 
-Cada cúpula es una semiesfera centrada en su propio nodo. Con más de una posición, cada punto se ubica girando el ángulo áureo (unos 137,5°) respecto del anterior, mientras la altura avanza de forma uniforme, de modo que las posiciones se reparten de manera pareja sobre la semiesfera, sin agruparse cerca del polo. En el editor, cada cúpula se dibuja como una esfera azul semitransparente con un punto naranjo por posición, y al ejecutar la escena ese dibujo se oculta.
+Cada cúpula es una semiesfera centrada en su propio nodo. Con más de una posición, cada punto se ubica girando el ángulo áureo (unos 137,5°) respecto del anterior, mientras la altura avanza uniformemente y las posiciones se reparten con separación uniforme sobre la semiesfera, sin agruparse cerca del polo. En el editor, cada cúpula se dibuja como una esfera azul semitransparente con un punto naranjo por posición, y al ejecutar la escena ese dibujo se oculta.
 
 ### 8.2 Desplazamiento sub-píxel
 
@@ -156,7 +156,7 @@ El _dataset_ se capturó con la versión original del _script_, cuya espera (sec
 
 La relación de 1:1 entre el desplazamiento aplicado y el observado se verificó sobre la cámara, con `unproject_position` y contando columnas de píxeles en más de doscientos píxeles. En el _dataset_, el registro a posteriori confirmó el signo en las siete escenas de entrenamiento sin el defecto de captura, con una magnitud medida de 0,78 a 0,90 veces la nominal según el cuadro, una atenuación que no se analizó.
 
-Los 24 cuadros de calentamiento del TAA no se calibraron y no garantizan su convergencia, porque el TAA de Godot ajusta su factor de mezcla por píxel y tras ellos conserva alrededor de un 21 % del peso del historial previo. Al repetir una captura, su PSNR varió unos 0,45 dB con cuadros y _ground truth_ idénticos.
+Los 24 cuadros de calentamiento del TAA no se calibraron y no garantizan su convergencia, porque el TAA de Godot ajusta su factor de mezcla por píxel y tras ellos conserva alrededor de un 21 % del peso del historial previo. Al repetir una captura, su PSNR varió entre 0,45 y 0,52 dB con cuadros y _ground truth_ idénticos.
 
 El congelamiento detiene los sombreadores animados por el tiempo, pero solo se comprobó por inspección visual que la escena quedara quieta. La ruta de salida está fijada en el código (`base_dir` en `camera_3d.gd`), y el proyecto solo se usó en Windows.
 

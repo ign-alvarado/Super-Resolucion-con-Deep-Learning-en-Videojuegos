@@ -19,7 +19,7 @@ Todas las imágenes capturadas están en `capturas/Evaluacion/0N/Cupula1/`: los 
 ## Criterios (fijados antes de ejecutar)
 
 - Una vista nueva con ráfaga defectuosa se informa, pero queda fuera de las lecturas (mismo control que la recaptura).
-- La dirección frente al encuadre «se mantiene» si la ventaja de la fusión, promediada sobre las tres semillas de la serie con rotación, es positiva en todas las vistas válidas.
+- La dirección frente al encuadre "se mantiene" si la ventaja de la fusión, promediada sobre las tres semillas de la serie con rotación, es positiva en todas las vistas válidas.
 - El peso del encuadre se lee comparando la desviación estándar entre vistas de una misma escena con la desviación estándar entre las medias de las escenas.
 - El contraste promediando las vistas de cada escena es una prueba _t_ pareada con n = 3, descriptiva.
 
@@ -49,3 +49,5 @@ Las vistas promediadas acercan las tres escenas (+0,59, +0,70 y +0,66 dB) y estr
 | `resultados/resumen_vistas.json` | Resumen |
 | `resultados/mosaico_vistas.png` | Mosaico de las nueve vistas (Ilustración E1) |
 | `capturas/` | Las 48 imágenes capturadas (16 por escena) |
+
+La salida guardada del _notebook_ aún imprime la numeración anterior de tablas (`Tablas 20 a 22`) en lugar de `Tablas 19 a 21`, mientras que el código ya usa la numeración final del informe.

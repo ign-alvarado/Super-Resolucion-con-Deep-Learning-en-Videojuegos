@@ -24,7 +24,7 @@ Los archivos originales no se modifican ni se eliminan. El mismo _script_ proces
 python procesar_resoluciones.py RUTA_DATASET
 ```
 
-`RUTA_DATASET` es obligatorio y puede ser la carpeta que contiene `Entrenamiento` y `Evaluacion` o cualquier subcarpeta, que el _script_ recorre de forma recursiva. Si la carpeta no existe, termina con un mensaje de error.
+`RUTA_DATASET` es obligatorio y puede ser la carpeta que contiene `Entrenamiento` y `Evaluacion` o cualquier subcarpeta, que el _script_ recorre recursivamente. Si la carpeta no existe, termina con un mensaje de error.
 
 | Opción | Efecto |
 | --- | --- |
@@ -35,7 +35,7 @@ Conviene ejecutar primero con `--dry-run` para revisar la lista de archivos.
 
 ## Funcionamiento
 
-1. Busca de forma recursiva los archivos cuyo nombre termina en `_gt.png` y en `_taa540p.png`, excluyendo las copias a 1080p de ejecuciones anteriores.
+1. Busca recursivamente los archivos cuyo nombre termina en `_gt.png` y en `_taa540p.png`, excluyendo las copias a 1080p de ejecuciones anteriores.
 2. Calcula el nombre de salida de cada archivo reemplazando el sufijo (`_gt` por `_gt_1080p`, o `_taa540p` por `_taa540p_1080p`).
 3. Si la salida ya existe y no se usó `--overwrite`, la omite.
 4. Si la imagen no tiene la resolución esperada, emite un aviso (`[WARN]`) y la procesa igual, para que el problema quede visible sin detener el lote.

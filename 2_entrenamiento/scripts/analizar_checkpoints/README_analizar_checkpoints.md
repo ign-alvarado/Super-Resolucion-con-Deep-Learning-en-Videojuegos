@@ -4,7 +4,7 @@
 
 ## Para qué sirve
 
-Los _checkpoints_ guardan, además de los pesos del modelo, el estado del optimizador y del mecanismo de reducción de la tasa de aprendizaje. Leerlos permite verificar de forma independiente varias afirmaciones del informe del trabajo de título (Secciones 6.3.3 y 6.3.5 y Anexo B.5):
+Los _checkpoints_ guardan, además de los pesos del modelo, el estado del optimizador y del mecanismo de reducción de la tasa de aprendizaje. Leerlos permite verificar independientemente varias afirmaciones del informe del trabajo de título (Secciones 6.3.3 y 6.3.5 y Anexo B.5):
 
 - el mejor PSNR de validación y la época en que se obtuvo;
 - el tamaño de lote y la división entre entrenamiento y validación, deducidos de los pasos del optimizador por época;
@@ -32,11 +32,11 @@ python analizar_checkpoints.py --dir RUTA_CARPETA
 | `--csv RUTA` | Exporta el resumen a CSV |
 | `--json RUTA` | Exporta el resultado completo a JSON |
 
-El _script_ no recorre subcarpetas. En el repositorio, los _checkpoints_ están separados por ejecución (`checkpoints/v1` a `checkpoints/v4`) y por análisis a posteriori (`sin_rotacion`, `con_rotacion`, `copias` y `degradacion`), así que hay que ejecutarlo una vez por carpeta o copiar los archivos a una carpeta común para obtener una sola tabla comparativa.
+El _script_ no recorre subcarpetas. En el repositorio, los _checkpoints_ están separados por ejecución (`checkpoints/v1` a `checkpoints/v4`) y por análisis a posteriori (`sin_rotacion`, `con_rotacion`, `copias` y `degradacion`), así que hay que ejecutarlo una vez por carpeta o copiar los archivos a una carpeta común para obtener una sola tabla comparativa. En esta misma carpeta, `resultados.md` guarda la salida de consola obtenida sobre los ocho mejores _checkpoints_ de las ejecuciones v1 a v4.
 
 ## Funcionamiento
 
-1. Lee cada archivo de forma segura. Un archivo `.pt` es un zip que contiene un _pickle_ con la estructura del objeto y, por separado, los datos de cada tensor. Como un _pickle_ puede ejecutar código al cargarse, el _script_ usa un deserializador restringido que solo acepta un conjunto conocido de clases de PyTorch, NumPy y `collections`, y reconstruye los tensores como arreglos de NumPy. Solo admite el formato que usa `torch.save` desde PyTorch 1.6.
+1. Lee cada archivo sin ejecutar código arbitrario. Un archivo `.pt` es un zip que contiene un _pickle_ con la estructura del objeto y, por separado, los datos de cada tensor. Como un _pickle_ puede ejecutar código al cargarse, el _script_ usa un deserializador restringido que solo acepta un conjunto conocido de clases de PyTorch, NumPy y `collections`, y reconstruye los tensores como arreglos de NumPy. Solo admite el formato que usa `torch.save` desde PyTorch 1.6.
 2. Para cada _checkpoint_ muestra:
    - los valores escalares guardados (época, mejor PSNR y contadores), con el PSNR en su valor exacto;
    - la arquitectura inferida por la forma de los pesos, el número de parámetros, una huella SHA-256 de los pesos y si contienen valores NaN o infinitos;

@@ -6,7 +6,7 @@ Es un análisis a posteriori, que no modifica la clasificación de H1 (la hipót
 
 ## Método
 
-- Registra los 6 pares de cuadros de cada ráfaga por correlación de fase sub-píxel (`skimage.registration.phase_cross_correlation`, con sobremuestreo de 100, es decir, una precisión de 0,01 píxeles), sobre la luminancia a 540p y con ventana de Hann.
+- Registra los 6 pares de cuadros de cada ráfaga por correlación de fase sub-píxel (`skimage.registration.phase_cross_correlation`, con sobremuestreo de 100, una precisión de 0,01 píxeles), sobre la luminancia a 540p y con ventana de Hann.
 - Compara el desplazamiento medido con el esperado, escalado por una ganancia global _g_ estimada en entrenamiento.
 - Calcula el MAE entre los cuadros de cada par antes y después de alinearlos.
 - Resume cada ráfaga en su error mediano de par y su coseno medio de dirección.
@@ -22,6 +22,8 @@ Según el criterio fijado antes de ejecutar, una escena de evaluación es anóma
 | `pares_entrenamiento.csv` | Una fila por par y por posición de entrenamiento, con el desplazamiento medido y el esperado y el MAE sin alinear y alineado |
 | `pares_evaluacion.csv` | Lo mismo para las 3 escenas de evaluación |
 | `resumen_pares.json` | Ganancia, umbrales y clasificación de cada escena de evaluación |
+| `posiciones_con_defecto.py` | _Script_ en la misma carpeta que, a partir de `pares_entrenamiento.csv` y `pares_evaluacion.csv`, genera `dataset/posiciones_con_defecto_de_captura.csv` |
+| `README_posiciones_con_defecto.md` | Documentación en la misma carpeta sobre `posiciones_con_defecto.py` y `dataset/posiciones_con_defecto_de_captura.csv` |
 
 ## Resultado
 

@@ -20,7 +20,7 @@ La semilla de entrenamiento es 42, 43 o 44 y fija la inicialización, los recort
 
 ## Orden de ejecución
 
-`TT2_SF_CONROT_S42`, `TT2_MF_CONROT_S42`, `TT2_SF_CONROT_S43`, `TT2_MF_CONROT_S43`, `TT2_SF_CONROT_S44` y `TT2_MF_CONROT_S44`. Cada _notebook_ de cuatro cuadros usa el control de su misma semilla. Los de las semillas 42 y 43 muestran un agregado parcial, y `TT2_MF_CONROT_S44` aplica el criterio con las tres semillas y guarda el `mf_conrot_semillas_resumen.json` definitivo.
+`TT2_SF_CONROT_S42`, `TT2_MF_CONROT_S42`, `TT2_SF_CONROT_S43`, `TT2_MF_CONROT_S43`, `TT2_SF_CONROT_S44` y `TT2_MF_CONROT_S44`. Cada _notebook_ de cuatro cuadros usa el control de su misma semilla. Los de las semillas 42 y 43 muestran un agregado parcial, y `TT2_MF_CONROT_S44` aplica el criterio con las tres semillas y guarda el `mf_conrot_semillas_resumen.json` definitivo en `3_evaluacion/resultados/con_rotacion/resultados/`.
 
 ## Criterio fijado antes de ejecutar
 
@@ -39,13 +39,15 @@ Diferencias de PSNR en dB, cuatro cuadros menos control de la misma semilla (Tab
 
 La media de +0,582 dB supera el umbral con las tres escenas positivas, y según el criterio la ventaja se mantiene.
 
-Aplicada a posteriori a las tres diferencias por escena, la prueba _t_ pareada bilateral da +0,58 dB de PSNR, con un intervalo de confianza al 95 % de -0,17 a +1,34 dB (p = 0,080), y +0,0065 de SSIM, de -0,0007 a +0,0137 (p = 0,061). Ambas son inconcluyentes según el criterio de tres vías, de modo que declarar comprometida la v1 cambia la jerarquía de la evidencia, pero no el veredicto sobre H1 (Sección 7.3.2). El intervalo de PSNR incluye el cero y valores muy superiores a 0,25 dB, la mejora mínima relevante con que el informe lee los intervalos a posteriori (Sección 7.1.4).
+Aplicada a posteriori a las tres diferencias por escena, la prueba _t_ pareada bilateral da +0,58 dB de PSNR, con un intervalo de confianza al 95 % de -0,17 a +1,34 dB (p = 0,080), y +0,0065 de SSIM, de -0,0007 a +0,0137 (p = 0,061). Ambas son inconcluyentes según el criterio de tres vías, de modo que declarar comprometida la v1 cambia la jerarquía de la evidencia, pero no el veredicto sobre H1 (Sección 7.3.2). El intervalo de PSNR incluye el cero y valores muy superiores a 0,25 dB, la convención ilustrativa de mejora mínima relevante con que el informe lee los intervalos a posteriori (Sección 7.1.4).
 
 La desviación estándar entre semillas (0,028 dB) es mucho menor que la de las medias de las tres escenas (0,30 dB), así que en esta configuración la incertidumbre proviene sobre todo del número de escenas. La fusión supera al control de su semilla en PSNR y en SSIM en las nueve combinaciones de escena y semilla. Ningún modelo de cuatro cuadros queda bajo la referencia bicúbica en las imágenes de entrenamiento, mientras que en evaluación los controles quedan a su nivel (de -0,06 a +0,07 dB).
 
 ## Comprobaciones
 
-En cada _notebook_ de cuatro cuadros, el par de modelos de la v3 evaluado con el mismo código reproduce las Tablas 19 a 21. En cada _notebook_ de control, el control de la v3 reproduce su evaluación sobre las 500 imágenes de entrenamiento: PSNR medio de 38,59 dB, 0,11 dB bajo la bicúbica, a la que supera en el 55,6 % de las posiciones.
+En cada _notebook_ de cuatro cuadros, el par de modelos de la v3 evaluado con el mismo código reproduce las Tablas 19 a 21. En cada _notebook_ de un cuadro, el control de la v3 reproduce su evaluación sobre las 500 imágenes de entrenamiento, con un PSNR medio de 38,59 dB (0,11 dB bajo la bicúbica, a la que supera en el 55,6 % de las posiciones).
+
+La salida guardada de los _notebooks_ de cuatro cuadros (`TT2_MF_CONROT_S42` a `S44`) aún imprime la numeración anterior de tablas (`Tablas 20 a 22`) en lugar de `Tablas 19 a 21`, mientras que el código ya usa la numeración final del informe.
 
 Los modelos de esta serie son también la referencia de los controles a posteriori con cuatro copias del cuadro 1 (`../copias`) y con degradación sintética (`../degradacion`), y los reevalúan la recaptura y las vistas adicionales de `3_evaluacion/`.
 
@@ -53,4 +55,5 @@ Los modelos de esta serie son también la referencia de los controles a posterio
 
 - _Checkpoints_ (mejor época y último estado): `2_entrenamiento/checkpoints/con_rotacion/`.
 - Historiales por época: `2_entrenamiento/historial/con_rotacion/`.
-- Resúmenes JSON y reconstrucciones de las escenas de evaluación (incluida `region08_pares_conrot_v3.png`): `3_evaluacion/resultados/con_rotacion/`.
+- Resúmenes JSON individuales y `resumenes_unidos_con_rot.json`: `3_evaluacion/resultados/con_rotacion/resultados/` y `3_evaluacion/resultados/con_rotacion/`.
+- Reconstrucciones de las escenas de evaluación (incluida `region08_pares_conrot_v3.png`): subcarpetas `Resultados_*` dentro de `3_evaluacion/resultados/con_rotacion/`.

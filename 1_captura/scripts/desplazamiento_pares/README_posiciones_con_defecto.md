@@ -1,6 +1,6 @@
 # Posiciones con el defecto de captura
 
-`posiciones_con_defecto.py` lista las posiciones del dataset cuyos cuadros 2 y 3 se capturaron casi sin el desplazamiento relativo esperado, por la lectura del _viewport_ antes de que terminara el render (Anexos E.9 y E.10 del informe). El dataset publicado conserva esas posiciones sin corregir.
+`posiciones_con_defecto.py` lista las posiciones del _dataset_ cuyos cuadros 2 y 3 se capturaron casi sin el desplazamiento relativo esperado, por la lectura del _viewport_ antes de que terminara el render (Anexos E.9 y E.10 del informe). El _dataset_ publicado conserva esas posiciones sin corregir.
 
 ## Regla
 
@@ -16,7 +16,7 @@ Una posición se marca si la norma del desplazamiento medido en el par 2-3 es me
 
 | Archivo | Contenido |
 |---|---|
-| `posiciones_con_defecto.py` | Script |
+| `posiciones_con_defecto.py` | _Script_ |
 | `dataset/posiciones_con_defecto_de_captura.csv` | Una fila por posición marcada, con el desplazamiento medido del par 2-3, su norma, el cociente de MAE, si entra en el recuento de 57 y una observación |
 
 ## Ejecución

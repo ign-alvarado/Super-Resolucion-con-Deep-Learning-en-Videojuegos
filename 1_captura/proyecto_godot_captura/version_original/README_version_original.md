@@ -2,7 +2,7 @@
 
 Esta es la versión de `camera_3d.gd` con la que se capturó todo el _dataset_ (entrenamiento y evaluación). Se conserva para que la captura original sea reproducible. Es un archivo de referencia, que no forma parte del proyecto de Godot ni se ejecuta desde esta carpeta.
 
-El `camera_3d.gd` de `capture_rig/` corrige un error de esta versión en la espera antes de leer cada cuadro de la ráfaga. Con él se hicieron la recaptura y las vistas adicionales de las escenas de evaluación (Anexos E.10 y E.14 del informe del trabajo de título).
+El `camera_3d.gd` de `../capture_rig/` corrige un error de esta versión en la espera antes de leer cada cuadro de la ráfaga. Con él se hicieron la recaptura y las vistas adicionales de las escenas de evaluación (Anexos E.10 y E.14 del informe del trabajo de título).
 
 ## El error
 
@@ -17,7 +17,7 @@ El error se detectó después de entrenar, con un registro entre los pares de cu
 Para confirmar la causa, se capturó cada escena de evaluación tres veces con la espera original y tres con la corregida (Anexo E.10):
 
 - en la escena 01, las tres capturas con la espera original salieron defectuosas y ninguna de las corregidas;
-- con la espera original, el par duplicado cambió en cada captura y no coincidió con el del _dataset_, lo que concuerda con una condición de carrera entre el render y la lectura y no con un error fijo en el desplazamiento;
+- con la espera original, el par duplicado cambió en cada captura y no coincidió con el del _dataset_. Esa variación concuerda con una condición de carrera entre el render y la lectura y no con un error fijo en el desplazamiento;
 - con la espera corregida, las capturas salieron idénticas entre sí;
 - en las escenas 02 y 03, ninguna de las dos esperas falló, de modo que el error depende de la escena, algo compatible con que solo aparezca cuando el render de un cuadro tarda más que una iteración del bucle principal.
 

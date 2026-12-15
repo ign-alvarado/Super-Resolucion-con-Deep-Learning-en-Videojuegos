@@ -23,9 +23,9 @@ Según el criterio fijado antes de ejecutar, el sesgo es relevante si el de alg�
 
 Según el criterio, el sesgo es relevante en los 14 modelos, pero no explica la caída del cielo en ninguno, porque la corrección cambia el PSNR de la región 03 en 0,00 dB de promedio.
 
-El sesgo de escena no viene de las redes, porque el criterio se activa por la escena 01, cuyo sesgo de unos 0,6 niveles comparten la bicúbica y el TAA, que no aprenden. A nivel de escena, el sesgo explica a lo sumo el 1,4 % del ECM de cualquier modelo, así que no explica que el control rinda al nivel de la bicúbica ni afecta a la conclusión sobre H1.
+El sesgo de escena no viene de las redes, porque el criterio se activa por la escena 01, cuyo sesgo de unos 0,6 niveles comparten la bicúbica y el TAA, que no aprenden. En la escena completa, el sesgo explica a lo sumo el 1,4 % del ECM de cualquier modelo, así que no explica que el control rinda al nivel de la bicúbica ni afecta a la conclusión sobre H1.
 
-En el cielo de la región 03, las redes sí tienen un sesgo propio, que lo oscurece en unos 0,6 niveles y explica entre el 81 % y el 84 % de su error ahí, frente al 30 % de los comparadores. Restar el sesgo medido en entrenamiento no lo corrige, de modo que no es un desplazamiento global del modelo, sino un sesgo que depende del contenido y aparece en zonas planas y claras.
+En el cielo de la región 03, las redes sí tienen un sesgo propio, que lo oscurece en unos 0,6 niveles y explica entre el 81 % y el 84 % de su error ahí, frente al 30 % de los comparadores. Restar el sesgo medido en entrenamiento no lo corrige. Eso descarta un desplazamiento global del modelo y apunta a un sesgo dependiente del contenido en zonas planas y claras.
 
 En las caras saturadas de las regiones 08 y 09, la variante de cuatro cuadros desplaza el color hasta 2,1 niveles en un canal, un sesgo que explica entre el 12 % y el 21 % de su error. Promediado sobre la región, es menor que los 3 a 6 niveles que mide el _notebook_ de verificación en el interior de cada cara (Anexo E.5).
 

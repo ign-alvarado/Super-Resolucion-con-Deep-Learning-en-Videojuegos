@@ -1,6 +1,6 @@
 # Dataset de captura
 
-_Dataset_ de imágenes renderizadas en Godot Engine 4.7.1 para entrenar y evaluar modelos de super-resolución que fusionan varios cuadros desplazados por _jitter_. Se construyó para el trabajo de título "Super-Resolución con Deep-Learning en Videojuegos: Evolución arquitectónica y validación experimental mediante acumulación temporal de cuadros".
+_Dataset_ de imágenes renderizadas en Godot Engine 4.7.1 para entrenar y evaluar modelos de super-resolución que fusionan varios cuadros desplazados por _jitter_. Se construyó para el trabajo de título "Super-Resolución con Deep Learning en Videojuegos: Evolución arquitectónica y validación experimental mediante acumulación temporal de cuadros".
 
 ## Descarga
 
@@ -8,9 +8,11 @@ El _dataset_ se distribuye por separado del código, por su tamaño:
 
 | Archivo | Tamaño | Enlace |
 | --- | --- | --- |
-| `dataset.zip` | 2.915.301.753 bytes (≈2,72 GiB) | https://doi.org/10.34740/kaggle/dsv/20651160 |
+| `dataset.zip` | 2.915.301.753 bytes (2,72 GiB) | https://doi.org/10.34740/kaggle/dsv/20651160 |
 
-Descomprimido ocupa 2.922.045.742 bytes (≈2,72 GiB).
+Descomprimido ocupa 2.922.045.742 bytes (2,72 GiB).
+
+La misma publicación de Kaggle incluye también las imágenes de confirmación y recaptura usadas en el Anexo E.10 (`3_evaluacion/recaptura/README_recaptura.md`).
 
 ## Contenido
 
@@ -24,7 +26,7 @@ Cada posición de cámara forma un grupo de imágenes:
 
 - cuatro cuadros de baja resolución (960×540), sin antialiasing, cada uno con un desplazamiento sub-píxel distinto de la cámara;
 - un _ground truth_ a 3840×2160, sin desplazamiento ni antialiasing, que el protocolo reduce a 1080p;
-- en evaluación, además, una captura a 960×540 con el antialiasing temporal (TAA) del motor, que sirve como referencia de la técnica nativa.
+- en evaluación, una captura adicional a 960×540 con el antialiasing temporal (TAA) del motor, que sirve como referencia de la técnica nativa.
 
 ## Escenas
 
@@ -68,7 +70,7 @@ Capturas Godot TT/
             └── eval_escenaN_posicion_1_taa540p_1080p.png
 ```
 
-Las posiciones se numeran de 01 a 50 dentro de cada escena de entrenamiento, con independencia de la cúpula a la que pertenecen. El archivo incluye, además, dos archivos de texto con la procedencia de las demos y una copia de `ATRIBUCIONES.md`, con los avisos de derechos y las licencias del contenido de terceros.
+Las posiciones se numeran de 01 a 50 dentro de cada escena de entrenamiento, con independencia de la cúpula a la que pertenecen. El archivo también incluye dos archivos de texto con la procedencia de las demos y una copia de `ATRIBUCIONES.md`, con los avisos de derechos y las licencias del contenido de terceros.
 
 ## Desplazamientos de los cuatro cuadros
 
@@ -118,7 +120,7 @@ Un registro a posteriori entre los pares de cuadros de cada ráfaga (`1_captura/
 
 Las imágenes no reproducen el aspecto final de las demos, porque el efecto _glow_ está desactivado, y como las escenas están pausadas durante cada ráfaga, el _dataset_ no sirve para estudiar contenido en movimiento. Los cuadros de baja resolución se capturaron sin el sesgo negativo de nivel de detalle de las texturas (_Mip Bias_), así que contienen menos detalle de textura que los de protocolos como QRISP (Mercier et al., 2023). Sus cuatro desplazamientos dejan además sin muestrear uno de los cuatro subcuadrantes de cada píxel, el superior izquierdo en la imagen.
 
-El _ground truth_ a 1080p promedia valores de color ya codificados y posteriores al mapeo tonal, así que su equivalencia con un supermuestreo hecho en el motor es aproximada en los bordes de alto contraste. Reducido en valores lineales, difiere del publicado en 43,7 a 53,1 dB de PSNR según la escena, y la ventaja de la fusión en la escena de evaluación 03 cambia en +0,08 dB (`3_evaluacion/gt_lineal/`). La captura con TAA no es reproducible, porque al repetirla su PSNR varió unos 0,45 dB con cuadros y _ground truth_ idénticos, y su calentamiento no garantiza la convergencia del historial.
+El _ground truth_ a 1080p promedia valores de color ya codificados y posteriores al mapeo tonal, así que su equivalencia con un supermuestreo hecho en el motor es aproximada en los bordes de alto contraste. Reducido en valores lineales, difiere del publicado en 43,7 a 53,1 dB de PSNR según la escena, y la ventaja de la fusión en la escena de evaluación 03 cambia en +0,08 dB (`3_evaluacion/gt_lineal/`). La captura con TAA no es reproducible, porque al repetirla su PSNR varió entre 0,45 y 0,52 dB con cuadros y _ground truth_ idénticos, y su calentamiento no garantiza la convergencia del historial.
 
 El conjunto de evaluación tiene solo tres escenas, una por categoría, con una posición de cámara cada una, y una de ellas, la escena 01, tiene el defecto de captura descrito en la sección anterior. Las posiciones afectadas están en `posiciones_con_defecto_de_captura.csv`, y los desplazamientos medidos de todas las ráfagas, en `pares_entrenamiento.csv` y `pares_evaluacion.csv` (`1_captura/scripts/desplazamiento_pares/`).
 

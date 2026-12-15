@@ -8,7 +8,7 @@ Este archivo reúne los avisos de derechos y las licencias del material de terce
 - **Licencia:** MIT.
 - **Uso en este repositorio:** las imágenes son renderizados de trece de esas demos, capturados con el sistema de `1_captura/proyecto_godot_captura/`. Una decimocuarta, Constructive Solid Geometry (CSG), aparece solo en las capturas exploratorias, como escena descartada. El repositorio no redistribuye los proyectos de las demos, que se obtienen de la publicación indicada.
 
-Según el README del repositorio de demostraciones, las demos se distribuyen bajo la licencia MIT. Tres de ellas declaran, además, recursos de terceros con créditos o licencias propias, que se detallan en las secciones 3 a 5.
+Según el README del repositorio de demostraciones, las demos se distribuyen bajo la licencia MIT. Tres de ellas también declaran recursos de terceros con créditos o licencias propias, que se detallan en las secciones 3 a 5.
 
 Material derivado de las demos:
 
@@ -22,6 +22,7 @@ Material derivado de las demos:
 | `3_evaluacion/regiones/` | Recortes y grillas de las nueve regiones de interés |
 | `3_evaluacion/orientaciones/resultados/` | Recortes de la región 08 en las ocho orientaciones |
 | `3_evaluacion/vistas_adicionales/` | Las 48 capturas de las vistas adicionales y su mosaico |
+| `3_evaluacion/gt_lineal/resultados/` | _Ground truth_ de las escenas de evaluación reducido en valores lineales |
 
 
 Aviso de derechos y de licencia de godot-demo-projects:

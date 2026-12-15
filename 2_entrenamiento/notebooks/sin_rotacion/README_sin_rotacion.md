@@ -31,8 +31,10 @@ En evaluación, el control sin rotación supera a la bicúbica por +0,39, +0,38 
 
 La diferencia media entre variantes es de -0,46, +0,69 y +0,83 dB según la semilla, con una media de +0,35 dB, así que según el criterio la ventaja se reduce (p de referencia de 0,195). La escena 01 no muestra ventaja en ninguna semilla, y la variante de cuatro cuadros de la semilla 42 muestra indicios de no haber convergido. La variabilidad se concentra en esa variante, cuyo PSNR medio de evaluación varía 1,22 dB entre semillas, frente a 0,07 dB del control.
 
+La salida guardada de los _notebooks_ de cuatro cuadros (`TT2_MF_SINROT`, `TT2_MF_SINROT_S43` y `TT2_MF_SINROT_S44`) aún imprime la numeración anterior de tablas (`Tablas 20 a 22`) en lugar de `Tablas 19 a 21`, mientras que el código ya usa la numeración final del informe.
+
 ## Ubicación de las salidas en el repositorio
 
 - _Checkpoints_: `2_entrenamiento/checkpoints/sin_rotacion/`.
 - Historiales por época: `2_entrenamiento/historial/sin_rotacion/`.
-- Resúmenes JSON y reconstrucciones: `3_evaluacion/resultados/sin_rotacion/`.
+- Resúmenes JSON y reconstrucciones: `3_evaluacion/resultados/sin_rotacion/resultados/` (y `resumenes_unidos.json` en `3_evaluacion/resultados/sin_rotacion/`), y subcarpetas `Resultados_*` para las imágenes.

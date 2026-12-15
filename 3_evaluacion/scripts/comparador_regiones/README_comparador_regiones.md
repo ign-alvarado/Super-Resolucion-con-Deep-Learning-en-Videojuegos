@@ -2,7 +2,7 @@
 
 `comparador_regiones.py` es una herramienta de escritorio para inspeccionar visualmente y medir la calidad de imágenes reescaladas o reconstruidas (cuadros de baja resolución ampliados, TAA y reconstrucciones de las ESPCN) frente a una imagen de referencia (_ground truth_). Con ella se definieron y midieron las nueve regiones de interés del informe del trabajo de título (Sección 7.4.1 y Anexo C).
 
-Se inspira en ICAT (_Image Comparison & Analysis Tool_), la herramienta de NVIDIA para comparar imágenes lado a lado (NVIDIA, s.a.). Se cargan varias imágenes de la misma escena, que se muestran en columnas contiguas, y el acercamiento y el desplazamiento se aplican a todas a la vez para comparar el mismo punto en cada una.
+Se inspira en ICAT (_Image Comparison & Analysis Tool_), la herramienta de NVIDIA para comparar imágenes lado a lado (NVIDIA, s. f.). Se cargan varias imágenes de la misma escena, que se muestran en columnas contiguas, y el acercamiento y el desplazamiento se aplican a todas a la vez para comparar el mismo punto en cada una.
 
 ## 1. Qué hace
 
@@ -10,7 +10,7 @@ Se inspira en ICAT (_Image Comparison & Analysis Tool_), la herramienta de NVIDI
 - Detecta el _ground truth_ por convención de nombre (sección 4).
 - Calcula PSNR, SSIM y MAE de cada imagen frente al _ground truth_, en vivo mientras se mueve el cuadro de selección (sección 7) y al capturar con clic izquierdo, que además guarda todo en disco (sección 6).
 - Ofrece un selector de región, un cuadro rojo de tamaño ajustable que marca el recorte que se comparará o capturará, en las mismas coordenadas de imagen en todas las columnas.
-- Permite acercar y desplazar la vista con la rueda y el arrastre del mouse, de forma sincronizada entre las columnas visibles.
+- Permite acercar y desplazar la vista con la rueda y el arrastre del mouse, sincronizados entre las columnas visibles.
 - Muestra u oculta cada imagen sin afectar el cálculo de métricas, que siempre usa todas las imágenes cargadas.
 - Permite cargar un nuevo conjunto de imágenes, abrir un proyecto guardado o guardar el actual desde la interfaz, con botones y atajos de teclado.
 - Exporta las métricas a `.txt`, `.csv` y, si `openpyxl` está instalado, `.xlsx` cada vez que se captura una región.
@@ -20,7 +20,7 @@ Se inspira en ICAT (_Image Comparison & Analysis Tool_), la herramienta de NVIDI
 
 El programa no alinea ni registra las imágenes entre sí, sino que supone que todas están alineadas píxel a píxel, con el mismo encuadre y la misma resolución. Si tienen tamaños distintos, avisa por consola pero usa igual las mismas coordenadas de recorte, y el resultado no es válido. Tampoco genera ni entrena modelos, porque solo inspecciona y mide imágenes generadas por otros procesos.
 
-Las regiones no se definen de forma automática. En el modo interactivo, cada captura corresponde a la posición del cuadro rojo al hacer clic, y el modo por lotes solo repite regiones ya capturadas. Cada clic crea una carpeta numerada nueva (`capturas/01`, `capturas/02`, …), y el programa no permite sobrescribir ni eliminar una captura. Las métricas en vivo no se guardan, y solo el clic izquierdo escribe resultados en disco.
+Las regiones no se definen automáticamente. En el modo interactivo, cada captura corresponde a la posición del cuadro rojo al hacer clic, y el modo por lotes solo repite regiones ya capturadas. Cada clic crea una carpeta numerada nueva (`capturas/01`, `capturas/02`, …), y el programa no permite sobrescribir ni eliminar una captura. Las métricas en vivo no se guardan, y solo el clic izquierdo escribe resultados en disco.
 
 Para detectar el _ground truth_, el programa solo busca el patrón `_gt_` o `_gt.` en el nombre, sin validar que sea el correcto. Si más de un archivo coincide, usa el primero y lo advierte por consola, sin bloquear. Admite los formatos que decodifica Pillow, aunque solo PNG es el uso previsto y probado. Se desarrolló y usó en Windows, y el manejo de las flechas tiene un camino para Windows y otro genérico para Linux/GTK, de los cuales solo el primero se verificó en uso real.
 
@@ -163,7 +163,7 @@ Una carpeta `capturas/NN/` por región, con la misma estructura que una captura 
 
 Las regiones se numeran según su posición en la lista ordenada de archivos de región. Si en la carpeta existe también un `metricas.txt` sin número, queda primero en esa lista y desplaza la numeración, así que conviene retirarlo antes de ejecutar el modo por lotes.
 
-Los nombres de las variantes de la v1 llevan el sufijo `_v1`, según la convención del repositorio. Para trabajar con los nombres originales, sin sufijo, hay que ajustar las dos entradas correspondientes de la lista `VARIANTES` del _script_. En el repositorio, además, las carpetas `capturas/NN/` se renombraron según la región (`regiones/r01_follaje`, …), y sus archivos se separaron en `recortes/`, `metricas/` y `grillas/`.
+Los nombres de las variantes de la v1 llevan el sufijo `_v1`, según la convención del repositorio. Para trabajar con los nombres originales, sin sufijo, hay que ajustar las dos entradas correspondientes de la lista `VARIANTES` del _script_. Además, en el repositorio las carpetas `capturas/NN/` se renombraron según la región (`regiones/r01_follaje`, …), y sus archivos se separaron en `recortes/`, `metricas/` y `grillas/`. Los archivos `metricas_1` a `metricas_9` (`.csv`, `.txt` y `.xlsx`) de `3_evaluacion/regiones/*/metricas/` conservan en su columna `track` los nombres previos al renombrado (`sr_espcn_1frame_escena0N.png` y `sr_espcn_4frame_escena0N.png`).
 
 ## 11. Relación con las métricas del informe
 

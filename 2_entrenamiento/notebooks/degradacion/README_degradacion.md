@@ -13,7 +13,7 @@ Las entradas se obtienen del _ground truth_ de 1080p con este proceso:
 - Usa la configuración y las semillas (42 a 44) de la serie con rotación (`../con_rotacion`), que entrena ambas variantes con el aumento de datos planificado.
 - Se ejecutó en Colab con PyTorch 2.14.1 compilado para CUDA 13.0, frente a 2.11.0 en esa serie (Tabla D2 del informe).
 - La evaluación se hace en dos condiciones:
-  - (a) escenas de evaluación degradadas de la misma forma, frente a la bicúbica de esas mismas entradas;
+  - (a) escenas de evaluación degradadas con el mismo proceso, frente a la bicúbica de esas mismas entradas;
   - (b) capturas reales de 540p.
 - En ambas se incluye como referencia el control con capturas reales de la misma semilla.
 - Según el criterio fijado antes de ejecutar, la hipótesis queda respaldada si en (a) el control sintético supera a la bicúbica sintética por +0,10 dB o más, en promedio y en las tres escenas, mientras que el control con capturas reales no supera a la bicúbica real.
